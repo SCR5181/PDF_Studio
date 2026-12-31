@@ -4,8 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF &amp; Image Studio V5 — Fast Universal Workflow Suite</title>
-    <meta name="description" content="Fast, private, 100% browser-based PDF & Image Studio: combine any files into PDF, rearrange/swap before & after combining, Acrobat-grade big preview, connected tool pipeline, folder DPI compressor & final compression.">
+    <title>PDF &amp; Image Studio V6 — Offline-Ready Universal Workflow Suite</title>
+    <meta name="description" content="Fast, private, offline-capable PDF & Image Studio V6: 45 tools, Smart Auto-Optimize, Visual Batch Pipeline Builder, Local Workspace Vault, Universal Composer & Acrobat-grade Big Preview.">
+    <meta name="theme-color" content="#6366f1">
+    <!-- single-file build: manifest omitted -->
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -1115,7 +1119,6 @@
             border: 1px solid var(--border);
             background: var(--card);
             /* V5: crisp surface without GPU blur overhead */
-            -webkit-/* V5: crisp surface without GPU blur overhead */
             color: var(--text);
             font-family: inherit;
             font-size: 0.98rem;
@@ -1241,7 +1244,6 @@
         .tool-card {
             background: var(--card);
             /* V5: crisp surface without GPU blur overhead */
-            -webkit-/* V5: crisp surface without GPU blur overhead */
             border: 1px solid var(--border);
             border-radius: var(--radius-sm);
             padding: 1.25rem 1.2rem;
@@ -1376,7 +1378,6 @@
         .card {
             background: var(--card);
             /* V5: crisp surface without GPU blur overhead */
-            -webkit-/* V5: crisp surface without GPU blur overhead */
             border: 1px solid var(--border);
             border-radius: var(--radius);
             padding: 2.2rem;
@@ -4045,6 +4046,916 @@
 }
 
 </style>
+    <style>
+/* inlined: css/v5-ux.css */
+/* V5.1 UX/UI Design System Upgrade — Unified Rhythm, Duotone SVG Icons, Command Palette, Favorites & Density */
+
+:root {
+    --v5-max-w: 1480px;
+    --v5-surface: #ffffff;
+    --v5-surface-2: #f8fafc;
+    --v5-canvas: #f4f6fb;
+    --v5-border: rgba(15, 23, 42, 0.09);
+    --v5-border-hover: rgba(99, 102, 241, 0.42);
+    --v5-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+    --v5-shadow-hover: 0 10px 26px -6px rgba(15, 23, 42, 0.11), 0 2px 6px rgba(99, 102, 241, 0.08);
+    --v5-ring: rgba(99, 102, 241, 0.16);
+}
+[data-theme=dark] {
+    --v5-surface: #111827;
+    --v5-surface-2: #161f33;
+    --v5-canvas: #080d1a;
+    --v5-border: rgba(148, 163, 184, 0.14);
+    --v5-border-hover: rgba(129, 140, 248, 0.55);
+    --v5-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.25);
+    --v5-shadow-hover: 0 14px 32px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(129, 140, 248, 0.28);
+    --v5-ring: rgba(129, 140, 248, 0.22);
+}
+
+body { background-color: var(--v5-canvas); }
+
+/* Unified container rhythm across Header, Main, Flow Bar & Dashboard */
+header {
+    width: 100%;
+    max-width: var(--v5-max-w);
+    margin: 0 auto;
+    padding: 0.78rem 1.4rem;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+main {
+    width: 100%;
+    max-width: var(--v5-max-w);
+    margin: 0 auto;
+    padding: 0.35rem 1.4rem 3rem;
+}
+#v5-flow-bar {
+    max-width: var(--v5-max-w);
+    top: 10px;
+    background: var(--v5-surface);
+    border: 1px solid var(--v5-border);
+    box-shadow: var(--v5-shadow-sm);
+    padding: 7px 12px;
+}
+#tool-dashboard {
+    max-width: var(--v5-max-w) !important;
+    width: 100%;
+}
+
+/* Header SVG Brand & Ctrl+K Trigger Pill */
+.header-brand { gap: 10px; cursor: pointer; }
+.logo-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #0ea5e9 100%);
+    box-shadow: 0 6px 16px -4px rgba(99, 102, 241, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+.logo-icon svg { width: 20px; height: 20px; }
+.v5-cmdk-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--v5-border);
+    background: var(--v5-surface);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    min-width: 190px;
+    justify-content: space-between;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.v5-cmdk-trigger:hover { border-color: var(--v5-border-hover); color: var(--text); box-shadow: 0 0 0 3px var(--v5-ring); }
+.v5-cmdk-trigger-l { display: inline-flex; align-items: center; gap: 6px; }
+.v5-cmdk-trigger svg { width: 15px; height: 15px; flex-shrink: 0; }
+.v5-kbd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 5px;
+    border: 1px solid var(--v5-border);
+    background: var(--v5-surface-2);
+    color: var(--muted);
+    white-space: nowrap;
+}
+.v5-hdr-btn { white-space: nowrap; }
+
+/* Inline SVG Icon Utilities (Zero font-ligature flash, crisp offline) */
+.v5-svg { width: 21px; height: 21px; display: block; flex-shrink: 0; }
+.v5-svg-sm { width: 15px; height: 15px; display: block; flex-shrink: 0; }
+.v5-svg-xs { width: 13px; height: 13px; display: block; flex-shrink: 0; }
+
+/* Quick-Intent "Start with a goal" Bar */
+.v5ux-goals {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 2px 0 6px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+}
+.v5ux-goals::-webkit-scrollbar { display: none; }
+.v5ux-goals-lbl {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-right: 4px;
+}
+.v5ux-goal-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--v5-border);
+    background: var(--v5-surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: var(--v5-shadow-sm);
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.v5ux-goal-chip:hover {
+    border-color: var(--gc, var(--accent));
+    transform: translateY(-1px);
+    box-shadow: var(--v5-shadow-hover);
+}
+.v5ux-goal-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gc, var(--accent));
+    flex-shrink: 0;
+}
+
+/* Favorites & Recents Shelf */
+.v5ux-shelf {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--v5-border);
+    background: var(--v5-surface);
+    box-shadow: var(--v5-shadow-sm);
+}
+.v5ux-shelf-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+.v5ux-shelf-lbl {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    min-width: 72px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.v5ux-mini-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--v5-border);
+    background: var(--v5-surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .14s ease, transform .14s ease;
+}
+.v5ux-mini-chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+/* Refined Controls Bar & Single-Line Filter Strip */
+.controls-bar {
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: stretch;
+}
+.v5ux-search-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+.controls-bar .search-box-wrap {
+    max-width: none;
+    flex: 1 1 320px;
+}
+.controls-bar .search-input {
+    border-radius: 12px;
+    padding: 11px 42px 11px 44px;
+    background: var(--v5-surface);
+    border: 1px solid var(--v5-border);
+    box-shadow: var(--v5-shadow-sm);
+    font-size: 0.9rem;
+}
+.controls-bar .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--v5-ring);
+}
+.v5ux-meta-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+.v5ux-count-pill {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: var(--v5-surface);
+    border: 1px solid var(--v5-border);
+    white-space: nowrap;
+}
+.v5ux-seg {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--v5-border);
+    background: var(--v5-surface);
+}
+.v5ux-seg button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color .14s ease, color .14s ease;
+}
+.v5ux-seg button.active {
+    background: var(--accent);
+    color: #fff;
+}
+.filter-pills {
+    max-width: none !important;
+    width: 100%;
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    padding: 2px 0 4px;
+    gap: 6px;
+    scrollbar-width: none;
+}
+.filter-pills::-webkit-scrollbar { display: none; }
+.filter-pill {
+    background: var(--v5-surface);
+    border: 1px solid var(--v5-border);
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    gap: 6px;
+    box-shadow: var(--v5-shadow-sm);
+    transition: border-color .15s ease, background-color .15s ease, color .15s ease, transform .15s ease;
+}
+.filter-pill:hover { border-color: var(--v5-border-hover); transform: translateY(-1px); }
+.filter-pill.active {
+    background: linear-gradient(135deg, #6366f1, #7c3aed);
+    border-color: transparent;
+    color: #fff;
+}
+
+/* Dashboard Grid & Elevated Tool Cards */
+.category-group { margin-bottom: 1.55rem; }
+.category-header {
+    padding: 0 2px 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--v5-border);
+}
+.category-header-title { font-size: 0.94rem; font-weight: 800; letter-spacing: -0.01em; gap: 8px; }
+.category-header-count {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--v5-surface);
+    border: 1px solid var(--v5-border);
+}
+.dashboard-grid {
+    grid-template-columns: repeat(auto-fill, minmax(278px, 1fr)) !important;
+    gap: 12px !important;
+}
+body.v5-density-compact .dashboard-grid {
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)) !important;
+    gap: 9px !important;
+}
+
+.tool-card {
+    position: relative;
+    background: var(--v5-surface) !important;
+    border: 1px solid var(--v5-border) !important;
+    border-radius: 14px !important;
+    padding: 13px 14px !important;
+    gap: 12px !important;
+    align-items: flex-start !important;
+    box-shadow: var(--v5-shadow-sm) !important;
+    overflow: hidden;
+    transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease !important;
+}
+.tool-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 0 4px 4px 0;
+    background: var(--card-accent, #6366f1);
+    opacity: 0;
+    transition: opacity .16s ease;
+}
+.tool-card:hover {
+    transform: translateY(-2px) !important;
+    border-color: var(--card-accent, var(--v5-border-hover)) !important;
+    box-shadow: var(--v5-shadow-hover) !important;
+}
+.tool-card:hover::before { opacity: 1; }
+
+.tool-card .icon-wrapper {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    border-radius: 12px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+[data-theme=dark] .tool-card .icon-wrapper {
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+}
+.tool-card .tool-card-content { flex: 1; min-width: 0; padding-right: 18px; }
+.tool-card .tool-card-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; }
+.tool-card .tool-name {
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--text);
+}
+.tool-card .tool-badge {
+    font-size: 0.64rem !important;
+    font-weight: 800 !important;
+    padding: 2px 6px !important;
+    border-radius: 6px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.tool-card .tool-desc {
+    font-size: 0.77rem !important;
+    line-height: 1.42 !important;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+body.v5-density-compact .tool-card { padding: 10px 12px !important; }
+body.v5-density-compact .tool-card .icon-wrapper { width: 36px !important; height: 36px !important; min-width: 36px !important; border-radius: 10px !important; }
+body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size: 0.73rem !important; }
+
+/* Card Pin Star & Hover Arrow */
+.v5ux-star {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity .15s ease, color .15s ease, background-color .15s ease;
+    z-index: 2;
+}
+.tool-card:hover .v5ux-star,
+.v5ux-star.pinned { opacity: 1; }
+.v5ux-star:hover { background: var(--v5-surface-2); border-color: var(--v5-border); color: #f59e0b; }
+.v5ux-star.pinned { color: #f59e0b; }
+.v5ux-arrow {
+    position: absolute;
+    bottom: 9px;
+    right: 11px;
+    color: var(--card-accent, var(--accent));
+    font-size: 0.85rem;
+    font-weight: 800;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity .15s ease, transform .15s ease;
+    pointer-events: none;
+}
+.tool-card:hover .v5ux-arrow { opacity: 0.9; transform: translateX(0); }
+
+/* Flat A-Z Grid Container */
+#v5ux-az-grid { display: none; }
+
+/* ── Global Ctrl+K Command Palette ── */
+.v5ck-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1400;
+    background: rgba(5, 8, 20, 0.58);
+    backdrop-filter: blur(4px);
+    align-items: flex-start;
+    justify-content: center;
+    padding: 10vh 14px 14px;
+}
+.v5ck-box {
+    width: min(640px, 96vw);
+    max-height: 76vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    background: var(--v5-surface);
+    color: var(--text);
+    border: 1px solid var(--v5-border);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+}
+.v5ck-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--v5-border);
+}
+.v5ck-input-row svg { width: 19px; height: 19px; color: var(--accent); flex-shrink: 0; }
+.v5ck-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    outline: none;
+}
+.v5ck-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.v5ck-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    text-align: left;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    cursor: pointer;
+}
+.v5ck-item.active, .v5ck-item:hover {
+    background: rgba(99, 102, 241, 0.11);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+.v5ck-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.v5ck-txt { flex: 1; min-width: 0; }
+.v5ck-txt strong { display: block; font-size: 0.86rem; font-weight: 700; }
+.v5ck-txt small { display: block; font-size: 0.73rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v5ck-cat {
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--v5-surface-2);
+    border: 1px solid var(--v5-border);
+    color: var(--muted);
+    white-space: nowrap;
+}
+.v5ck-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    border-top: 1px solid var(--v5-border);
+    font-size: 0.71rem;
+    color: var(--muted);
+    background: var(--v5-surface-2);
+}
+
+/* Flagship Single-Card Workflow Hero Banner (avoids orphan whitespace on desktop) */
+.category-group[data-cat="workflow"] .dashboard-grid {
+    grid-template-columns: 1fr !important;
+}
+.category-group[data-cat="workflow"] .tool-card {
+    background: linear-gradient(125deg, rgba(99, 102, 241, 0.08) 0%, rgba(139, 92, 246, 0.06) 45%, var(--v5-surface) 100%) !important;
+    border-color: rgba(99, 102, 241, 0.28) !important;
+    align-items: center !important;
+    padding: 15px 18px !important;
+}
+[data-theme=dark] .category-group[data-cat="workflow"] .tool-card {
+    background: linear-gradient(125deg, rgba(99, 102, 241, 0.19) 0%, rgba(139, 92, 246, 0.11) 45%, var(--v5-surface) 100%) !important;
+    border-color: rgba(129, 140, 248, 0.36) !important;
+}
+.category-group[data-cat="workflow"] .tool-card::before { opacity: 1; }
+.category-group[data-cat="workflow"] .tool-card .tool-card-content { padding-right: 120px; }
+.category-group[data-cat="workflow"] .tool-card .tool-desc { -webkit-line-clamp: 1; font-size: 0.82rem !important; }
+.category-group[data-cat="workflow"] .tool-card::after {
+    content: "Open Studio →";
+    position: absolute;
+    right: 44px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #6366f1, #7c3aed);
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    box-shadow: 0 6px 14px -4px rgba(99, 102, 241, 0.55);
+    pointer-events: none;
+    white-space: nowrap;
+}
+.category-group[data-cat="workflow"] .v5ux-arrow { display: none; }
+.category-group[data-cat="workflow"] .v5ux-star { top: 50%; transform: translateY(-50%); right: 12px; opacity: 0.6; }
+.category-group[data-cat="workflow"] .tool-card:hover .v5ux-star { opacity: 1; }
+
+@media (max-width: 680px) {
+    header, main { padding-left: 0.85rem; padding-right: 0.85rem; }
+    .header-actions { gap: 6px !important; flex-wrap: nowrap; width: 100%; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
+    .header-actions::-webkit-scrollbar { display: none; }
+    .v5-cmdk-trigger { min-width: auto; padding: 6px 9px; }
+    .v5-cmdk-trigger .v5-cmdk-lbl, .v5-cmdk-trigger .v5-kbd { display: none; }
+    .v5-hdr-btn { font-size: 0.72rem !important; padding: 5px 9px !important; }
+    .privacy-pill { display: none !important; }
+    .category-group[data-cat="workflow"] .tool-card::after { display: none; }
+    .category-group[data-cat="workflow"] .tool-card .tool-card-content { padding-right: 22px; }
+    .category-group[data-cat="workflow"] .tool-card .tool-desc { -webkit-line-clamp: 2; }
+    .category-group[data-cat="workflow"] .v5ux-star { top: 10px; transform: none; }
+    .v5f-actions { flex-wrap: wrap; }
+    .v5f-select { flex: 1 1 140px; min-width: 0; }
+    .dashboard-grid { grid-template-columns: 1fr !important; }
+}
+
+</style>
+    <style>
+/* inlined: css/v6-suite.css */
+/* V6 Suite Styles — Smart Auto-Optimize Banner, Visual Batch Pipeline Builder, Workspace Vault & Install Pill */
+
+.v6-proj-badge {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 800;
+    margin-left: 2px;
+}
+
+.v6-install-btn {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+}
+
+/* Smart Auto-Optimize Callout Bar */
+.v6-autoopt-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(99, 102, 241, 0.36);
+    background: linear-gradient(125deg, rgba(99, 102, 241, 0.09), rgba(14, 165, 233, 0.07));
+    flex-wrap: wrap;
+}
+[data-theme=dark] .v6-autoopt-card {
+    background: linear-gradient(125deg, rgba(99, 102, 241, 0.18), rgba(14, 165, 233, 0.12));
+    border-color: rgba(129, 140, 248, 0.42);
+}
+.v6-autoopt-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 200px;
+}
+.v6-autoopt-info strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    color: var(--accent);
+}
+.v6-autoopt-info span {
+    font-size: 0.74rem;
+    color: var(--muted);
+}
+
+/* Shared V6 Modal Shell */
+.v6m-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1320;
+    background: rgba(5, 8, 20, 0.62);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+}
+.v6m-box {
+    width: min(1160px, 97vw);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    background: var(--v5-surface, var(--card));
+    color: var(--text);
+    border: 1px solid var(--v5-border, var(--border));
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.52);
+    overflow: hidden;
+}
+.v6w-box { width: min(760px, 96vw); }
+.v6m-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--v5-border, var(--border));
+    background: var(--v5-surface-2, var(--bg));
+}
+.v6m-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 1.02rem;
+}
+.v6m-title svg { color: var(--accent); }
+.v6m-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+.v6m-in {
+    border: 1px solid var(--v5-border, var(--border));
+    background: var(--v5-surface, var(--card));
+    color: var(--text);
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    outline: none;
+}
+.v6m-in:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--v5-ring, rgba(99, 102, 241, 0.16)); }
+.v6m-empty {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+    padding: 20px 10px;
+    border: 1px dashed var(--v5-border, var(--border));
+    border-radius: 10px;
+}
+
+/* Visual Batch Pipeline Builder */
+.v6p-body {
+    display: grid;
+    grid-template-columns: 270px 1.25fr 300px;
+    gap: 12px;
+    padding: 12px 16px 16px;
+    overflow-y: auto;
+    flex: 1;
+}
+.v6p-col {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+.v6p-col-mid {
+    padding: 0 10px;
+    border-left: 1px solid var(--v5-border, var(--border));
+    border-right: 1px solid var(--v5-border, var(--border));
+}
+.v6p-sec-lbl {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+}
+.v6p-catalog {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+.v6p-cat-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    padding: 7px 9px;
+    border-radius: 10px;
+    border: 1px solid var(--v5-border, var(--border));
+    background: var(--v5-surface-2, var(--bg));
+    color: var(--text);
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color .14s ease, transform .12s ease;
+}
+.v6p-cat-btn:hover { border-color: var(--accent); transform: translateX(2px); }
+.v6p-cat-btn strong { display: block; font-size: 0.76rem; }
+.v6p-cat-btn small { display: block; font-size: 0.67rem; color: var(--muted); }
+.v6p-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.v6p-plus { margin-left: auto; font-weight: 800; color: var(--accent); font-size: 0.95rem; }
+.v6p-presets { display: flex; flex-direction: column; gap: 4px; }
+.v6p-preset-row { display: flex; gap: 4px; align-items: center; }
+.v6p-preset-btn {
+    flex: 1;
+    text-align: left;
+    padding: 5px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--v5-border, var(--border));
+    background: var(--v5-surface, var(--card));
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.v6p-preset-btn:hover { border-color: var(--accent); }
+.v6p-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    overflow-y: auto;
+    max-height: 520px;
+    padding-right: 2px;
+}
+.v6p-step-card {
+    border: 1px solid var(--v5-border, var(--border));
+    border-radius: 11px;
+    padding: 8px 10px;
+    background: var(--v5-surface-2, var(--bg));
+}
+.v6p-step-top { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; }
+.v6p-num {
+    width: 21px;
+    height: 21px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.v6p-params { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; padding-left: 29px; }
+.v6p-param { font-size: 0.72rem; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
+.v6p-param input, .v6p-param select {
+    border: 1px solid var(--v5-border, var(--border));
+    background: var(--v5-surface, var(--card));
+    color: var(--text);
+    border-radius: 6px;
+    padding: 3px 6px;
+    font-size: 0.72rem;
+    max-width: 110px;
+}
+.v6p-drop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px 10px;
+    border: 1.5px dashed rgba(99, 102, 241, 0.45);
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    background: rgba(99, 102, 241, 0.04);
+}
+.v6p-drop.over, .v6p-drop:hover { border-color: var(--accent); color: var(--accent); background: rgba(99, 102, 241, 0.09); }
+.v6p-queue { display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; }
+.v6p-qrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    border: 1px solid var(--v5-border, var(--border));
+    border-radius: 9px;
+    background: var(--v5-surface-2, var(--bg));
+}
+
+/* Workspace Session Manager */
+.v6w-save-bar {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--v5-border, var(--border));
+    flex-wrap: wrap;
+}
+.v6w-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 16px 16px;
+    overflow-y: auto;
+    max-height: 55vh;
+}
+.v6w-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--v5-border, var(--border));
+    background: var(--v5-surface-2, var(--bg));
+    flex-wrap: wrap;
+}
+.v6w-card-ic {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(99, 102, 241, 0.14);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.v6w-card-name { font-size: 0.86rem; font-weight: 700; word-break: break-word; }
+.v6w-card-meta { font-size: 0.72rem; color: var(--muted); }
+.v6w-card-acts { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+
+@media (max-width: 920px) {
+    .v6p-body { grid-template-columns: 1fr; }
+    .v6p-col-mid { padding: 10px 0; border-left: none; border-right: none; border-top: 1px solid var(--v5-border, var(--border)); border-bottom: 1px solid var(--v5-border, var(--border)); }
+}
+@media (max-width: 680px) {
+    .header-actions { flex-wrap: wrap !important; justify-content: flex-start !important; overflow-x: visible !important; }
+    .header-actions .theme-switch { margin-left: auto; }
+}
+
+</style>
+<script>window.__V6_SINGLE_FILE__ = true;</script>
 </head>
 
 <body data-theme="light">
@@ -4054,19 +4965,28 @@
                 <span class="material-symbols-outlined">picture_as_pdf</span>
             </div>
             <div class="logo-title">
-                PDF &amp; Image Studio <span class="badge-pro">PRO V5</span>
+                PDF &amp; Image Studio <span class="badge-pro">PRO V6</span>
             </div>
         </a>
         <div class="header-actions">
             <span id="v5-lib-chip"><span class="v5-spin"></span><span id="v5-lib-chip-txt">Loading…</span></span>
+            <button type="button" class="v5-hdr-btn" id="v6-btn-pipeline" title="Visual Batch Pipeline Builder">
+                <span class="v6-ic-slot" data-ic="pipeline"></span><span>Pipelines</span>
+            </button>
+            <button type="button" class="v5-hdr-btn" id="v6-btn-projects" title="Saved Projects (Local IndexedDB Vault)">
+                <span class="v6-ic-slot" data-ic="projects"></span><span>Projects</span><span id="v6-proj-badge" class="v6-proj-badge"></span>
+            </button>
             <button type="button" class="v5-hdr-btn" id="v5-btn-reader" title="Open Acrobat-style Big Reader Preview (P)">
-                <span class="material-symbols-outlined">visibility</span><span>Big Preview</span>
+                <span class="v6-ic-slot" data-ic="eye"></span><span>Big Preview</span>
             </button>
             <button type="button" class="v5-hdr-btn" id="v5-btn-guide" title="Easy Interactive Guide (?)">
-                <span class="material-symbols-outlined">school</span><span>Easy Guide</span>
+                <span class="v6-ic-slot" data-ic="guide"></span><span>Easy Guide</span>
+            </button>
+            <button type="button" class="v5-hdr-btn v6-install-btn" id="v6-install-btn" style="display:none;" title="Install V6 as an offline app">
+                <span class="v6-ic-slot" data-ic="installApp"></span><span>Install</span>
             </button>
             <div class="privacy-pill">
-                <span class="material-symbols-outlined">verified_user</span> 100% Local
+                <span class="v6-ic-slot" data-ic="shield"></span> 100% Local
             </div>
             <label class="theme-switch" for="chk-t" title="Toggle Dark/Light Mode">
                 <input type="checkbox" id="chk-t">
@@ -4077,7 +4997,7 @@
 
     <main>
         <div class="v5-banner" id="v5-tour-banner">
-            <span><strong>Welcome to V5!</strong> Instant startup, Universal Any-File→PDF Composer, Acrobat-grade Big Preview &amp; connected tool flow with Final Compress.</span>
+            <span><strong>Welcome to V6!</strong> 100% offline SVG icons, Smart Auto-Optimize, Visual Batch Pipeline Builder, Local Project Vault &amp; PWA install.</span>
             <div style="display:flex;gap:6px;">
                 <button type="button" class="v5f-btn accent" id="v5-tour-start">Quick Tour</button>
                 <button type="button" class="v5f-btn" id="v5-tour-dismiss">Dismiss</button>
@@ -4141,7 +5061,7 @@
             <div class="category-group" data-cat="workflow">
                 <div class="category-header">
                     <div class="category-header-title">
-                        <span class="material-symbols-outlined" style="color:#6366f1">auto_awesome_motion</span> V5 Workflow &amp; Universal Composer
+                        <span class="material-symbols-outlined" style="color:#6366f1">auto_awesome_motion</span> Workflow &amp; Universal Composer
                     </div>
                     <span class="category-header-count">Flagship</span>
                 </div>
@@ -4601,7 +5521,7 @@
                     <span class="category-header-count">12 tools</span>
                 </div>
                 <div class="dashboard-grid">
-                    <div class="tool-card" data-action="tool-compress" data-keywords="compress shrink reduce file size dpi downsample optimize batch queue zip" style="--card-accent:#10b981">
+                    <div class="tool-card" data-action="tool-compress" data-keywords="compress shrink reduce file size dpi downsample optimize batch queue zip duplicate redundant fonts dedup embedded images byte breakdown slim strip overhead links" style="--card-accent:#10b981">
                         <div class="icon-wrapper" style="background:rgba(16, 185, 129, 0.12); color:#10b981;">
                             <span class="material-symbols-outlined">compress</span>
                         </div>
@@ -4693,7 +5613,7 @@
                             <div class="tool-desc">Scan, fix, and rebuild broken hyperlinks (URI), internal page cross-references, and named destinations.</div>
                         </div>
                     </div>
-                    <div class="tool-card" data-action="tool-compress" data-comptab="turnitin" data-keywords="turnitin classic compress shrink hyperlinks crossref text readable preserve color" style="--card-accent:#10b981">
+                    <div class="tool-card" data-action="tool-compress" data-comptab="turnitin" data-keywords="turnitin thesis classic compress shrink hyperlinks crossref text readable preserve color duplicate redundant fonts dedup byte breakdown" style="--card-accent:#10b981">
                         <div class="icon-wrapper" style="background:rgba(16, 185, 129, 0.12); color:#10b981;">
                             <span class="material-symbols-outlined">school</span>
                         </div>
@@ -4705,7 +5625,7 @@
                             <div class="tool-desc">Classic image-only compressor: shrinks size while keeping 100% Turnitin-readable text, hyperlinks &amp; cross-refs.</div>
                         </div>
                     </div>
-                    <div class="tool-card" data-action="tool-compress" data-comptab="selective" data-keywords="selective high dpi exception page compress resolution clarity quality" style="--card-accent:#f59e0b">
+                    <div class="tool-card" data-action="tool-compress" data-comptab="selective" data-keywords="selective high dpi exception page compress resolution clarity quality duplicate redundant fonts dedup byte breakdown" style="--card-accent:#f59e0b">
                         <div class="icon-wrapper" style="background:rgba(245, 158, 11, 0.12); color:#f59e0b;">
                             <span class="material-symbols-outlined">high_quality</span>
                         </div>
@@ -9427,6 +10347,222 @@
 
 </script>
     <script>
+/* inlined: js/core/v5-icons.js */
+/* V6 Offline Inline Duotone SVG Icon Library — 100% offline across Dashboard, Header, Flow Bar, Reader, Guide, Composer, Pipelines & Workspaces */
+(function () {
+    'use strict';
+    const wrap = (body, cls = 'v5-svg') =>
+        `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+
+    const PATHS = {
+        // Brand & UI
+        brand: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity=".18"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/>',
+        search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+        star: '<path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/>',
+        starFill: '<path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z" fill="currentColor"/>',
+        clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+        eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3" fill="currentColor" fill-opacity=".2"/>',
+        guide: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+        shield: '<path d="M12 2l7 3v6c0 5-3.5 9-7 11-3.5-2-7-6-7-11V5l7-3z" fill="currentColor" fill-opacity=".14"/><path d="m9 12 2 2 4-4"/>',
+        hub: '<circle cx="12" cy="12" r="2.5" fill="currentColor"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.8 7.4 10.2 10.5M17.2 7.4 13.8 10.5M6.8 16.6 10.2 13.5M17.2 16.6 13.8 13.5"/>',
+        undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+        redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
+        bolt: '<path d="M13 2 4 14h7l-1 8 10-12h-7l1-8z" fill="currentColor" fill-opacity=".22"/>',
+        download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
+        close: '<path d="M18 6 6 18M6 6l12 12"/>',
+        viewSidebar: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16" stroke-width="1.9"/><rect x="3" y="4" width="6" height="16" rx="1" fill="currentColor" fill-opacity=".16"/>',
+        chevLeft: '<path d="m15 18-6-6 6-6"/>',
+        chevRight: '<path d="m9 18 6-6-6-6"/>',
+        minus: '<path d="M5 12h14"/>',
+        plus: '<path d="M12 5v14M5 12h14"/>',
+        rotateRight: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+        fullscreen: '<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>',
+        arrowBack: '<path d="m12 19-7-7 7-7M19 12H5"/>',
+        build: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2 1.3-3.3z"/>',
+        restart: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+        drag: '<circle cx="9" cy="6" r="1.2" fill="currentColor"/><circle cx="15" cy="6" r="1.2" fill="currentColor"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/><circle cx="15" cy="12" r="1.2" fill="currentColor"/><circle cx="9" cy="18" r="1.2" fill="currentColor"/><circle cx="15" cy="18" r="1.2" fill="currentColor"/>',
+        pipeline: '<rect x="2.5" y="4" width="5.5" height="6" rx="1.2" fill="currentColor" fill-opacity=".2"/><rect x="9.25" y="9" width="5.5" height="6" rx="1.2" fill="currentColor" fill-opacity=".14"/><rect x="16" y="14" width="5.5" height="6" rx="1.2" fill="currentColor" fill-opacity=".2"/><path d="M8 7h2a2 2 0 0 1 2 2M14.75 12h2a2 2 0 0 1 2 2"/>',
+        projects: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" fill="currentColor" fill-opacity=".16"/><path d="M8 13h8M8 16.5h5"/>',
+        autoOpt: '<path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" fill="currentColor" fill-opacity=".22"/><path d="M19 3v4M17 5h4"/>',
+        trash: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',
+        play: '<path d="m6 4 14 8-14 8V4z" fill="currentColor" fill-opacity=".22"/>',
+        save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" fill="currentColor" fill-opacity=".12"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+        installApp: '<rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4M12 7v6M9.5 10.5 12 13l2.5-2.5"/>',
+
+        // Hub & Filter Icons
+        all: '<rect x="3" y="3" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity=".18"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity=".18"/>',
+        workflow: '<rect x="3" y="4" width="6" height="6" rx="1.5" fill="currentColor" fill-opacity=".18"/><rect x="15" y="4" width="6" height="6" rx="1.5"/><rect x="9" y="14" width="6" height="6" rx="1.5" fill="currentColor" fill-opacity=".18"/><path d="M9 7h6M12 10v4"/>',
+        images: '<rect x="3" y="4" width="18" height="16" rx="2.5" fill="currentColor" fill-opacity=".12"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/>',
+        organize: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5" fill="currentColor" fill-opacity=".18"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="currentColor" fill-opacity=".18"/>',
+        convertTo: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M12 17V9M8.5 12.5 12 9l3.5 3.5"/>',
+        convertFrom: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M12 9v8M8.5 13.5 12 17l3.5-3.5"/>',
+        editSign: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" fill="currentColor" fill-opacity=".15"/>',
+        security: '<path d="M12 2l7 3v6c0 5-3.5 9-7 11-3.5-2-7-6-7-11V5l7-3z"/><path d="m9 12 2 2 4-4"/>',
+
+        // 45 Unique Tool Icons
+        composer: '<rect x="2.5" y="4" width="8" height="11" rx="1.5" fill="currentColor" fill-opacity=".18"/><rect x="13.5" y="9" width="8" height="11" rx="1.5" fill="currentColor" fill-opacity=".12"/><path d="M14 5h6M17 2v6"/><path d="m6 19 3 0M4 17l2 2-2 2"/>',
+        folderDpi: '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z" fill="currentColor" fill-opacity=".15"/><path d="M12 10v6M9.5 13.5 12 16l2.5-2.5"/>',
+        imgConvert: '<path d="M4 7h13l-3-3M20 17H7l3 3"/><circle cx="17" cy="11" r="2" fill="currentColor" fill-opacity=".2"/>',
+        imgResize: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/><rect x="8" y="8" width="8" height="8" rx="1" fill="currentColor" fill-opacity=".16"/>',
+        imgWatermark: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 15 10-6" stroke-width="2.2"/><circle cx="8" cy="9" r="1.2" fill="currentColor"/>',
+        dpiAudit: '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" fill="currentColor" fill-opacity=".14"/><path d="M8.5 12h2l1.5-3 1.5 5 1.5-2h1"/>',
+        dpiCheck: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15l3-3 2 2 4-4"/><path d="M18 9v6M6 9h2"/>',
+        merge: '<path d="M7 4v5a4 4 0 0 0 4 4h6M7 20v-5a4 4 0 0 1 4-4h6"/><path d="m14 8 3 3-3 3"/>',
+        split: '<path d="M3 12h7M14 12h7"/><path d="M10 12c2-4 4-6 8-6M10 12c2 4 4 6 8 6"/><path d="m16 4 2 2-2 2M16 16l2 2-2 2"/>',
+        rearrange: '<rect x="3" y="4" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity=".18"/><rect x="14" y="4" width="7" height="7" rx="1.2"/><rect x="3" y="13" width="7" height="7" rx="1.2"/><rect x="14" y="13" width="7" height="7" rx="1.2" fill="currentColor" fill-opacity=".18"/><path d="m10 7 4 0M10 17l4 0"/>',
+        crop: '<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
+        replacePages: '<circle cx="8" cy="12" r="4" fill="currentColor" fill-opacity=".18"/><circle cx="16" cy="12" r="4" fill="currentColor" fill-opacity=".18"/><path d="M9.5 6.5l2.5-2.5 2.5 2.5M14.5 17.5 12 20l-2.5-2.5"/>',
+        removePages: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M9 12l6 6M15 12l-6 6"/>',
+        scanWarp: '<path d="M4 6l16-2-2 16-14-1V6z" fill="currentColor" fill-opacity=".14"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="20" cy="4" r="1.5" fill="currentColor"/><circle cx="18" cy="20" r="1.5" fill="currentColor"/><circle cx="4" cy="19" r="1.5" fill="currentColor"/>',
+        img2pdf: '<rect x="3" y="4" width="14" height="14" rx="2" fill="currentColor" fill-opacity=".14"/><path d="M7 20h12a2 2 0 0 0 2-2V8"/><circle cx="8" cy="9" r="1.5"/><path d="m17 14-4-4-5 5"/>',
+        word2pdf: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity=".14"/><path d="M7.5 11l1.5 6 2-4 2 4 1.5-6"/>',
+        excel2pdf: '<rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor" fill-opacity=".12"/><path d="M3 9h18M3 15h18M9 3v18M15 9v12"/>',
+        html2pdf: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/>',
+        camera: '<path d="M4 8a2 2 0 0 1 2-2h2l2-2h4l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z" fill="currentColor" fill-opacity=".14"/><circle cx="12" cy="13" r="3.5"/>',
+        pdf2jpg: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><circle cx="10" cy="13" r="1.5"/><path d="m6 19 4-4 3 3 3-3 2 2"/>',
+        pdf2word: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity=".12"/><path d="M8 12h8M8 16h5M8 8h2"/>',
+        pdf2excel: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16" stroke-width="1.6"/><path d="m13 13 4 4M17 13l-4 4"/>',
+        pdf2ppt: '<rect x="3" y="4" width="18" height="12" rx="2" fill="currentColor" fill-opacity=".14"/><path d="M12 16v4M8 20h8M8 10h3M8 13h8"/>',
+        ocr: '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M6 12h12M8 8h8M8 16h5"/>',
+        pdfa: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity=".14"/><path d="M8 15l2 2 5-5"/><path d="M14 2v6h6"/>',
+        editor: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" fill="currentColor" fill-opacity=".18"/>',
+        sign: '<path d="M3 17c2-4 4-4 5 0s2 3 3-2 2-6 3 1c.7 4 2 2 3-1 1-2 2-1 4 2"/><path d="M3 20h18"/>',
+        pageNum: '<path d="M4 7h10M4 12h10M4 17h10"/><path d="M18 6v4M17 14h3l-3 4h3"/>',
+        watermark: '<path d="M12 3l8 9-8 9-8-9 8-9z" fill="currentColor" fill-opacity=".14"/><path d="M7.5 12h9"/>',
+        replaceImg: '<rect x="3" y="3" width="11" height="11" rx="2" fill="currentColor" fill-opacity=".14"/><rect x="10" y="10" width="11" height="11" rx="2"/><path d="M15 5h4v4"/>',
+        sentenceEdit: '<path d="M4 7V5h16v2M12 5v14M9 19h6"/><path d="M16 14h5M18.5 11.5v5" stroke-width="1.6"/>',
+        bw: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
+        darkenFont: '<path d="M4 20h16"/><path d="M7 16l5-12 5 12M8.8 12h6.4" stroke-width="2.1"/>',
+        compress: '<path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" fill-opacity=".28"/>',
+        protect: '<rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor" fill-opacity=".18"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.2" fill="currentColor"/>',
+        unlock: '<rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor" fill-opacity=".15"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/>',
+        metadata: '<circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><path d="M12 10v6M12 7h.01"/>',
+        flatten: '<path d="m12 3 9 5-9 5-9-5 9-5z" fill="currentColor" fill-opacity=".18"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
+        compare: '<rect x="3" y="4" width="7" height="16" rx="1.5" fill="currentColor" fill-opacity=".18"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M12 2v20"/>',
+        repair: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2 1.3-3.3z" fill="currentColor" fill-opacity=".15"/>',
+        repairLinks: '<path d="M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11 5"/><path d="M14 11a5 5 0 0 0-7.1 0L4.1 13.8a5 5 0 0 0 7.1 7.1L13 19"/>',
+        turnitin: '<path d="m12 3 10 5-10 5L2 8l10-5z" fill="currentColor" fill-opacity=".16"/><path d="M6 10.5V16c0 2 3 3.5 6 3.5s6-1.5 6-3.5v-5.5"/>',
+        selectiveDpi: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity=".22"/><path d="M12 8v8M8 12h8"/>',
+        readability: '<rect x="4" y="3" width="16" height="18" rx="2" fill="currentColor" fill-opacity=".12"/><path d="m8 12 2.5 2.5L16 9M8 7h5M8 17h6"/>',
+        png2jpg: '<rect x="3" y="5" width="9" height="14" rx="1.5" fill="currentColor" fill-opacity=".16"/><rect x="12" y="5" width="9" height="14" rx="1.5"/><path d="m9.5 12 5 0M13 10l2 2-2 2"/>'
+    };
+
+    // Match each card uniquely by (data-action + title text) so all 45 get distinct crisp icons
+    function iconKeyForCard(card) {
+        const a = card.dataset.action || '';
+        const nm = (card.querySelector('.tool-name')?.textContent || '').toLowerCase();
+        if (a === 'tool-v5-composer') return 'composer';
+        if (a === 'tool-img-folder-dpi') return 'folderDpi';
+        if (a === 'tool-img-batch-convert') return 'imgConvert';
+        if (a === 'tool-img-batch-resize') return 'imgResize';
+        if (a === 'tool-img-watermark') return 'imgWatermark';
+        if (a === 'tool-img-dpi-fix') return 'dpiAudit';
+        if (a === 'tool-dpi-checker') return 'dpiCheck';
+        if (a === 'tool-merge-split') return nm.includes('split') ? 'split' : 'merge';
+        if (a === 'tool-rearrange') {
+            if (nm.includes('replace')) return 'replacePages';
+            if (nm.includes('remove')) return 'removePages';
+            return 'rearrange';
+        }
+        if (a === 'tool-crop') return 'crop';
+        if (a === 'tool-scan-warp') return 'scanWarp';
+        if (a === 'tool-img2pdf') return 'img2pdf';
+        if (a === 'tool-word2pdf') return 'word2pdf';
+        if (a === 'tool-excel2pdf') return 'excel2pdf';
+        if (a === 'tool-html-merger') return 'html2pdf';
+        if (a === 'tool-scan') return 'camera';
+        if (a === 'tool-pdf2jpg') return 'pdf2jpg';
+        if (a === 'tool-extractor') return 'pdf2word';
+        if (a === 'tool-pdf2excel') return 'pdf2excel';
+        if (a === 'tool-pdf2ppt') return 'pdf2ppt';
+        if (a === 'tool-ocr') return 'ocr';
+        if (a === 'tool-pdf2pdfa') return 'pdfa';
+        if (a === 'tool-editor') return nm.includes('sign') ? 'sign' : 'editor';
+        if (a === 'tool-page-numbers') return 'pageNum';
+        if (a === 'tool-watermark') return 'watermark';
+        if (a === 'tool-replace-image') return 'replaceImg';
+        if (a === 'tool-sentence-editor') return 'sentenceEdit';
+        if (a === 'tool-bw') return 'bw';
+        if (a === 'tool-darken-font') return 'darkenFont';
+        if (a === 'tool-compress') {
+            if (nm.includes('turnitin')) return 'turnitin';
+            if (nm.includes('selective')) return 'selectiveDpi';
+            return 'compress';
+        }
+        if (a === 'tool-protect') return nm.includes('unlock') ? 'unlock' : 'protect';
+        if (a === 'tool-metadata') return 'metadata';
+        if (a === 'tool-flatten') return 'flatten';
+        if (a === 'tool-compare') return 'compare';
+        if (a === 'tool-repair') return nm.includes('link') ? 'repairLinks' : 'repair';
+        if (a === 'tool-readability') return 'readability';
+        if (a === 'tool-png-to-jpg') return 'png2jpg';
+        return 'all';
+    }
+
+    function svg(name, cls = 'v5-svg') {
+        return wrap(PATHS[name] || PATHS.all, cls);
+    }
+
+    function upgradeDashboardIcons() {
+        // Brand logo
+        const logo = document.querySelector('.logo-icon');
+        if (logo) logo.innerHTML = svg('brand', 'v5-svg');
+        // Header V6 icon slots (100% offline, zero font wait)
+        document.querySelectorAll('.v6-ic-slot[data-ic]').forEach(el => {
+            el.style.display = 'inline-flex';
+            el.innerHTML = svg(el.dataset.ic, 'v5-svg-sm');
+        });
+        // Header buttons (legacy fallback if present)
+        const btnReader = document.getElementById('v5-btn-reader');
+        if (btnReader) { const sp = btnReader.querySelector('.material-symbols-outlined'); if (sp) sp.outerHTML = svg('eye', 'v5-svg-sm'); }
+        const btnGuide = document.getElementById('v5-btn-guide');
+        if (btnGuide) { const sp = btnGuide.querySelector('.material-symbols-outlined'); if (sp) sp.outerHTML = svg('guide', 'v5-svg-sm'); }
+        const priv = document.querySelector('.privacy-pill .material-symbols-outlined');
+        if (priv) priv.outerHTML = svg('shield', 'v5-svg-sm');
+        const srchIc = document.querySelector('.search-box-wrap .search-icon');
+        if (srchIc) srchIc.outerHTML = svg('search', 'v5-svg search-icon');
+
+        // Upgrade chrome icons (breadcrumb back/reset/default) too so zero font-wait!
+        const bcBack = document.querySelector('#back-to-dash .material-symbols-outlined');
+        if (bcBack) bcBack.outerHTML = svg('arrowBack', 'v5-svg-sm');
+        const bcDef = document.getElementById('breadcrumb-icon');
+        if (bcDef && bcDef.classList.contains('material-symbols-outlined')) {
+            bcDef.classList.remove('material-symbols-outlined');
+            bcDef.innerHTML = svg('build', 'v5-svg-sm');
+        }
+        const bcRst = document.querySelector('#breadcrumb-reset-btn .material-symbols-outlined');
+        if (bcRst) bcRst.outerHTML = svg('restart', 'v5-svg-sm');
+        const srchClr = document.querySelector('#search-clear .material-symbols-outlined');
+        if (srchClr) srchClr.outerHTML = svg('close', 'v5-svg-sm');
+
+        // Filter pills
+        const catIcon = { all: 'all', workflow: 'workflow', images: 'images', organize: 'organize', 'convert-to': 'convertTo', 'convert-from': 'convertFrom', 'edit-sign': 'editSign', security: 'security' };
+        document.querySelectorAll('.filter-pill').forEach(p => {
+            const ic = p.querySelector('.material-symbols-outlined');
+            if (ic) ic.outerHTML = svg(catIcon[p.dataset.cat] || 'all', 'v5-svg-sm');
+        });
+
+        // Category headers
+        document.querySelectorAll('.category-group').forEach(g => {
+            const ic = g.querySelector('.category-header-title .material-symbols-outlined');
+            if (ic) ic.outerHTML = svg(catIcon[g.dataset.cat] || 'all', 'v5-svg-sm');
+        });
+
+        // Every single tool card gets its own unique crisp duotone SVG icon!
+        document.querySelectorAll('.tool-card').forEach(card => {
+            const key = iconKeyForCard(card);
+            card.dataset.v5Icon = key;
+            const box = card.querySelector('.icon-wrapper');
+            if (box) box.innerHTML = svg(key, 'v5-svg');
+        });
+    }
+
+    window.V5Icons = { svg, iconKeyForCard, upgradeDashboardIcons };
+    window.V6Icons = window.V5Icons;
+})();
+
+</script>
+    <script>
 /* inlined: js/core/v5-reader.js */
 /* V5Reader — Adobe Acrobat Reader-Grade Big Preview & Synced Before/After PDF Compare */
 (function () {
@@ -9459,6 +10595,8 @@
         outlineCache: null
     };
 
+    const ic = (name, cls = 'v5-svg-sm') => window.V5Icons ? window.V5Icons.svg(name, cls) : '';
+
     function buildDom() {
         if (modal) return modal;
         modal = document.createElement('div');
@@ -9469,19 +10607,19 @@
                 <div class="v5r-topbar">
                     <div class="v5r-tb-group">
                         <button type="button" class="v5r-btn" id="v5r-rail-toggle" title="Toggle Sidebar (Thumbnails / Bookmarks)">
-                            <span class="material-symbols-outlined">view_sidebar</span>
+                            ${ic('viewSidebar')}
                         </button>
                         <div class="v5r-doc-title" id="v5r-doc-title">Document Preview</div>
                         <span class="v5r-size-pill" id="v5r-size-pill"></span>
                     </div>
                     <div class="v5r-tb-group">
-                        <button type="button" class="v5r-btn" id="v5r-prev" title="Previous Page (←)"><span class="material-symbols-outlined">chevron_left</span></button>
+                        <button type="button" class="v5r-btn" id="v5r-prev" title="Previous Page (←)">${ic('chevLeft')}</button>
                         <input type="number" id="v5r-page-in" class="v5r-page-in" min="1" value="1">
                         <span class="v5r-pg-tot" id="v5r-pg-tot">/ 1</span>
-                        <button type="button" class="v5r-btn" id="v5r-next" title="Next Page (→)"><span class="material-symbols-outlined">chevron_right</span></button>
+                        <button type="button" class="v5r-btn" id="v5r-next" title="Next Page (→)">${ic('chevRight')}</button>
                     </div>
                     <div class="v5r-tb-group">
-                        <button type="button" class="v5r-btn" id="v5r-zoom-out" title="Zoom Out (-)"><span class="material-symbols-outlined">remove</span></button>
+                        <button type="button" class="v5r-btn" id="v5r-zoom-out" title="Zoom Out (-)">${ic('minus')}</button>
                         <select id="v5r-zoom-sel" class="v5r-select" title="Zoom Level">
                             <option value="fit-width">Fit Width</option>
                             <option value="fit-page">Fit Page</option>
@@ -9494,8 +10632,8 @@
                             <option value="3">300%</option>
                             <option value="4">400%</option>
                         </select>
-                        <button type="button" class="v5r-btn" id="v5r-zoom-in" title="Zoom In (+)"><span class="material-symbols-outlined">add</span></button>
-                        <button type="button" class="v5r-btn" id="v5r-rotate" title="Rotate View 90°"><span class="material-symbols-outlined">rotate_right</span></button>
+                        <button type="button" class="v5r-btn" id="v5r-zoom-in" title="Zoom In (+)">${ic('plus')}</button>
+                        <button type="button" class="v5r-btn" id="v5r-rotate" title="Rotate View 90°">${ic('rotateRight')}</button>
                         <select id="v5r-view-mode" class="v5r-select" title="Page Layout">
                             <option value="continuous">Scroll</option>
                             <option value="single">Single</option>
@@ -9510,19 +10648,19 @@
                             <button type="button" class="v5r-btn-sm" id="v5r-find-next" title="Next Match">↓</button>
                         </div>
                         <button type="button" class="v5r-btn" id="v5r-cmp-toggle" style="display:none;" title="Switch Compare Mode">
-                            <span class="material-symbols-outlined">compare</span> <span id="v5r-cmp-lbl">Split</span>
+                            ${ic('compare')} <span id="v5r-cmp-lbl">Split</span>
                         </button>
                         <button type="button" class="v5r-btn accent" id="v5r-compress-btn" title="Open Final Compress PDF">
-                            <span class="material-symbols-outlined">bolt</span> Compress
+                            ${ic('bolt')} Compress
                         </button>
                         <button type="button" class="v5r-btn" id="v5r-dl-btn" title="Download PDF">
-                            <span class="material-symbols-outlined">download</span>
+                            ${ic('download')}
                         </button>
                         <button type="button" class="v5r-btn" id="v5r-fullscreen" title="Fullscreen (F)">
-                            <span class="material-symbols-outlined">fullscreen</span>
+                            ${ic('fullscreen')}
                         </button>
                         <button type="button" class="v5r-btn danger" id="v5r-close" title="Close (Esc)">
-                            <span class="material-symbols-outlined">close</span>
+                            ${ic('close')}
                         </button>
                     </div>
                 </div>
@@ -10203,19 +11341,21 @@
         localStorage.setItem(CUSTOM_RECIPES_KEY, JSON.stringify(custom));
     }
 
+    const ic = (name, cls = 'v5-svg-sm') => window.V5Icons ? window.V5Icons.svg(name, cls) : '';
+
     function buildFlowBar() {
         flowBar = document.getElementById('v5-flow-bar');
         if (!flowBar) return;
         flowBar.innerHTML = `
             <div class="v5f-left">
-                <span class="v5f-badge"><span class="material-symbols-outlined">hub</span> FLOW</span>
+                <span class="v5f-badge">${ic('hub', 'v5-svg-xs')} FLOW</span>
                 <span class="v5f-doc" id="v5f-doc-info">No active PDF — open any tool or drop files into Universal Composer</span>
                 <span class="v5f-delta" id="v5f-delta" style="display:none;"></span>
             </div>
             <div class="v5f-actions">
-                <button type="button" class="v5f-btn" id="v5f-undo" title="Undo last PDF step" disabled><span class="material-symbols-outlined">undo</span></button>
-                <button type="button" class="v5f-btn" id="v5f-redo" title="Redo PDF step" disabled><span class="material-symbols-outlined">redo</span></button>
-                <button type="button" class="v5f-btn" id="v5f-preview" title="Open Big Reader Preview (P)" disabled><span class="material-symbols-outlined">visibility</span> Big Preview</button>
+                <button type="button" class="v5f-btn" id="v5f-undo" title="Undo last PDF step" disabled>${ic('undo')}</button>
+                <button type="button" class="v5f-btn" id="v5f-redo" title="Redo PDF step" disabled>${ic('redo')}</button>
+                <button type="button" class="v5f-btn" id="v5f-preview" title="Open Big Reader Preview (P)" disabled>${ic('eye')} Big Preview</button>
                 <select id="v5f-send-sel" class="v5f-select" disabled title="Send active PDF straight into another tool">
                     <option value="">Send Next →</option>
                     <option value="tool-rearrange">Rearrange / Rotate / Delete</option>
@@ -10241,15 +11381,16 @@
                     <option value="tool-pdf2jpg">PDF → JPG</option>
                     <option value="tool-compress">Full Compress PDF Tool</option>
                 </select>
-                <button type="button" class="v5f-btn accent" id="v5f-compress" title="Always-available Final Step: Compress PDF" disabled><span class="material-symbols-outlined">bolt</span> Final Compress</button>
-                <button type="button" class="v5f-btn" id="v5f-dl" title="Download active PDF" disabled><span class="material-symbols-outlined">download</span></button>
+                <button type="button" class="v5f-btn accent" id="v5f-compress" title="Always-available Final Step: Compress PDF" disabled>${ic('bolt')} Final Compress</button>
+                <button type="button" class="v5f-btn" id="v5f-save-proj" title="Save active PDF as named Workspace Project" disabled>${ic('save')}</button>
+                <button type="button" class="v5f-btn" id="v5f-dl" title="Download active PDF" disabled>${ic('download')}</button>
                 <label class="v5f-tog" title="When ON, tool outputs stay in Flow without downloading until you click Download or Final Compress">
                     <input type="checkbox" id="v5f-chain-chk"><span>Chain</span>
                 </label>
                 <label class="v5f-tog" title="Optional local browser auto-resume across refreshes (OFF by default for max privacy)">
                     <input type="checkbox" id="v5f-autosave-chk"><span>Resume</span>
                 </label>
-                <button type="button" class="v5f-btn icon-only" id="v5f-clear" title="Clear active document" disabled><span class="material-symbols-outlined">close</span></button>
+                <button type="button" class="v5f-btn icon-only" id="v5f-clear" title="Clear active document" disabled>${ic('close')}</button>
             </div>
             <div class="v5f-recipe-strip" id="v5f-recipe-strip" style="display:none;"></div>
         `;
@@ -10268,6 +11409,7 @@
             if (tid) sendDocToTool(tid);
         });
         $('v5f-compress').addEventListener('click', () => openFinalCompress());
+        $('v5f-save-proj')?.addEventListener('click', () => window.V6Workspaces?.open(true));
         $('v5f-dl').addEventListener('click', () => {
             const a = window.V5DocBus.getActive();
             if (!a) return;
@@ -10300,6 +11442,7 @@
         $('v5f-preview').disabled = !hasPdf;
         $('v5f-send-sel').disabled = !hasPdf;
         $('v5f-compress').disabled = !hasPdf;
+        if ($('v5f-save-proj')) $('v5f-save-proj').disabled = !hasPdf;
         $('v5f-dl').disabled = !a;
         $('v5f-clear').disabled = !a;
         $('v5f-chain-chk').checked = chainMode;
@@ -10429,12 +11572,22 @@
             <div class="modal-box" style="max-width:700px;width:96vw;max-height:92vh;overflow-y:auto;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
                     <div>
-                        <div style="font-weight:800;font-size:1.05rem;"><span class="material-symbols-outlined" style="vertical-align:middle;color:var(--accent);">bolt</span> Final Step: Compress PDF</div>
+                        <div style="font-weight:800;font-size:1.05rem;display:flex;align-items:center;gap:6px;"><span style="color:var(--accent);display:inline-flex;">${ic('bolt', 'v5-svg')}</span> Final Step: Compress PDF</div>
                         <div style="font-size:0.78rem;color:var(--muted);" id="v5fc-doc-lbl">—</div>
                     </div>
-                    <button type="button" class="frem" id="v5fc-close"><span class="material-symbols-outlined">close</span></button>
+                    <button type="button" class="frem" id="v5fc-close">${ic('close')}</button>
                 </div>
                 <div id="v5fc-bytes-panel" class="cbox" style="margin:0 0 10px 0;padding:10px 12px;"></div>
+                <div class="v6-autoopt-card" id="v5fc-autoopt-bar" style="margin-bottom:10px;">
+                    <div class="v6-autoopt-info">
+                        <strong>${ic('autoOpt', 'v5-svg-xs')} Smart Auto-Optimize</strong>
+                        <span id="v5fc-autoopt-msg">Analyze Byte Breakdown and pick the best lossless/DPI settings automatically.</span>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-shrink:0;">
+                        <button type="button" class="v5f-btn" id="v5fc-autoopt-apply">Apply Best</button>
+                        <button type="button" class="v5f-btn accent" id="v5fc-autoopt-run">Auto-Run</button>
+                    </div>
+                </div>
                 <div class="v5fc-presets">
                     <button type="button" class="dchip active" data-fc="balanced">Balanced (150 DPI)</button>
                     <button type="button" class="dchip" data-fc="email">Email Small (96 DPI)</button>
@@ -10478,12 +11631,12 @@
                         <div class="sc"><div class="sv" id="v5fc-rs">—</div><div class="sl2">Saved</div></div>
                     </div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-                        <button type="button" class="btn bto" id="v5fc-compare" style="flex:1;"><span class="material-symbols-outlined">compare</span> Compare Before/After</button>
-                        <button type="button" class="btn" id="v5fc-dl" style="flex:1;"><span class="material-symbols-outlined">download</span> Download Final PDF</button>
+                        <button type="button" class="btn bto" id="v5fc-compare" style="flex:1;">${ic('compare')} Compare Before/After</button>
+                        <button type="button" class="btn" id="v5fc-dl" style="flex:1;">${ic('download')} Download Final PDF</button>
                     </div>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-                    <button type="button" class="btn" id="v5fc-run" style="flex:2;"><span class="material-symbols-outlined">bolt</span> Run Final Compression</button>
+                    <button type="button" class="btn" id="v5fc-run" style="flex:2;">${ic('bolt')} Run Final Compression</button>
                     <button type="button" class="btn bto" id="v5fc-full-tool" style="flex:1;">Open Full Compressor</button>
                 </div>
             </div>
@@ -10504,6 +11657,26 @@
         compModal.addEventListener('click', e => { if (e.target === compModal) compModal.style.display = 'none'; });
         $('v5fc-full-tool').addEventListener('click', () => { compModal.style.display = 'none'; sendDocToTool('tool-compress'); });
         $('v5fc-run').addEventListener('click', runFinalCompression);
+        const applyAutoOpt = async (andRun) => {
+            const a = window.V5DocBus.getActive();
+            if (!a || !window.V6AutoOpt) return;
+            const rec = await window.V6AutoOpt.analyze(a.bytes);
+            if (!rec) return;
+            $('v5fc-dpi').value = rec.userDPI;
+            $('v5fc-q').value = rec.userQ;
+            $('v5fc-qv').textContent = rec.userQ + '%';
+            $('v5fc-dedup-imgs').checked = rec.dedupOnly || rec.dedupImgs;
+            $('v5fc-dedup-fonts').checked = rec.dedupFontsOnly;
+            $('v5fc-lossless-only').checked = rec.dedupFontsSkipImgs;
+            $('v5fc-overhead').checked = rec.stripOverhead;
+            $('v5fc-adaptive').checked = rec.selectedEngine === 'adaptive';
+            $('v5fc-autoopt-msg').textContent = `${rec.strategyLabel} — ${rec.reasons.join(' · ')}`;
+            compModal.querySelectorAll('[data-fc]').forEach(b => b.classList.remove('active'));
+            window.toast?.(`Auto-Optimize applied: ${rec.strategyLabel}`, 'success');
+            if (andRun) runFinalCompression();
+        };
+        $('v5fc-autoopt-apply')?.addEventListener('click', () => applyAutoOpt(false));
+        $('v5fc-autoopt-run')?.addEventListener('click', () => applyAutoOpt(true));
         $('v5fc-dl').addEventListener('click', () => {
             if (!lastCompResult) return;
             origRawDl(lastCompResult.outBytes, lastCompResult.outName, 'application/pdf');
@@ -10539,6 +11712,13 @@
         compModal.style.display = 'flex';
         if (typeof window.__renderMiniByteBreakdown === 'function') {
             window.__renderMiniByteBreakdown('v5fc-bytes-panel', a.bytes).catch(() => {});
+        }
+        if (window.V6AutoOpt && document.getElementById('v5fc-autoopt-msg')) {
+            document.getElementById('v5fc-autoopt-msg').textContent = 'Analyzing internal streams…';
+            window.V6AutoOpt.analyze(a.bytes).then(rec => {
+                const msg = document.getElementById('v5fc-autoopt-msg');
+                if (msg && rec) msg.textContent = `Recommended: ${rec.strategyLabel} (${rec.reasons.join(' · ')})`;
+            }).catch(() => {});
         }
     }
 
@@ -10894,13 +12074,13 @@
                 row.className = 'v5c-file-row';
                 row.draggable = true;
                 row.innerHTML = `
-                    <span class="material-symbols-outlined drag-handle">drag_indicator</span>
+                    <span class="drag-handle" style="display:inline-flex;align-items:center;">${window.V5Icons ? window.V5Icons.svg('drag', 'v5-svg-sm') : '⋮⋮'}</span>
                     <span class="v4-pill working">${fMeta.type}</span>
                     <strong style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${fMeta.name}</strong>
                     <span style="font-size:0.76rem;color:var(--muted);">${cnt} page(s)</span>
                     <button type="button" class="dchip" data-fup="${idx}">↑</button>
                     <button type="button" class="dchip" data-fdn="${idx}">↓</button>
-                    <button type="button" class="frem" data-fdel="${fid}"><span class="material-symbols-outlined" style="font-size:16px;">close</span></button>
+                    <button type="button" class="frem" data-fdel="${fid}">${window.V5Icons ? window.V5Icons.svg('close', 'v5-svg-xs') : '×'}</button>
                 `;
                 row.querySelector('[data-fup]').onclick = () => moveFileGroup(seenF, idx, idx - 1);
                 row.querySelector('[data-fdn]').onclick = () => moveFileGroup(seenF, idx, idx + 1);
@@ -11146,6 +12326,8 @@
         'tool-rearrange': ['Drag thumbnails to reorder, rotate, delete, or jump to Paired Bubble Swap.', 'Click Big Preview to inspect full sharpness at any zoom.', 'Send straight to Watermark / Page Numbers / Compress PDF!']
     };
 
+    const ic = (name, cls = 'v5-svg-sm') => window.V5Icons ? window.V5Icons.svg(name, cls) : '';
+
     function buildDrawer() {
         if (drawer) return drawer;
         drawer = document.createElement('div');
@@ -11155,10 +12337,10 @@
             <div class="v5g-panel" role="dialog" aria-label="Easy Interactive Guide">
                 <div class="v5g-hdr">
                     <div>
-                        <div class="v5g-title"><span class="material-symbols-outlined">school</span> V5 Easy Guide</div>
-                        <div class="v5g-sub">Plain-English workflows, cheat sheets &amp; 1-click recipes</div>
+                        <div class="v5g-title">${ic('guide', 'v5-svg')} V6 Easy Guide</div>
+                        <div class="v5g-sub">Plain-English workflows, Auto-Optimize, Batch Pipelines &amp; Workspaces</div>
                     </div>
-                    <button type="button" class="v5r-btn danger" id="v5g-close" title="Close (Esc)"><span class="material-symbols-outlined">close</span></button>
+                    <button type="button" class="v5r-btn danger" id="v5g-close" title="Close (Esc)">${ic('close')}</button>
                 </div>
                 <div class="v5g-tabs">
                     <button type="button" class="v5g-tab active" data-gtab="map">Start Here</button>
@@ -11171,32 +12353,32 @@
                         <h4>What do you want to do?</h4>
                         <div class="v5g-grid">
                             <button type="button" class="v5g-card" data-gopen="tool-v5-composer">
-                                <span class="material-symbols-outlined" style="color:#6366f1">auto_awesome_motion</span>
+                                <span style="color:#6366f1;display:inline-flex;">${ic('composer', 'v5-svg')}</span>
                                 <strong>Combine ANY files &amp; rearrange</strong>
                                 <small>Images + PDF + Word + Excel + TXT/HTML → swap/delete pages → compress</small>
                             </button>
                             <button type="button" class="v5g-card" data-gopen="tool-compress">
-                                <span class="material-symbols-outlined" style="color:#10b981">compress</span>
+                                <span style="color:#10b981;display:inline-flex;">${ic('compress', 'v5-svg')}</span>
                                 <strong>Shrink a huge PDF fast</strong>
-                                <small>DPI, Quality %, Ultra-Slim, Remove duplicate images/fonts only</small>
+                                <small>Auto-Optimize, DPI, Quality %, Ultra-Slim, Remove duplicate images/fonts</small>
                             </button>
                             <button type="button" class="v5g-card" data-gopen="tool-img-folder-dpi">
-                                <span class="material-symbols-outlined" style="color:#0ea5e9">drive_folder_upload</span>
+                                <span style="color:#0ea5e9;display:inline-flex;">${ic('folderDpi', 'v5-svg')}</span>
                                 <strong>Compress a folder of images to DPI</strong>
                                 <small>Creates <code>folder_DPI</code> inside it (or ZIP fallback)</small>
                             </button>
                             <button type="button" class="v5g-card" data-gopen="tool-darken-font">
-                                <span class="material-symbols-outlined" style="color:#f59e0b">contrast</span>
+                                <span style="color:#f59e0b;display:inline-flex;">${ic('darkenFont', 'v5-svg')}</span>
                                 <strong>Make faded / scanned text dark black</strong>
                                 <small>Keeps colored signatures intact with digital-sharp mode</small>
                             </button>
                             <button type="button" class="v5g-card" data-gopen="tool-readability">
-                                <span class="material-symbols-outlined" style="color:#ec4899">fact_check</span>
+                                <span style="color:#ec4899;display:inline-flex;">${ic('readability', 'v5-svg')}</span>
                                 <strong>Check Turnitin / Word readability</strong>
                                 <small>Verify selectable text, fonts &amp; DOCX export readiness</small>
                             </button>
                             <button type="button" class="v5g-card" data-gopen="tool-rearrange">
-                                <span class="material-symbols-outlined" style="color:#8b5cf6">swap_horiz</span>
+                                <span style="color:#8b5cf6;display:inline-flex;">${ic('replacePages', 'v5-svg')}</span>
                                 <strong>Swap, reorder or delete PDF pages</strong>
                                 <small>Paired numbered bubbles #1↔#1 + Undo/Redo</small>
                             </button>
@@ -11573,6 +12755,935 @@ window.resetActiveTool = function() {
                 console.warn('Reset error:', err);
             }
         };
+
+</script>
+    <script>
+/* inlined: js/core/v6-auto-opt.js */
+/* V6 Smart Auto-Optimize — Byte-Breakdown-driven optimal compression strategy picker */
+(function () {
+    'use strict';
+
+    async function analyze(buf) {
+        if (!buf) return null;
+        await window.V5Libs?.ensureCoreAndInit?.();
+        const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+        const total = Math.max(1, u8.byteLength || 1);
+        let bd = null;
+        let sc = null;
+        try {
+            if (typeof window.__analyzePdfByteBreakdown === 'function') {
+                bd = await window.__analyzePdfByteBreakdown(u8, total);
+            }
+        } catch (e) {}
+        try {
+            if (typeof window.__inspectPdfEmbeddedImages === 'function') {
+                sc = await window.__inspectPdfEmbeddedImages(u8, false);
+            }
+        } catch (e) {}
+
+        const catBytes = (keyRe) => {
+            if (!bd || !Array.isArray(bd.categories)) return 0;
+            return bd.categories
+                .filter(c => keyRe.test((c.key || '') + ' ' + (c.label || '')))
+                .reduce((s, c) => s + (c.bytes || 0), 0);
+        };
+        const imgBytes = catBytes(/image/i);
+        const fontBytes = catBytes(/font/i);
+        const annotBytes = catBytes(/link|annot/i);
+        const overheadBytes = catBytes(/overhead|meta|misc|icc|orphan/i);
+        const dupImgCount = sc?.dupCopies || 0;
+        const dupImgBytes = sc?.dupWasteBytes || 0;
+        const dupFontCount = bd?.totalFontDupCopies || 0;
+        const dupFontBytes = bd?.totalFontDupBytes || 0;
+        const pageCount = Math.max(1, bd?.pageCount || window.V5DocBus?.getActive?.()?.pageCount || 1);
+
+        const imgRatio = imgBytes / total;
+        const dupFontRatio = dupFontBytes / total;
+        const dupImgRatio = dupImgBytes / total;
+        const overheadRatio = overheadBytes / total;
+        const bytesPerPage = total / pageCount;
+
+        const reasons = [];
+        let strategy = 'balanced';
+        let strategyLabel = 'Balanced Smart Stream (150 DPI)';
+        let userDPI = 150;
+        let userQ = 74;
+        let selectedEngine = 'stream';
+        let dedupFontsOnly = dupFontCount > 0;
+        let dedupFontsSkipImgs = false;
+        let dedupImgs = dupImgCount > 0;
+        let stripOverhead = overheadBytes > 80 * 1024 || overheadRatio >= 0.06;
+        let stripAnnots = annotBytes > 300 * 1024 || annotBytes / total >= 0.15;
+
+        const fmt = window.fmtB || (b => Math.round(b / 1024) + ' KB');
+        if (dupFontCount > 0) reasons.push(`${dupFontCount} redundant font copy/copies (${fmt(dupFontBytes)})`);
+        if (dupImgCount > 0) reasons.push(`${dupImgCount} duplicate image(s) (${fmt(dupImgBytes)})`);
+        if (imgRatio >= 0.35) reasons.push(`images = ${Math.round(imgRatio * 100)}% of file`);
+        if (stripOverhead) reasons.push(`overhead = ${fmt(overheadBytes)}`);
+        if (stripAnnots) reasons.push(`links/annots = ${fmt(annotBytes)}`);
+
+        if ((dupFontRatio >= 0.18 || dupFontBytes >= 1024 * 1024) && imgRatio < 0.25) {
+            strategy = 'lossless-font-dedup';
+            strategyLabel = 'Lossless Redundant Font Dedup (Images Untouched)';
+            userDPI = 0;
+            userQ = 95;
+            selectedEngine = 'stream';
+            dedupFontsOnly = true;
+            dedupFontsSkipImgs = true;
+            dedupImgs = dupImgCount > 0;
+        } else if (imgRatio >= 0.45 && bytesPerPage > 1.2 * 1024 * 1024) {
+            strategy = 'adaptive-96';
+            strategyLabel = 'Ultra-Slim Adaptive (96 DPI, Q62)';
+            userDPI = 96;
+            userQ = 62;
+            selectedEngine = 'adaptive';
+            dedupImgs = true;
+            dedupFontsOnly = true;
+            stripOverhead = true;
+        } else if (imgRatio >= 0.45 && bytesPerPage > 450 * 1024) {
+            strategy = 'adaptive-120';
+            strategyLabel = 'Adaptive Heavy-Image Slim (120 DPI, Q68)';
+            userDPI = 120;
+            userQ = 68;
+            selectedEngine = 'adaptive';
+            dedupImgs = true;
+            dedupFontsOnly = true;
+            stripOverhead = true;
+        } else if (imgRatio >= 0.40) {
+            strategy = 'balanced-150';
+            strategyLabel = 'Smart Stream + Dedup (150 DPI, Q74)';
+            userDPI = 150;
+            userQ = 74;
+            selectedEngine = 'stream';
+            dedupImgs = true;
+            dedupFontsOnly = true;
+        } else if (dupImgRatio >= 0.08 || dupFontRatio >= 0.08 || overheadRatio >= 0.08) {
+            strategy = 'lossless-cleanup';
+            strategyLabel = 'Lossless Dedup & Overhead Cleanup (DPI Kept)';
+            userDPI = 0;
+            userQ = 85;
+            selectedEngine = 'stream';
+            dedupImgs = dupImgCount > 0;
+            dedupFontsOnly = dupFontCount > 0;
+            dedupFontsSkipImgs = true;
+            stripOverhead = true;
+        } else if (imgBytes === 0 && fontBytes > 0) {
+            strategy = 'vector-clean';
+            strategyLabel = 'Vector-Safe Lossless Stream Clean';
+            userDPI = 0;
+            userQ = 90;
+            dedupFontsOnly = true;
+            dedupFontsSkipImgs = true;
+            stripOverhead = true;
+        }
+
+        if (!reasons.length) reasons.push('balanced mix — preserving sharpness while tightening streams');
+
+        const estSavedBytes = Math.min(
+            total * 0.92,
+            dupFontBytes + dupImgBytes + (stripOverhead ? overheadBytes * 0.65 : 0) +
+            (userDPI > 0 ? imgBytes * (userDPI <= 96 ? 0.62 : userDPI <= 120 ? 0.48 : 0.30) : 0)
+        );
+        const estimatedSavingsPct = Math.max(0, Math.min(92, Math.round((estSavedBytes / total) * 100)));
+
+        return {
+            strategy,
+            strategyLabel,
+            userDPI,
+            userQ,
+            selectedEngine,
+            dedupOnly: dedupImgs,
+            dedupImgs,
+            dedupFontsOnly,
+            dedupFontsSkipImgs,
+            stripOverhead,
+            stripAnnots,
+            stats: { totalBytes: total, imgBytes, fontBytes, annotBytes, overheadBytes, dupImgCount, dupImgBytes, dupFontCount, dupFontBytes, pageCount },
+            reasons,
+            estimatedSavingsPct
+        };
+    }
+
+    async function applyAndRun(bytes, name, onProgress) {
+        const rec = await analyze(bytes);
+        if (!rec) throw new Error('Could not analyze PDF');
+        if (typeof window.__compressSingleBuffer === 'function') {
+            const res = await window.__compressSingleBuffer(bytes, name || 'document.pdf', {
+                optGray: false,
+                optMeta: rec.stripOverhead,
+                userQ: rec.userQ,
+                userDPI: rec.userDPI,
+                selectedEngine: rec.selectedEngine,
+                overrides: [],
+                applyPdfa: false,
+                pdfaStd: '2b',
+                deepReembed: false,
+                stripAllImages: false,
+                dedupOnly: rec.dedupImgs && !rec.dedupFontsSkipImgs,
+                dedupFontsOnly: rec.dedupFontsOnly,
+                dedupFontsSkipImgs: rec.dedupFontsSkipImgs,
+                stripLinks: false,
+                stripLinksScope: 'sections',
+                stripLinksPages: '',
+                stripLinksUncolor: false,
+                stripAnnots: rec.stripAnnots,
+                stripOverhead: rec.stripOverhead,
+                stripFonts: false,
+                stripFontsMode: 'force-text'
+            }, onProgress || (() => {}));
+            return { outBytes: res.outBytes, recommendation: rec };
+        }
+        const doc = await window.PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true, throwOnInvalidObject: false });
+        if (rec.dedupFontsOnly && typeof window.__dedupFontStreamsDoc === 'function') window.__dedupFontStreamsDoc(doc);
+        const outBytes = await doc.save({ useObjectStreams: true });
+        return { outBytes, recommendation: rec };
+    }
+
+    function applyToSmartCompressUI(rec) {
+        if (!rec) return;
+        const setChk = (id, v) => {
+            const el = document.getElementById(id);
+            if (el) { el.checked = Boolean(v); el.dispatchEvent(new Event('change')); }
+        };
+        const setVal = (id, v) => {
+            const el = document.getElementById(id);
+            if (el) { el.value = v; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); }
+        };
+        setVal('custom-dpi-input', rec.userDPI);
+        setVal('qs', rec.userQ);
+        setChk('comp-dedup-only', rec.dedupImgs && !rec.dedupFontsSkipImgs);
+        setChk('comp-dedup-fonts-only', rec.dedupFontsOnly);
+        setChk('comp-dedup-fonts-skip-imgs', rec.dedupFontsSkipImgs);
+        setChk('comp-strip-overhead', rec.stripOverhead);
+        setChk('comp-strip-annots', rec.stripAnnots);
+        // Sync top quick-cleanup checkboxes via data-sync
+        const syncMap = {
+            'comp-dedup-only': rec.dedupImgs && !rec.dedupFontsSkipImgs,
+            'comp-dedup-fonts-only': rec.dedupFontsOnly,
+            'comp-dedup-fonts-skip-imgs': rec.dedupFontsSkipImgs,
+            'comp-strip-overhead': rec.stripOverhead,
+            'comp-strip-annots': rec.stripAnnots
+        };
+        Object.entries(syncMap).forEach(([k, v]) => {
+            document.querySelectorAll(`[data-sync="${k}"]`).forEach(el => {
+                el.checked = Boolean(v);
+                el.closest('.ckg')?.classList.toggle('active', Boolean(v));
+            });
+        });
+        const radio = document.querySelector(`input[name="comp-engine-radio"][value="${rec.selectedEngine}"]`);
+        if (radio) { radio.checked = true; radio.dispatchEvent(new Event('change')); }
+    }
+
+    function injectIntoSmartCompress() {
+        const anchor = document.getElementById('comp-bytes-panel');
+        if (!anchor || document.getElementById('comp-autoopt-bar')) return;
+        const ic = (n) => window.V5Icons ? window.V5Icons.svg(n, 'v5-svg-xs') : '';
+        const bar = document.createElement('div');
+        bar.id = 'comp-autoopt-bar';
+        bar.className = 'v6-autoopt-card';
+        bar.style.margin = '8px 0';
+        bar.innerHTML = `
+            <div class="v6-autoopt-info">
+                <strong>${ic('autoOpt')} V6 Smart Auto-Optimize</strong>
+                <span id="comp-autoopt-msg">Loads Byte Breakdown &amp; picks optimal font dedup, image dedup, overhead cleanup &amp; DPI.</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+                <button type="button" class="v5f-btn" id="comp-autoopt-btn">Analyze &amp; Apply Best</button>
+            </div>
+        `;
+        anchor.insertAdjacentElement('afterend', bar);
+        document.getElementById('comp-autoopt-btn')?.addEventListener('click', async () => {
+            const inp = document.getElementById('fi');
+            const f = inp?.files?.[0] || window.V5DocBus?.getActiveFile?.();
+            if (!f) { window.toast?.('Load a PDF first (or use the active Flow PDF).', 'warning'); return; }
+            const msg = document.getElementById('comp-autoopt-msg');
+            msg.textContent = 'Analyzing Byte Breakdown…';
+            try {
+                const buf = new Uint8Array(await f.arrayBuffer());
+                const rec = await analyze(buf);
+                applyToSmartCompressUI(rec);
+                msg.textContent = `Applied: ${rec.strategyLabel} — ${rec.reasons.join(' · ')} (~${rec.estimatedSavingsPct}% est. savings)`;
+                window.toast?.(`Auto-Optimize applied: ${rec.strategyLabel}`, 'success');
+            } catch (e) {
+                msg.textContent = 'Analysis failed: ' + e.message;
+                window.toast?.('Auto-Optimize error: ' + e.message, 'error');
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', injectIntoSmartCompress);
+    window.V6AutoOpt = { analyze, applyAndRun, applyToSmartCompressUI, injectIntoSmartCompress };
+})();
+
+</script>
+    <script>
+/* inlined: js/core/v6-pipeline.js */
+/* V6 Visual Batch Pipeline Builder — Chain, reorder, save & batch-run headless transforms across multiple PDFs */
+(function () {
+    'use strict';
+
+    const STORE_KEY = 'v6_custom_pipelines';
+    const ic = (n, cls = 'v5-svg-sm') => window.V5Icons ? window.V5Icons.svg(n, cls) : '';
+
+    const STEP_CATALOG = [
+        { id: 'auto-optimize', label: 'Smart Auto-Optimize', desc: 'Reads Byte Breakdown & picks best dedup + DPI automatically', color: '#6366f1', params: [] },
+        { id: 'dedup-fonts', label: 'Dedup Redundant Fonts', desc: 'Losslessly collapses duplicate embedded FontFile streams', color: '#0ea5e9', params: [] },
+        { id: 'dedup-images', label: 'Remove Duplicate Images', desc: 'Collapses identical embedded image objects', color: '#10b981', params: [] },
+        { id: 'compress-dpi', label: 'Compress DPI & Quality', desc: 'Downsamples embedded images & re-encodes JPEG', color: '#059669', params: [{ key: 'dpi', label: 'DPI', type: 'number', def: 150, min: 0, max: 600 }, { key: 'quality', label: 'Quality %', type: 'number', def: 74, min: 20, max: 100 }] },
+        { id: 'grayscale', label: 'Grayscale Images', desc: 'Converts embedded images to grayscale', color: '#64748b', params: [{ key: 'dpi', label: 'DPI', type: 'number', def: 150, min: 0, max: 600 }] },
+        { id: 'strip-metadata', label: 'Strip Metadata & Overhead', desc: 'Clears Info metadata, XMP, ICC & orphan objects', color: '#f59e0b', params: [] },
+        { id: 'strip-annots', label: 'Remove Links & Annots', desc: 'Strips hyperlinks, bookmarks & annotations', color: '#ef4444', params: [] },
+        { id: 'flatten', label: 'Flatten Form Fields', desc: 'Flattens interactive AcroForm fields onto pages', color: '#8b5cf6', params: [] },
+        { id: 'page-numbers', label: 'Stamp Page Numbers', desc: 'Adds clean footer page numbers to every page', color: '#ec4899', params: [{ key: 'start', label: 'Start #', type: 'number', def: 1, min: 1, max: 9999 }, { key: 'pos', label: 'Align', type: 'select', def: 'center', opts: ['left', 'center', 'right'] }] },
+        { id: 'watermark', label: 'Stamp Text Watermark', desc: 'Adds diagonal translucent watermark across pages', color: '#f97316', params: [{ key: 'text', label: 'Text', type: 'text', def: 'CONFIDENTIAL' }, { key: 'opacity', label: 'Opacity', type: 'number', def: 0.16, min: 0.05, max: 0.8 }] }
+    ];
+
+    const PRESETS = [
+        {
+            id: 'preset-thesis',
+            name: 'Thesis Cleanup',
+            steps: [
+                { id: 'dedup-fonts', cfg: {} },
+                { id: 'dedup-images', cfg: {} },
+                { id: 'page-numbers', cfg: { start: 1, pos: 'center' } },
+                { id: 'compress-dpi', cfg: { dpi: 150, quality: 74 } }
+            ]
+        },
+        {
+            id: 'preset-lossless',
+            name: 'Lossless Dedup Batch',
+            steps: [
+                { id: 'dedup-fonts', cfg: {} },
+                { id: 'dedup-images', cfg: {} },
+                { id: 'strip-metadata', cfg: {} }
+            ]
+        },
+        {
+            id: 'preset-email',
+            name: 'Email Small + Watermark',
+            steps: [
+                { id: 'watermark', cfg: { text: 'REVIEW COPY', opacity: 0.15 } },
+                { id: 'strip-metadata', cfg: {} },
+                { id: 'compress-dpi', cfg: { dpi: 96, quality: 62 } }
+            ]
+        }
+    ];
+
+    let modal = null;
+    let activeSteps = JSON.parse(JSON.stringify(PRESETS[0].steps));
+    let queueFiles = []; // { name, bytes: Uint8Array, status, outBytes, outName, msg }
+    let running = false;
+
+    function loadSaved() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch (e) { return []; } }
+    function saveSaved(arr) { try { localStorage.setItem(STORE_KEY, JSON.stringify(arr)); } catch (e) {} }
+    function stepMeta(id) { return STEP_CATALOG.find(s => s.id === id) || STEP_CATALOG[0]; }
+
+    async function loadPdfDoc(bytes) {
+        const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+        if (typeof window.loadPdfDocTolerant === 'function') {
+            const res = await window.loadPdfDocTolerant(window.PDFLib, u8);
+            return res && res.doc ? res.doc : res;
+        }
+        return window.PDFLib.PDFDocument.load(u8, { ignoreEncryption: true, throwOnInvalidObject: false });
+    }
+
+    async function runStep(step, bytes, name) {
+        const cfg = step.cfg || {};
+        if (step.id === 'auto-optimize' && window.V6AutoOpt) {
+            const r = await window.V6AutoOpt.applyAndRun(bytes, name);
+            return r.outBytes;
+        }
+        if (step.id === 'compress-dpi' || step.id === 'grayscale' || step.id === 'dedup-images') {
+            if (typeof window.__compressSingleBuffer === 'function') {
+                const dpi = step.id === 'dedup-images' ? 0 : (parseInt(cfg.dpi, 10) || 150);
+                const q = step.id === 'dedup-images' ? 92 : (parseInt(cfg.quality, 10) || 74);
+                const res = await window.__compressSingleBuffer(bytes, name, {
+                    optGray: step.id === 'grayscale',
+                    optMeta: false,
+                    userQ: q,
+                    userDPI: dpi,
+                    selectedEngine: 'stream',
+                    overrides: [],
+                    applyPdfa: false,
+                    pdfaStd: '2b',
+                    deepReembed: false,
+                    stripAllImages: false,
+                    dedupOnly: step.id === 'dedup-images',
+                    dedupFontsOnly: false,
+                    dedupFontsSkipImgs: false,
+                    stripLinks: false,
+                    stripLinksScope: 'sections',
+                    stripLinksPages: '',
+                    stripLinksUncolor: false,
+                    stripAnnots: false,
+                    stripOverhead: false,
+                    stripFonts: false,
+                    stripFontsMode: 'force-text'
+                }, () => {});
+                return res.outBytes;
+            }
+        }
+        if (step.id === 'dedup-fonts') {
+            const doc = await loadPdfDoc(bytes);
+            if (typeof window.__dedupFontStreamsDoc === 'function') window.__dedupFontStreamsDoc(doc);
+            return doc.save({ useObjectStreams: true });
+        }
+        if (step.id === 'strip-metadata') {
+            const doc = await loadPdfDoc(bytes);
+            doc.setTitle(''); doc.setAuthor(''); doc.setSubject(''); doc.setKeywords([]); doc.setProducer(''); doc.setCreator('');
+            try { doc.catalog.delete(window.PDFLib.PDFName.of('Metadata')); } catch (e) {}
+            return doc.save({ useObjectStreams: true });
+        }
+        if (step.id === 'strip-annots') {
+            const doc = await loadPdfDoc(bytes);
+            for (const pg of doc.getPages()) {
+                try { pg.node.delete(window.PDFLib.PDFName.of('Annots')); } catch (e) {}
+            }
+            try { doc.catalog.delete(window.PDFLib.PDFName.of('Outlines')); } catch (e) {}
+            return doc.save({ useObjectStreams: true });
+        }
+        if (step.id === 'flatten') {
+            const doc = await loadPdfDoc(bytes);
+            try { doc.getForm().flatten(); } catch (e) {}
+            return doc.save({ useObjectStreams: true });
+        }
+        if (step.id === 'page-numbers') {
+            const doc = await loadPdfDoc(bytes);
+            const font = await doc.embedFont(window.PDFLib.StandardFonts.Helvetica);
+            const start = Math.max(1, parseInt(cfg.start, 10) || 1);
+            const pos = cfg.pos || 'center';
+            const pages = doc.getPages();
+            pages.forEach((pg, i) => {
+                const { width } = pg.getSize();
+                const txt = String(start + i);
+                const tw = font.widthOfTextAtSize(txt, 10);
+                const x = pos === 'left' ? 32 : pos === 'right' ? (width - tw - 32) : (width - tw) / 2;
+                pg.drawText(txt, { x, y: 18, size: 10, font, color: window.PDFLib.rgb(0.25, 0.25, 0.3) });
+            });
+            return doc.save({ useObjectStreams: true });
+        }
+        if (step.id === 'watermark') {
+            const doc = await loadPdfDoc(bytes);
+            const font = await doc.embedFont(window.PDFLib.StandardFonts.HelveticaBold);
+            const text = String(cfg.text || 'CONFIDENTIAL');
+            const opacity = Math.max(0.05, Math.min(0.8, parseFloat(cfg.opacity) || 0.16));
+            for (const pg of doc.getPages()) {
+                const { width, height } = pg.getSize();
+                const sz = Math.max(18, Math.min(width, height) * 0.085);
+                const tw = font.widthOfTextAtSize(text, sz);
+                pg.drawText(text, {
+                    x: (width - tw * 0.72) / 2,
+                    y: height * 0.42,
+                    size: sz,
+                    font,
+                    color: window.PDFLib.rgb(0.45, 0.45, 0.52),
+                    rotate: window.PDFLib.degrees(35),
+                    opacity
+                });
+            }
+            return doc.save({ useObjectStreams: true });
+        }
+        return bytes;
+    }
+
+    async function runPipelineOnQueue() {
+        if (running || !activeSteps.length || !queueFiles.length) return;
+        running = true;
+        await window.V5Libs.ensureCoreAndInit();
+        const runBtn = modal.querySelector('#v6p-run');
+        const dlZipBtn = modal.querySelector('#v6p-dl-zip');
+        runBtn.disabled = true;
+        dlZipBtn.disabled = true;
+        const fmt = window.fmtB || (b => b + ' B');
+
+        for (let fi = 0; fi < queueFiles.length; fi++) {
+            const q = queueFiles[fi];
+            q.status = 'running';
+            q.msg = 'Starting…';
+            renderQueue();
+            try {
+                let cur = q.bytes.slice(0);
+                for (let si = 0; si < activeSteps.length; si++) {
+                    const st = activeSteps[si];
+                    q.msg = `Step ${si + 1}/${activeSteps.length}: ${stepMeta(st.id).label}`;
+                    renderQueue();
+                    cur = await runStep(st, cur, q.name);
+                }
+                q.outBytes = cur instanceof Uint8Array ? cur : new Uint8Array(cur);
+                q.outName = q.name.replace(/\.pdf$/i, '') + '_pipeline.pdf';
+                const pct = q.outBytes.length < q.bytes.length ? Math.round((1 - q.outBytes.length / q.bytes.length) * 100) : 0;
+                q.status = 'done';
+                q.msg = `${fmt(q.bytes.length)} → ${fmt(q.outBytes.length)}${pct > 0 ? ` (-${pct}%)` : ''}`;
+            } catch (err) {
+                q.status = 'error';
+                q.msg = err.message || String(err);
+            }
+            renderQueue();
+        }
+        running = false;
+        runBtn.disabled = false;
+        const okCount = queueFiles.filter(x => x.status === 'done').length;
+        dlZipBtn.disabled = okCount === 0;
+        window.toast?.(`Pipeline finished: ${okCount}/${queueFiles.length} PDF(s) ready!`, okCount ? 'success' : 'error');
+    }
+
+    function buildModal() {
+        if (modal) return modal;
+        modal = document.createElement('div');
+        modal.id = 'v6-pipeline-modal';
+        modal.className = 'v6m-overlay';
+        modal.innerHTML = `
+            <div class="v6m-box v6p-box" role="dialog" aria-label="Visual Batch Pipeline Builder">
+                <div class="v6m-hdr">
+                    <div>
+                        <div class="v6m-title">${ic('pipeline', 'v5-svg')} Visual Batch Pipeline Builder</div>
+                        <div class="v6m-sub">Chain multiple steps, reorder, save presets &amp; batch-run across any number of PDFs locally</div>
+                    </div>
+                    <button type="button" class="v5r-btn danger" id="v6p-close" title="Close (Esc)">${ic('close')}</button>
+                </div>
+                <div class="v6p-body">
+                    <div class="v6p-col">
+                        <div class="v6p-sec-lbl">1. Add Steps</div>
+                        <div class="v6p-catalog" id="v6p-catalog"></div>
+                        <div class="v6p-sec-lbl" style="margin-top:10px;">Presets &amp; Saved</div>
+                        <div class="v6p-presets" id="v6p-presets"></div>
+                    </div>
+                    <div class="v6p-col v6p-col-mid">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                            <div class="v6p-sec-lbl">2. Pipeline Steps (Order Runs Top → Bottom)</div>
+                            <div style="display:flex;gap:5px;">
+                                <input type="text" id="v6p-name" class="v6m-in" placeholder="Pipeline name…" style="width:140px;padding:4px 8px;font-size:0.75rem;">
+                                <button type="button" class="v5f-btn" id="v6p-save">${ic('save', 'v5-svg-xs')} Save</button>
+                                <button type="button" class="v5f-btn" id="v6p-clear-steps">Clear</button>
+                            </div>
+                        </div>
+                        <div class="v6p-steps" id="v6p-steps"></div>
+                    </div>
+                    <div class="v6p-col">
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <div class="v6p-sec-lbl">3. PDF Queue</div>
+                            <button type="button" class="v5f-btn" id="v6p-use-active">+ Active PDF</button>
+                        </div>
+                        <label class="v6p-drop" id="v6p-drop">
+                            <input type="file" id="v6p-files" accept=".pdf,application/pdf" multiple style="display:none;">
+                            <span>Drop PDFs here or click to select multiple</span>
+                        </label>
+                        <div class="v6p-queue" id="v6p-queue"></div>
+                        <div style="display:flex;gap:7px;margin-top:auto;padding-top:8px;">
+                            <button type="button" class="v5f-btn accent" id="v6p-run" style="flex:2;justify-content:center;">${ic('play', 'v5-svg-xs')} Run Pipeline</button>
+                            <button type="button" class="v5f-btn" id="v6p-dl-zip" disabled style="flex:1;justify-content:center;">${ic('download', 'v5-svg-xs')} ZIP</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        modal.addEventListener('click', e => { if (e.target === modal) close(); });
+        modal.querySelector('#v6p-close').addEventListener('click', close);
+        modal.querySelector('#v6p-clear-steps').addEventListener('click', () => { activeSteps = []; renderSteps(); });
+        modal.querySelector('#v6p-save').addEventListener('click', () => {
+            const name = modal.querySelector('#v6p-name').value.trim();
+            if (!name || !activeSteps.length) { window.toast?.('Enter a name and add at least 1 step.', 'warning'); return; }
+            const arr = loadSaved();
+            arr.push({ id: 'cust_' + Date.now(), name, steps: JSON.parse(JSON.stringify(activeSteps)) });
+            saveSaved(arr);
+            modal.querySelector('#v6p-name').value = '';
+            renderPresets();
+            window.toast?.(`Saved pipeline "${name}"`, 'success');
+        });
+        modal.querySelector('#v6p-use-active').addEventListener('click', () => {
+            const a = window.V5DocBus?.getActive();
+            if (!a || a.mime !== 'application/pdf') { window.toast?.('No active PDF in Flow yet.', 'warning'); return; }
+            queueFiles.push({ name: a.name, bytes: a.bytes.slice(0), status: 'queued', msg: 'Ready' });
+            renderQueue();
+        });
+        const fIn = modal.querySelector('#v6p-files');
+        fIn.addEventListener('change', async () => { await addFiles(fIn.files); fIn.value = ''; });
+        const drop = modal.querySelector('#v6p-drop');
+        drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+        drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+        drop.addEventListener('drop', async e => { e.preventDefault(); drop.classList.remove('over'); await addFiles(e.dataTransfer.files); });
+        modal.querySelector('#v6p-run').addEventListener('click', runPipelineOnQueue);
+        modal.querySelector('#v6p-dl-zip').addEventListener('click', async () => {
+            const done = queueFiles.filter(x => x.status === 'done' && x.outBytes);
+            if (!done.length) return;
+            if (done.length === 1) {
+                (window.__rawDl || window.dl)(done[0].outBytes, done[0].outName, 'application/pdf');
+                return;
+            }
+            await window.V5Libs.ensure('jszip');
+            const zip = new window.JSZip();
+            done.forEach(d => zip.file(d.outName, d.outBytes));
+            const blob = await zip.generateAsync({ type: 'blob' });
+            (window.__rawDl || window.dl)(blob, 'v6_pipeline_outputs.zip', 'application/zip');
+            window.toast?.(`Downloaded ZIP with ${done.length} PDF(s)`, 'success');
+        });
+        renderCatalog();
+        renderPresets();
+        renderSteps();
+        renderQueue();
+        return modal;
+    }
+
+    async function addFiles(fileList) {
+        for (const f of Array.from(fileList || [])) {
+            if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') continue;
+            const u8 = new Uint8Array(await f.arrayBuffer());
+            queueFiles.push({ name: f.name, bytes: u8, status: 'queued', msg: 'Ready' });
+        }
+        renderQueue();
+    }
+
+    function renderCatalog() {
+        const el = modal.querySelector('#v6p-catalog');
+        el.innerHTML = '';
+        STEP_CATALOG.forEach(s => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'v6p-cat-btn';
+            b.innerHTML = `<span class="v6p-dot" style="background:${s.color};"></span><span><strong>${s.label}</strong><small>${s.desc}</small></span><span class="v6p-plus">+</span>`;
+            b.addEventListener('click', () => {
+                const cfg = {};
+                s.params.forEach(p => { cfg[p.key] = p.def; });
+                activeSteps.push({ id: s.id, cfg });
+                renderSteps();
+            });
+            el.appendChild(b);
+        });
+    }
+
+    function renderPresets() {
+        const el = modal.querySelector('#v6p-presets');
+        el.innerHTML = '';
+        const all = [...PRESETS.map(p => ({ ...p, builtin: true })), ...loadSaved().map(p => ({ ...p, builtin: false }))];
+        all.forEach(p => {
+            const row = document.createElement('div');
+            row.className = 'v6p-preset-row';
+            row.innerHTML = `<button type="button" class="v6p-preset-btn">${p.name} <small>(${p.steps.length})</small></button>` +
+                (p.builtin ? '' : `<button type="button" class="frem" title="Delete preset">${ic('trash', 'v5-svg-xs')}</button>`);
+            row.querySelector('.v6p-preset-btn').addEventListener('click', () => {
+                activeSteps = JSON.parse(JSON.stringify(p.steps));
+                renderSteps();
+            });
+            if (!p.builtin) {
+                row.querySelector('.frem').addEventListener('click', () => {
+                    saveSaved(loadSaved().filter(x => x.id !== p.id));
+                    renderPresets();
+                });
+            }
+            el.appendChild(row);
+        });
+    }
+
+    function renderSteps() {
+        const el = modal.querySelector('#v6p-steps');
+        el.innerHTML = '';
+        if (!activeSteps.length) {
+            el.innerHTML = '<div class="v6m-empty">Click steps on the left to build your pipeline.</div>';
+            return;
+        }
+        activeSteps.forEach((st, idx) => {
+            const meta = stepMeta(st.id);
+            const card = document.createElement('div');
+            card.className = 'v6p-step-card';
+            const paramsHtml = meta.params.map(p => {
+                const v = st.cfg?.[p.key] ?? p.def;
+                if (p.type === 'select') {
+                    return `<label class="v6p-param">${p.label}: <select data-pk="${p.key}">${p.opts.map(o => `<option value="${o}" ${v === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label>`;
+                }
+                return `<label class="v6p-param">${p.label}: <input type="${p.type}" data-pk="${p.key}" value="${v}" ${p.min != null ? `min="${p.min}"` : ''} ${p.max != null ? `max="${p.max}"` : ''} ${p.key === 'opacity' ? 'step="0.05"' : ''}></label>`;
+            }).join('');
+            card.innerHTML = `
+                <div class="v6p-step-top">
+                    <span class="v6p-num" style="background:${meta.color};">${idx + 1}</span>
+                    <strong>${meta.label}</strong>
+                    <div style="margin-left:auto;display:flex;gap:3px;">
+                        <button type="button" class="dchip" data-up="${idx}" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                        <button type="button" class="dchip" data-dn="${idx}" ${idx === activeSteps.length - 1 ? 'disabled' : ''}>↓</button>
+                        <button type="button" class="frem" data-del="${idx}">${ic('close', 'v5-svg-xs')}</button>
+                    </div>
+                </div>
+                ${paramsHtml ? `<div class="v6p-params">${paramsHtml}</div>` : ''}
+            `;
+            card.querySelectorAll('[data-pk]').forEach(inp => inp.addEventListener('change', () => { st.cfg[inp.dataset.pk] = inp.value; }));
+            card.querySelector('[data-up]')?.addEventListener('click', () => { [activeSteps[idx - 1], activeSteps[idx]] = [activeSteps[idx], activeSteps[idx - 1]]; renderSteps(); });
+            card.querySelector('[data-dn]')?.addEventListener('click', () => { [activeSteps[idx + 1], activeSteps[idx]] = [activeSteps[idx], activeSteps[idx + 1]]; renderSteps(); });
+            card.querySelector('[data-del]')?.addEventListener('click', () => { activeSteps.splice(idx, 1); renderSteps(); });
+            el.appendChild(card);
+        });
+    }
+
+    function renderQueue() {
+        const el = modal.querySelector('#v6p-queue');
+        el.innerHTML = '';
+        const fmt = window.fmtB || (b => b + ' B');
+        if (!queueFiles.length) {
+            el.innerHTML = '<div class="v6m-empty">No PDFs queued yet.</div>';
+            return;
+        }
+        queueFiles.forEach((q, idx) => {
+            const row = document.createElement('div');
+            row.className = 'v6p-qrow';
+            const badge = q.status === 'done' ? '<span class="v4-pill ok">Done</span>'
+                : q.status === 'error' ? '<span class="v4-pill err">Error</span>'
+                : q.status === 'running' ? '<span class="v4-pill working">Running</span>'
+                : '<span class="v4-pill">Queued</span>';
+            row.innerHTML = `
+                <div style="min-width:0;flex:1;">
+                    <div style="display:flex;align-items:center;gap:6px;">${badge}<strong style="font-size:0.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${q.name}</strong></div>
+                    <div style="font-size:0.7rem;color:var(--muted);">${fmt(q.bytes.length)} · ${q.msg || ''}</div>
+                </div>
+                <div style="display:flex;gap:3px;">
+                    ${q.outBytes ? `<button type="button" class="dchip" data-prev="${idx}" title="Load in Flow / Preview">Open</button><button type="button" class="dchip" data-dl="${idx}" title="Download">↓</button>` : ''}
+                    <button type="button" class="frem" data-qdel="${idx}">${ic('close', 'v5-svg-xs')}</button>
+                </div>
+            `;
+            row.querySelector('[data-qdel]')?.addEventListener('click', () => { queueFiles.splice(idx, 1); renderQueue(); });
+            row.querySelector('[data-dl]')?.addEventListener('click', () => (window.__rawDl || window.dl)(q.outBytes, q.outName, 'application/pdf'));
+            row.querySelector('[data-prev]')?.addEventListener('click', () => {
+                window.V5DocBus.setActive({ bytes: q.outBytes, name: q.outName, mime: 'application/pdf', sourceTool: 'pipeline' });
+                close();
+                window.V5Reader?.openActive();
+            });
+            el.appendChild(row);
+        });
+    }
+
+    function open() { buildModal(); modal.style.display = 'flex'; }
+    function close() { if (modal) modal.style.display = 'none'; }
+
+    window.V6Pipeline = {
+        open, close,
+        isOpen: () => modal?.style.display === 'flex',
+        getCatalog: () => STEP_CATALOG,
+        getSteps: () => activeSteps,
+        setSteps: (steps) => { buildModal(); activeSteps = JSON.parse(JSON.stringify(steps)); renderSteps(); },
+        enqueueBuffer: (name, bytes) => { buildModal(); queueFiles.push({ name, bytes: bytes instanceof Uint8Array ? bytes.slice(0) : new Uint8Array(bytes), status: 'queued', msg: 'Ready' }); renderQueue(); },
+        runQueue: runPipelineOnQueue,
+        getQueue: () => queueFiles
+    };
+})();
+
+</script>
+    <script>
+/* inlined: js/core/v6-workspaces.js */
+/* V6 Workspace Session Manager — Multi-project IndexedDB PDF vault (Save, Search, Rename, Reopen, Export, Delete) */
+(function () {
+    'use strict';
+
+    const DB_NAME = 'v6_pdf_studio_workspaces';
+    const STORE = 'projects';
+    const ic = (n, cls = 'v5-svg-sm') => window.V5Icons ? window.V5Icons.svg(n, cls) : '';
+    let modal = null;
+    let projectsCache = [];
+
+    function openDb() {
+        return new Promise((res, rej) => {
+            if (!window.indexedDB) return rej(new Error('IndexedDB is unavailable in this browser mode.'));
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = () => {
+                const db = req.result;
+                if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: 'id' });
+            };
+            req.onsuccess = () => res(req.result);
+            req.onerror = () => rej(req.error);
+        });
+    }
+
+    async function listAll() {
+        const db = await openDb();
+        return new Promise((res, rej) => {
+            const tx = db.transaction(STORE, 'readonly');
+            const rq = tx.objectStore(STORE).getAll();
+            rq.onsuccess = () => {
+                db.close();
+                const items = (rq.result || []).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+                projectsCache = items;
+                updateBadge(items.length);
+                res(items);
+            };
+            rq.onerror = () => { db.close(); rej(rq.error); };
+        });
+    }
+
+    async function saveProject({ name, note = '', bytes = null, mime = 'application/pdf', pageCount = 0, sourceTool = 'workspace' }) {
+        const active = window.V5DocBus?.getActive();
+        const data = bytes ? (bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes)) : active?.bytes;
+        if (!data) throw new Error('No PDF available to save.');
+        const now = Date.now();
+        const rec = {
+            id: 'proj_' + now + '_' + Math.random().toString(36).slice(2, 6),
+            name: (name || active?.name || 'Untitled Project.pdf').trim(),
+            fileName: active?.name || name || 'document.pdf',
+            note: note.trim(),
+            mime: mime || active?.mime || 'application/pdf',
+            size: data.byteLength,
+            pageCount: pageCount || active?.pageCount || 0,
+            sourceTool: sourceTool || active?.sourceTool || 'manual',
+            updatedAt: now,
+            bytes: data.slice(0)
+        };
+        const db = await openDb();
+        await new Promise((res, rej) => {
+            const tx = db.transaction(STORE, 'readwrite');
+            tx.objectStore(STORE).put(rec);
+            tx.oncomplete = () => { db.close(); res(); };
+            tx.onerror = () => { db.close(); rej(tx.error); };
+        });
+        await listAll();
+        return rec;
+    }
+
+    async function renameProject(id, newName) {
+        const db = await openDb();
+        await new Promise((res, rej) => {
+            const tx = db.transaction(STORE, 'readwrite');
+            const st = tx.objectStore(STORE);
+            const rq = st.get(id);
+            rq.onsuccess = () => {
+                if (!rq.result) return res();
+                rq.result.name = newName.trim() || rq.result.name;
+                rq.result.updatedAt = Date.now();
+                st.put(rq.result);
+            };
+            tx.oncomplete = () => { db.close(); res(); };
+            tx.onerror = () => { db.close(); rej(tx.error); };
+        });
+        await listAll();
+    }
+
+    async function deleteProject(id) {
+        const db = await openDb();
+        await new Promise((res, rej) => {
+            const tx = db.transaction(STORE, 'readwrite');
+            tx.objectStore(STORE).delete(id);
+            tx.oncomplete = () => { db.close(); res(); };
+            tx.onerror = () => { db.close(); rej(tx.error); };
+        });
+        await listAll();
+    }
+
+    function updateBadge(count) {
+        const b = document.getElementById('v6-proj-badge');
+        if (!b) return;
+        b.textContent = count > 0 ? String(count) : '';
+        b.style.display = count > 0 ? 'inline-flex' : 'none';
+    }
+
+    function buildModal() {
+        if (modal) return modal;
+        modal = document.createElement('div');
+        modal.id = 'v6-workspaces-modal';
+        modal.className = 'v6m-overlay';
+        modal.innerHTML = `
+            <div class="v6m-box v6w-box" role="dialog" aria-label="Workspace Session Manager">
+                <div class="v6m-hdr">
+                    <div>
+                        <div class="v6m-title">${ic('projects', 'v5-svg')} Saved Projects (Local Vault)</div>
+                        <div class="v6m-sub">Store multiple named PDF sessions privately inside your browser's IndexedDB — zero cloud upload</div>
+                    </div>
+                    <button type="button" class="v5r-btn danger" id="v6w-close" title="Close (Esc)">${ic('close')}</button>
+                </div>
+                <div class="v6w-save-bar">
+                    <input type="text" id="v6w-name-in" class="v6m-in" placeholder="Project name (e.g. Thesis Draft v3)" style="flex:1.5;">
+                    <input type="text" id="v6w-note-in" class="v6m-in" placeholder="Optional note / tag…" style="flex:1;">
+                    <button type="button" class="v5f-btn accent" id="v6w-save-btn">${ic('save', 'v5-svg-xs')} Save Active PDF</button>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px 8px;flex-wrap:wrap;">
+                    <input type="text" id="v6w-search" class="v6m-in" placeholder="Filter saved projects…" style="max-width:280px;padding:6px 10px;font-size:0.78rem;">
+                    <span id="v6w-storage" style="font-size:0.75rem;color:var(--muted);font-weight:700;">0 projects · 0 B used</span>
+                </div>
+                <div class="v6w-list" id="v6w-list"></div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        modal.addEventListener('click', e => { if (e.target === modal) close(); });
+        modal.querySelector('#v6w-close').addEventListener('click', close);
+        modal.querySelector('#v6w-search').addEventListener('input', renderList);
+        modal.querySelector('#v6w-save-btn').addEventListener('click', async () => {
+            const active = window.V5DocBus?.getActive();
+            if (!active) { window.toast?.('Load or create a PDF first to save it as a project.', 'warning'); return; }
+            const name = modal.querySelector('#v6w-name-in').value.trim() || active.name;
+            const note = modal.querySelector('#v6w-note-in').value.trim();
+            try {
+                await saveProject({ name, note });
+                modal.querySelector('#v6w-name-in').value = '';
+                modal.querySelector('#v6w-note-in').value = '';
+                window.toast?.(`Saved project "${name}" locally`, 'success');
+                renderList();
+            } catch (e) {
+                window.toast?.('Save failed: ' + e.message, 'error');
+            }
+        });
+        return modal;
+    }
+
+    function renderList() {
+        const list = modal?.querySelector('#v6w-list');
+        if (!list) return;
+        const fmt = window.fmtB || (b => b + ' B');
+        const q = (modal.querySelector('#v6w-search')?.value || '').trim().toLowerCase();
+        const totalBytes = projectsCache.reduce((s, p) => s + (p.size || 0), 0);
+        modal.querySelector('#v6w-storage').textContent = `${projectsCache.length} project${projectsCache.length === 1 ? '' : 's'} · ${fmt(totalBytes)} local`;
+        const shown = projectsCache.filter(p => !q || (p.name + ' ' + p.note + ' ' + p.fileName).toLowerCase().includes(q));
+        list.innerHTML = '';
+        if (!shown.length) {
+            list.innerHTML = `<div class="v6m-empty">${projectsCache.length ? 'No saved projects match your filter.' : 'No saved projects yet. Open or combine a PDF, then click "Save Active PDF" above.'}</div>`;
+            return;
+        }
+        shown.forEach(p => {
+            const dt = new Date(p.updatedAt || Date.now()).toLocaleString();
+            const card = document.createElement('div');
+            card.className = 'v6w-card';
+            card.innerHTML = `
+                <div class="v6w-card-ic">${ic('projects', 'v5-svg')}</div>
+                <div style="flex:1;min-width:0;">
+                    <div class="v6w-card-name">${p.name}</div>
+                    <div class="v6w-card-meta">${p.pageCount ? p.pageCount + 'p · ' : ''}${fmt(p.size)} · ${dt}${p.note ? ' · <em>' + p.note + '</em>' : ''}</div>
+                </div>
+                <div class="v6w-card-acts">
+                    <button type="button" class="v5f-btn accent" data-open="${p.id}">Open</button>
+                    <button type="button" class="v5f-btn" data-ren="${p.id}">Rename</button>
+                    <button type="button" class="v5f-btn" data-exp="${p.id}" title="Export PDF">${ic('download', 'v5-svg-xs')}</button>
+                    <button type="button" class="frem" data-del="${p.id}" title="Delete">${ic('trash', 'v5-svg-xs')}</button>
+                </div>
+            `;
+            card.querySelector('[data-open]').addEventListener('click', () => {
+                window.V5DocBus.setActive({ bytes: new Uint8Array(p.bytes), name: p.fileName || p.name, mime: p.mime || 'application/pdf', pageCount: p.pageCount || 0, sourceTool: 'workspace', pushHistory: true });
+                close();
+                window.toast?.(`Opened project "${p.name}" into Flow`, 'success');
+            });
+            card.querySelector('[data-ren]').addEventListener('click', async () => {
+                const nn = prompt('Rename project:', p.name);
+                if (nn && nn.trim()) { await renameProject(p.id, nn); renderList(); }
+            });
+            card.querySelector('[data-exp]').addEventListener('click', () => {
+                (window.__rawDl || window.dl)(new Uint8Array(p.bytes), p.fileName || (p.name + '.pdf'), p.mime || 'application/pdf');
+            });
+            card.querySelector('[data-del]').addEventListener('click', async () => {
+                await deleteProject(p.id);
+                renderList();
+                window.toast?.(`Deleted "${p.name}"`, 'info');
+            });
+            list.appendChild(card);
+        });
+    }
+
+    async function open(prefillActive = false) {
+        buildModal();
+        modal.style.display = 'flex';
+        const active = window.V5DocBus?.getActive();
+        if (prefillActive && active && !modal.querySelector('#v6w-name-in').value) {
+            modal.querySelector('#v6w-name-in').value = active.name.replace(/\.pdf$/i, '');
+        }
+        try { await listAll(); } catch (e) { modal.querySelector('#v6w-list').innerHTML = `<div class="v6m-empty">${e.message}</div>`; return; }
+        renderList();
+    }
+    function close() { if (modal) modal.style.display = 'none'; }
+
+    document.addEventListener('DOMContentLoaded', () => { listAll().catch(() => {}); });
+    window.V6Workspaces = { open, close, listAll, saveProject, renameProject, deleteProject, isOpen: () => modal?.style.display === 'flex' };
+})();
 
 </script>
     <script>
@@ -12761,6 +14872,8 @@ window.__initV4Tools = function __initV4Tools() {
             }
         }
         window.__renderMiniByteBreakdown = renderMiniByteBreakdown;
+        window.__analyzePdfByteBreakdown = analyzePdfByteBreakdown;
+        window.__inspectPdfEmbeddedImages = inspectPdfEmbeddedImages;
 
         $('comp-bytes-btn')?.addEventListener('click', () => {
             const panel = $('comp-bytes-panel');
@@ -19582,11 +21695,14 @@ window.__initV4Tools = function __initV4Tools() {
                     detail.textContent = 'You can switch to Local Browser (Tesseract.js) above anytime.';
                 }
             }
-            checkServer();
+            // Never auto-ping localhost:8765 on startup (avoids Chrome "Access other apps and services on this device" prompt on GitHub Pages / file://)
+            if ($('ocr-status-text')) $('ocr-status-text').textContent = 'AI Server Not Checked';
+            if ($('ocr-status-detail')) $('ocr-status-detail').textContent = 'Optional local ocr_server.py — click Reconnect to check, or use Local Browser (Tesseract.js).';
             $('ocr-reconnect').addEventListener('click', checkServer);
 
             $('ocr-engine-select').addEventListener('change', e => {
                 $('ocr-server-status').style.display = e.target.value === 'server' ? 'flex' : 'none';
+                if (e.target.value === 'server') checkServer();
             });
 
             ['ocr-fmt-md', 'ocr-fmt-txt'].forEach(id => {
@@ -29746,9 +31862,11 @@ window.__initV4Tools = function __initV4Tools() {
             window.V5Flow.installDlHook(rawDl);
             window.V5Flow.init();
         }
-        // Header Easy Guide & Big Preview triggers
+        // Header Easy Guide, Big Preview, Pipelines & Projects triggers
         $('v5-btn-guide')?.addEventListener('click', () => window.V5Guide?.open('map'));
         $('v5-btn-reader')?.addEventListener('click', () => window.V5Reader?.openActive());
+        $('v6-btn-pipeline')?.addEventListener('click', () => window.V6Pipeline?.open());
+        $('v6-btn-projects')?.addEventListener('click', () => window.V6Workspaces?.open(false));
         $('v5-tour-start')?.addEventListener('click', () => { if ($('v5-tour-banner')) $('v5-tour-banner').style.display = 'none'; window.V5Guide?.startTour(); });
         $('v5-tour-dismiss')?.addEventListener('click', () => { localStorage.setItem('v5_tour_done', '1'); if ($('v5-tour-banner')) $('v5-tour-banner').style.display = 'none'; });
         window.V5Guide?.maybeShowFirstRunTour();
@@ -29800,13 +31918,39 @@ window.__initV4Tools = function __initV4Tools() {
             target.classList.add('active');
             if ($('breadcrumb-bar')) $('breadcrumb-bar').style.display = 'flex';
             if (!opts.skipHistory) { try { window.history.pushState({ actionId, opts }, '', '#' + actionId); } catch (e) {} }
-            const toolCard = document.querySelector(`.tool-card[data-action="${actionId}"]`);
-            if (toolCard) {
-                $('breadcrumb-name').textContent = toolCard.querySelector('.tool-name')?.textContent || 'Tool';
-                $('breadcrumb-icon').textContent = toolCard.querySelector('.material-symbols-outlined')?.textContent || 'build';
+            const matchCard = (() => {
+                const cards = Array.from(document.querySelectorAll(`.tool-card[data-action="${actionId}"]`));
+                if (cards.length <= 1) return cards[0] || null;
+                return cards.find(c =>
+                    (!opts.mstab || c.dataset.mstab === opts.mstab) &&
+                    (!opts.edmode || c.dataset.edmode === opts.edmode) &&
+                    (!opts.comptab || c.dataset.comptab === opts.comptab) &&
+                    (!opts.pagetab || c.dataset.pagetab === opts.pagetab) &&
+                    (!opts.sectab || c.dataset.sectab === opts.sectab) &&
+                    (!opts.reptab || c.dataset.reptab === opts.reptab)
+                ) || cards[0];
+            })();
+            const bcIcon = $('breadcrumb-icon');
+            if (matchCard) {
+                $('breadcrumb-name').textContent = matchCard.querySelector('.tool-name')?.textContent || 'Tool';
+                if (bcIcon) {
+                    if (window.V5Icons && matchCard.dataset.v5Icon) {
+                        bcIcon.classList.remove('material-symbols-outlined');
+                        bcIcon.style.color = matchCard.style.getPropertyValue('--card-accent') || '';
+                        bcIcon.innerHTML = window.V5Icons.svg(matchCard.dataset.v5Icon, 'v5-svg-sm');
+                    } else {
+                        bcIcon.classList.add('material-symbols-outlined');
+                        bcIcon.style.color = '';
+                        bcIcon.textContent = matchCard.querySelector('.material-symbols-outlined')?.textContent || 'build';
+                    }
+                }
             } else {
                 $('breadcrumb-name').textContent = actionId.replace(/^tool-/, '').replace(/-/g, ' ').toUpperCase();
-                $('breadcrumb-icon').textContent = 'build';
+                if (bcIcon) {
+                    bcIcon.classList.add('material-symbols-outlined');
+                    bcIcon.style.color = '';
+                    bcIcon.textContent = 'build';
+                }
             }
             window.V5Flow?.setActiveTool(actionId);
             window.V5Guide?.injectMicroGuide(actionId);
@@ -29880,7 +32024,7 @@ window.__initV4Tools = function __initV4Tools() {
             } else if (e.altKey && e.key.toLowerCase() === 'r') {
                 e.preventDefault(); window.resetActiveTool?.();
             } else if (e.key === 'Escape' && !inInput) {
-                const anyModal = Array.from(document.querySelectorAll('.modal-overlay, .v5r-overlay, .v5g-overlay')).some(m => m.style.display === 'flex');
+                const anyModal = Array.from(document.querySelectorAll('.modal-overlay, .v5r-overlay, .v5g-overlay, .v5ck-overlay, .v6m-overlay')).some(m => m.style.display === 'flex');
                 if (!anyModal && !$('tool-dashboard')?.classList.contains('active')) window.backToDashboard();
             }
         });
@@ -29894,5 +32038,495 @@ window.__initV4Tools = function __initV4Tools() {
 })();
 
 </script>
+    <script>
+/* inlined: js/core/v5-ux.js */
+/* V5.1 UX Engine — Ctrl+K Command Palette, Favorites/Recents Shelf, Quick Intent Strip, A-Z Sort & Compact Density */
+(function () {
+    'use strict';
+
+    const FAV_KEY = 'v5_fav_tools';
+    const REC_KEY = 'v5_recent_tools';
+    const DENS_KEY = 'v5_density_mode';
+    let catalog = [];
+    let cmdkModal = null;
+    let cmdkItems = [];
+    let cmdkSelIdx = 0;
+    let sortMode = 'category'; // 'category' | 'az'
+
+    function cardId(card) {
+        return [card.dataset.action, card.dataset.mstab || '', card.dataset.orgmode || '', card.dataset.edmode || '', card.dataset.comptab || '', card.dataset.pagetab || '', card.dataset.sectab || '', card.dataset.reptab || ''].join('|');
+    }
+    function loadJson(key, fb) { try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fb; } catch (e) { return fb; } }
+    function saveJson(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+
+    function buildCatalog() {
+        catalog = [];
+        document.querySelectorAll('.tool-card').forEach(card => {
+            const grp = card.closest('.category-group');
+            const cat = grp?.dataset.cat || 'other';
+            const catTitle = grp?.querySelector('.category-header-title')?.textContent?.trim() || cat;
+            const accent = card.style.getPropertyValue('--card-accent') || '#6366f1';
+            catalog.push({
+                id: cardId(card),
+                el: card,
+                name: card.querySelector('.tool-name')?.textContent?.trim() || 'Tool',
+                desc: card.querySelector('.tool-desc')?.textContent?.trim() || '',
+                keywords: (card.dataset.keywords || '').toLowerCase(),
+                cat,
+                catTitle,
+                accent,
+                iconKey: card.dataset.v5Icon || 'all',
+                action: card.dataset.action,
+                opts: {
+                    mstab: card.dataset.mstab, edmode: card.dataset.edmode, orgmode: card.dataset.orgmode,
+                    comptab: card.dataset.comptab, pagetab: card.dataset.pagetab, sectab: card.dataset.sectab, reptab: card.dataset.reptab
+                }
+            });
+        });
+    }
+
+    function openEntry(entry) {
+        if (!entry) return;
+        recordRecent(entry.id);
+        window.openTool?.(entry.action, entry.opts || {});
+    }
+
+    function findEntryForCall(actionId, opts = {}) {
+        const matches = catalog.filter(c => c.action === actionId);
+        if (!matches.length) return null;
+        if (matches.length === 1) return matches[0];
+        return matches.find(c =>
+            (!opts.mstab || c.opts.mstab === opts.mstab) &&
+            (!opts.orgmode || c.opts.orgmode === opts.orgmode) &&
+            (!opts.edmode || c.opts.edmode === opts.edmode) &&
+            (!opts.comptab || c.opts.comptab === opts.comptab) &&
+            (!opts.pagetab || c.opts.pagetab === opts.pagetab) &&
+            (!opts.sectab || c.opts.sectab === opts.sectab) &&
+            (!opts.reptab || c.opts.reptab === opts.reptab)
+        ) || matches[0];
+    }
+
+    function hookOpenToolForRecents() {
+        if (typeof window.openTool !== 'function' || window.openTool.__v5uxHooked) return;
+        const orig = window.openTool;
+        const wrapped = function (actionId, opts = {}) {
+            const hit = findEntryForCall(actionId, opts);
+            if (hit) recordRecent(hit.id);
+            return orig.call(this, actionId, opts);
+        };
+        wrapped.__v5uxHooked = true;
+        window.openTool = wrapped;
+    }
+
+    function toggleFavorite(id) {
+        const favs = new Set(loadJson(FAV_KEY, []));
+        if (favs.has(id)) favs.delete(id); else favs.add(id);
+        saveJson(FAV_KEY, Array.from(favs));
+        syncStars();
+        renderShelf();
+    }
+
+    function recordRecent(id) {
+        let recs = loadJson(REC_KEY, []);
+        recs = [id, ...recs.filter(x => x !== id)].slice(0, 6);
+        saveJson(REC_KEY, recs);
+        renderShelf();
+    }
+
+    function syncStars() {
+        const favs = new Set(loadJson(FAV_KEY, []));
+        catalog.forEach(item => {
+            const btn = item.el.querySelector('.v5ux-star');
+            if (!btn) return;
+            const pinned = favs.has(item.id);
+            btn.classList.toggle('pinned', pinned);
+            btn.title = pinned ? 'Unpin Favorite' : 'Pin to Favorites';
+            btn.innerHTML = window.V5Icons.svg(pinned ? 'starFill' : 'star', 'v5-svg-xs');
+        });
+    }
+
+    function enhanceCards() {
+        catalog.forEach(item => {
+            if (!item.el.querySelector('.v5ux-star')) {
+                const st = document.createElement('button');
+                st.type = 'button';
+                st.className = 'v5ux-star';
+                st.addEventListener('click', e => { e.stopPropagation(); toggleFavorite(item.id); });
+                item.el.appendChild(st);
+            }
+            if (!item.el.querySelector('.v5ux-arrow')) {
+                const ar = document.createElement('span');
+                ar.className = 'v5ux-arrow';
+                ar.textContent = '→';
+                item.el.appendChild(ar);
+            }
+            if (!item.el.dataset.v5uxTracked) {
+                item.el.dataset.v5uxTracked = '1';
+                item.el.addEventListener('click', () => recordRecent(item.id));
+            }
+        });
+        syncStars();
+    }
+
+    function renderShelf() {
+        const shelf = document.getElementById('v5ux-shelf');
+        if (!shelf) return;
+        const favIds = loadJson(FAV_KEY, []);
+        const recIds = loadJson(REC_KEY, []).filter(id => !favIds.includes(id));
+        const favItems = favIds.map(id => catalog.find(c => c.id === id)).filter(Boolean);
+        const recItems = recIds.map(id => catalog.find(c => c.id === id)).filter(Boolean);
+        if (!favItems.length && !recItems.length) { shelf.style.display = 'none'; return; }
+        shelf.style.display = 'flex';
+        shelf.innerHTML = '';
+        const addRow = (lbl, iconName, arr) => {
+            if (!arr.length) return;
+            const row = document.createElement('div');
+            row.className = 'v5ux-shelf-row';
+            row.innerHTML = `<span class="v5ux-shelf-lbl">${window.V5Icons.svg(iconName, 'v5-svg-xs')}${lbl}</span>`;
+            arr.forEach(it => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'v5ux-mini-chip';
+                b.innerHTML = `<span style="color:${it.accent};display:inline-flex;">${window.V5Icons.svg(it.iconKey, 'v5-svg-xs')}</span><span>${it.name}</span>`;
+                b.addEventListener('click', () => openEntry(it));
+                row.appendChild(b);
+            });
+            shelf.appendChild(row);
+        };
+        addRow('Pinned', 'starFill', favItems);
+        addRow('Recent', 'clock', recItems);
+    }
+
+    function updateCounter() {
+        const el = document.getElementById('v5ux-count');
+        if (!el) return;
+        const vis = sortMode === 'az'
+            ? document.querySelectorAll('#v5ux-az-grid .tool-card').length
+            : catalog.filter(c => c.el.style.display !== 'none').length;
+        el.textContent = `Showing ${vis} of ${catalog.length}`;
+    }
+
+    function applySort() {
+        const azWrap = document.getElementById('v5ux-az-grid');
+        const groups = document.querySelectorAll('.category-group');
+        if (sortMode === 'az' && azWrap) {
+            const q = (document.getElementById('tool-search')?.value || '').trim().toLowerCase();
+            groups.forEach(g => g.style.display = 'none');
+            azWrap.style.display = 'grid';
+            azWrap.className = 'dashboard-grid';
+            azWrap.innerHTML = '';
+            const sorted = [...catalog].sort((a, b) => a.name.localeCompare(b.name)).filter(it => {
+                if (!q) return true;
+                return (it.name + ' ' + it.desc + ' ' + it.keywords).toLowerCase().includes(q);
+            });
+            sorted.forEach(it => {
+                const clone = it.el.cloneNode(true);
+                clone.style.display = '';
+                clone.querySelector('.v5ux-star')?.addEventListener('click', e => { e.stopPropagation(); toggleFavorite(it.id); applySort(); });
+                clone.addEventListener('click', () => openEntry(it));
+                azWrap.appendChild(clone);
+            });
+            const noRes = document.getElementById('no-results');
+            if (noRes) noRes.style.display = sorted.length > 0 ? 'none' : 'flex';
+        } else if (azWrap) {
+            azWrap.style.display = 'none';
+            azWrap.innerHTML = '';
+            document.getElementById('tool-search')?.dispatchEvent(new Event('input'));
+        }
+        updateCounter();
+    }
+
+    function injectDashboardEnhancements() {
+        const dash = document.getElementById('tool-dashboard');
+        const ctrl = dash?.querySelector('.controls-bar');
+        if (!dash || !ctrl || document.getElementById('v5ux-goals')) return;
+
+        // 1. Add Ctrl+K trigger button into Header
+        const hdrAct = document.querySelector('.header-actions');
+        if (hdrAct && !document.getElementById('v5-btn-cmdk')) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.id = 'v5-btn-cmdk';
+            btn.className = 'v5-cmdk-trigger';
+            btn.title = 'Quick Find Any Tool or Recipe (Ctrl+K)';
+            btn.innerHTML = `<span class="v5-cmdk-trigger-l">${window.V5Icons.svg('search', 'v5-svg-sm')}<span class="v5-cmdk-lbl">Find tool or recipe…</span></span><span class="v5-kbd">Ctrl K</span>`;
+            btn.addEventListener('click', openCmdK);
+            hdrAct.insertBefore(btn, hdrAct.firstChild);
+        }
+
+        // 2. Wrap search box with counter + Sort + Density controls
+        const srchWrap = ctrl.querySelector('.search-box-wrap');
+        if (srchWrap && !ctrl.querySelector('.v5ux-search-row')) {
+            const row = document.createElement('div');
+            row.className = 'v5ux-search-row';
+            ctrl.insertBefore(row, srchWrap);
+            row.appendChild(srchWrap);
+
+            const meta = document.createElement('div');
+            meta.className = 'v5ux-meta-controls';
+            meta.innerHTML = `
+                <span class="v5ux-count-pill" id="v5ux-count">Showing ${catalog.length} of ${catalog.length}</span>
+                <div class="v5ux-seg" role="group" aria-label="Sort">
+                    <button type="button" class="active" data-v5sort="category">Grouped</button>
+                    <button type="button" data-v5sort="az">A–Z</button>
+                </div>
+                <div class="v5ux-seg" role="group" aria-label="Density">
+                    <button type="button" class="active" data-v5dens="cozy">Cozy</button>
+                    <button type="button" data-v5dens="compact">Compact</button>
+                </div>
+            `;
+            row.appendChild(meta);
+
+            meta.querySelectorAll('[data-v5sort]').forEach(b => b.addEventListener('click', () => {
+                sortMode = b.dataset.v5sort;
+                meta.querySelectorAll('[data-v5sort]').forEach(x => x.classList.toggle('active', x === b));
+                applySort();
+            }));
+            const applyDens = (d) => {
+                document.body.classList.toggle('v5-density-compact', d === 'compact');
+                meta.querySelectorAll('[data-v5dens]').forEach(x => x.classList.toggle('active', x.dataset.v5dens === d));
+                localStorage.setItem(DENS_KEY, d);
+            };
+            meta.querySelectorAll('[data-v5dens]').forEach(b => b.addEventListener('click', () => applyDens(b.dataset.v5dens)));
+            applyDens(localStorage.getItem(DENS_KEY) || 'cozy');
+        }
+
+        // 3. Quick-Intent Goal Chips
+        const goals = document.createElement('div');
+        goals.id = 'v5ux-goals';
+        goals.className = 'v5ux-goals';
+        const intents = [
+            { label: 'Combine & Rearrange Any File', color: '#6366f1', action: () => window.openTool('tool-v5-composer') },
+            { label: 'Batch Pipeline Builder', color: '#7c3aed', action: () => window.V6Pipeline?.open() },
+            { label: 'Saved Projects Vault', color: '#0284c7', action: () => window.V6Workspaces?.open(false) },
+            { label: 'Shrink PDF Size', color: '#10b981', action: () => window.openTool('tool-compress', { comptab: 'smart' }) },
+            { label: 'Compress Folder to DPI', color: '#0ea5e9', action: () => window.openTool('tool-img-folder-dpi') },
+            { label: 'Swap / Replace Pages', color: '#f43f5e', action: () => window.openTool('tool-rearrange', { pagetab: 'replace' }) },
+            { label: 'Darken Faded Text', color: '#f59e0b', action: () => window.openTool('tool-darken-font') },
+            { label: 'Check Turnitin / Word', color: '#8b5cf6', action: () => window.openTool('tool-readability') }
+        ];
+        goals.innerHTML = `<span class="v5ux-goals-lbl">Quick Start:</span>`;
+        intents.forEach(it => {
+            const c = document.createElement('button');
+            c.type = 'button';
+            c.className = 'v5ux-goal-chip';
+            c.style.setProperty('--gc', it.color);
+            c.innerHTML = `<span class="v5ux-goal-dot"></span><span>${it.label}</span>`;
+            c.addEventListener('click', it.action);
+            goals.appendChild(c);
+        });
+        dash.insertBefore(goals, ctrl);
+
+        // 4. Favorites & Recents Shelf
+        const shelf = document.createElement('div');
+        shelf.id = 'v5ux-shelf';
+        shelf.className = 'v5ux-shelf';
+        ctrl.insertAdjacentElement('afterend', shelf);
+
+        // 5. Flat A-Z Grid Container
+        const azGrid = document.createElement('div');
+        azGrid.id = 'v5ux-az-grid';
+        shelf.insertAdjacentElement('afterend', azGrid);
+
+        // Keep live counter synced with search, clear/reset buttons & filter pills
+        document.getElementById('tool-search')?.addEventListener('input', () => { if (sortMode === 'az') applySort(); else setTimeout(updateCounter, 0); });
+        document.getElementById('search-clear')?.addEventListener('click', () => { if (sortMode === 'az') applySort(); else setTimeout(updateCounter, 0); });
+        document.getElementById('reset-search-btn')?.addEventListener('click', () => {
+            if (sortMode === 'az') {
+                sortMode = 'category';
+                document.querySelectorAll('[data-v5sort]').forEach(x => x.classList.toggle('active', x.dataset.v5sort === 'category'));
+                applySort();
+            } else {
+                setTimeout(updateCounter, 0);
+            }
+        });
+        document.querySelectorAll('.filter-pill').forEach(p => p.addEventListener('click', () => {
+            if (sortMode === 'az') { sortMode = 'category'; document.querySelectorAll('[data-v5sort]').forEach(x => x.classList.toggle('active', x.dataset.v5sort === 'category')); applySort(); }
+            setTimeout(updateCounter, 0);
+        }));
+    }
+
+    // ── Smart Multi-Token Command Palette Search (Ctrl+K / ⌘K) ──
+    const SYNONYMS = {
+        dup: ['dup', 'duplicate', 'duplicates', 'redundant', 'dedup'],
+        dedup: ['dedup', 'duplicate', 'duplicates', 'redundant'],
+        font: ['font', 'fonts', 'subset'],
+        slim: ['slim', 'compress', 'shrink', 'reduce'],
+        shrink: ['shrink', 'compress', 'reduce', 'slim'],
+        thesis: ['thesis', 'turnitin', 'dissertation'],
+        swap: ['swap', 'replace', 'rearrange'],
+        word: ['word', 'docx'],
+        excel: ['excel', 'xlsx', 'csv'],
+        ppt: ['ppt', 'pptx', 'powerpoint']
+    };
+
+    function tokenScore(name, keywords, desc, cat, query) {
+        if (!query) return 1;
+        const tokens = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        if (!tokens.length) return 1;
+        const nl = name.toLowerCase(), kl = keywords.toLowerCase(), dl = desc.toLowerCase(), cl = cat.toLowerCase();
+        const whole = query.toLowerCase().trim();
+        let total = 0;
+        if (nl.includes(whole)) total += 160 - nl.indexOf(whole);
+        else if (kl.includes(whole)) total += 80;
+        for (const tok of tokens) {
+            const alts = SYNONYMS[tok] || [tok];
+            let best = 0;
+            for (const a of alts) {
+                const exactBoost = a === tok ? 1 : 0.8;
+                const reWord = new RegExp(`(^|[^a-z0-9])${a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
+                if (reWord.test(nl)) best = Math.max(best, 55 * exactBoost);
+                else if (nl.includes(a)) best = Math.max(best, 38 * exactBoost);
+                else if (reWord.test(kl)) best = Math.max(best, 32 * exactBoost);
+                else if (kl.includes(a)) best = Math.max(best, 22 * exactBoost);
+                else if (reWord.test(dl)) best = Math.max(best, 16 * exactBoost);
+                else if (dl.includes(a)) best = Math.max(best, 10 * exactBoost);
+                else if (cl.includes(a)) best = Math.max(best, 8 * exactBoost);
+            }
+            if (best === 0) return 0; // strict AND across query words prevents noisy matches
+            total += best;
+        }
+        return total;
+    }
+
+    function buildCmdK() {
+        if (cmdkModal) return cmdkModal;
+        cmdkModal = document.createElement('div');
+        cmdkModal.id = 'v5-cmdk';
+        cmdkModal.className = 'v5ck-overlay';
+        cmdkModal.innerHTML = `
+            <div class="v5ck-box" role="dialog" aria-label="Quick Tool Finder">
+                <div class="v5ck-input-row">
+                    ${window.V5Icons.svg('search', 'v5-svg')}
+                    <input type="text" id="v5ck-input" class="v5ck-input" placeholder="Search 45 tools, formats, DPI, recipes… (e.g. font dup, swap, folder, word)">
+                    <span class="v5-kbd">Esc</span>
+                </div>
+                <div class="v5ck-list" id="v5ck-list"></div>
+                <div class="v5ck-foot">
+                    <span>↑↓ navigate · Enter open · Esc close</span>
+                    <span id="v5ck-count">0 results</span>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(cmdkModal);
+        cmdkModal.addEventListener('click', e => { if (e.target === cmdkModal) closeCmdK(); });
+        const inp = cmdkModal.querySelector('#v5ck-input');
+        inp.addEventListener('input', () => renderCmdKList(inp.value.trim()));
+        inp.addEventListener('keydown', e => {
+            if (e.key === 'ArrowDown') { e.preventDefault(); cmdkSelIdx = Math.min(cmdkItems.length - 1, cmdkSelIdx + 1); syncCmdKActive(); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); cmdkSelIdx = Math.max(0, cmdkSelIdx - 1); syncCmdKActive(); }
+            else if (e.key === 'Enter' && cmdkItems[cmdkSelIdx]) { e.preventDefault(); launchCmdKItem(cmdkItems[cmdkSelIdx]); }
+            else if (e.key === 'Escape') { e.preventDefault(); closeCmdK(); }
+        });
+        return cmdkModal;
+    }
+
+    function launchCmdKItem(item) {
+        closeCmdK();
+        if (item.kind === 'recipe') window.V5Flow?.startRecipe(item.recipeId);
+        else if (item.kind === 'v6action') item.run();
+        else openEntry(item.entry);
+    }
+
+    function syncCmdKActive() {
+        const list = cmdkModal?.querySelector('#v5ck-list');
+        if (!list) return;
+        list.querySelectorAll('.v5ck-item').forEach((el, i) => {
+            const on = i === cmdkSelIdx;
+            el.classList.toggle('active', on);
+            if (on) el.scrollIntoView({ block: 'nearest' });
+        });
+    }
+
+    function renderCmdKList(q) {
+        const list = cmdkModal.querySelector('#v5ck-list');
+        const v6Actions = [
+            { kind: 'v6action', title: 'Visual Batch Pipeline Builder', desc: 'Chain, reorder, save & batch-run multiple PDF transforms with ZIP export', cat: 'V6 Power Tool', accent: '#7c3aed', iconKey: 'pipeline', run: () => window.V6Pipeline?.open(), kw: 'pipeline batch chain workflow zip automation multi pdf' },
+            { kind: 'v6action', title: 'Saved Projects (Local Workspace Vault)', desc: 'Save, search, rename, reopen & export named PDF sessions in IndexedDB', cat: 'V6 Power Tool', accent: '#0284c7', iconKey: 'projects', run: () => window.V6Workspaces?.open(false), kw: 'workspace projects vault save session resume indexeddb history' },
+            { kind: 'v6action', title: 'Smart Auto-Optimize Active PDF', desc: 'Analyze Byte Breakdown & automatically pick dedup fonts, images & DPI', cat: 'V6 Power Tool', accent: '#10b981', iconKey: 'autoOpt', run: () => window.V5Flow?.openFinalCompress?.(), kw: 'auto optimize smart best compress breakdown duplicate fonts images dpi' }
+        ];
+        const allCandidates = [
+            ...v6Actions.map(v => ({ ...v, score: tokenScore(v.title, v.kw, v.desc, v.cat, q) })),
+            ...catalog.map(e => ({ kind: 'tool', entry: e, title: e.name, desc: e.desc, cat: e.catTitle.replace(/\s+/g, ' '), accent: e.accent, iconKey: e.iconKey, score: tokenScore(e.name, e.keywords, e.desc, e.catTitle, q) })),
+            ...(window.V5Flow?.getRecipes?.() || []).map(r => ({ kind: 'recipe', recipeId: r.id, title: 'Recipe: ' + r.name, desc: r.desc, cat: '1-Click Recipe', accent: '#6366f1', iconKey: 'workflow', score: tokenScore(r.name, 'recipe workflow ' + r.name, r.desc, 'recipe', q) }))
+        ];
+        cmdkItems = allCandidates.filter(c => !q || c.score > 0).sort((a, b) => b.score - a.score || a.title.localeCompare(b.title)).slice(0, 24);
+        cmdkSelIdx = 0;
+        list.innerHTML = '';
+        cmdkItems.forEach((it, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'v5ck-item' + (idx === 0 ? ' active' : '');
+            btn.innerHTML = `
+                <span class="v5ck-icon" style="background:${it.accent}22;color:${it.accent};">${window.V5Icons.svg(it.iconKey, 'v5-svg')}</span>
+                <span class="v5ck-txt"><strong>${it.title}</strong><small>${it.desc}</small></span>
+                <span class="v5ck-cat">${it.cat}</span>
+            `;
+            btn.addEventListener('click', () => launchCmdKItem(it));
+            list.appendChild(btn);
+        });
+        cmdkModal.querySelector('#v5ck-count').textContent = `${cmdkItems.length} result${cmdkItems.length === 1 ? '' : 's'}`;
+    }
+
+    function openCmdK() {
+        buildCmdK();
+        cmdkModal.style.display = 'flex';
+        const inp = cmdkModal.querySelector('#v5ck-input');
+        inp.value = '';
+        renderCmdKList('');
+        setTimeout(() => inp.focus(), 20);
+    }
+    function closeCmdK() { if (cmdkModal) cmdkModal.style.display = 'none'; }
+
+    document.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (cmdkModal?.style.display === 'flex') closeCmdK(); else openCmdK();
+        } else if (e.key === 'Escape') {
+            if (cmdkModal?.style.display === 'flex') { e.preventDefault(); closeCmdK(); }
+            else if (window.V6Pipeline?.isOpen?.()) { e.preventDefault(); window.V6Pipeline.close(); }
+            else if (window.V6Workspaces?.isOpen?.()) { e.preventDefault(); window.V6Workspaces.close(); }
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        window.V5Icons?.upgradeDashboardIcons();
+        buildCatalog();
+        enhanceCards();
+        hookOpenToolForRecents();
+        injectDashboardEnhancements();
+        renderShelf();
+        updateCounter();
+    });
+
+    window.V5UX = { openCmdK, closeCmdK, toggleFavorite, recordRecent, getCatalogSize: () => catalog.length, isCmdKOpen: () => cmdkModal?.style.display === 'flex' };
+})();
+
+</script>
+    <script>
+        (function () {
+            let deferredPrompt = null;
+            const instBtn = document.getElementById('v6-install-btn');
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                if (instBtn) instBtn.style.display = 'inline-flex';
+            });
+            instBtn?.addEventListener('click', async () => {
+                if (!deferredPrompt) return;
+                deferredPrompt.prompt();
+                await deferredPrompt.userChoice;
+                deferredPrompt = null;
+                instBtn.style.display = 'none';
+            });
+            const canSw = !window.__V6_SINGLE_FILE__ && 'serviceWorker' in navigator &&
+                (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+            if (canSw) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+                });
+            }
+        })();
+    </script>
 </body>
 </html>

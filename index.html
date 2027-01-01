@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF &amp; Image Studio V6 — Offline-Ready Universal Workflow Suite</title>
-    <meta name="description" content="Fast, private, offline-capable PDF & Image Studio V6: 45 tools, Smart Auto-Optimize, Visual Batch Pipeline Builder, Local Workspace Vault, Universal Composer & Acrobat-grade Big Preview.">
+    <title>PDF &amp; Image Studio V7</title>
+    <meta name="description" content="Offline-ready PDF & Image Studio V7 with Universal Flow, A4 Fit, Smart Auto-Optimize, Batch Pipelines, and Local Projects.">
     <meta name="theme-color" content="#6366f1">
     <!-- single-file build: manifest omitted -->
     <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
@@ -81,7 +81,7 @@
         }
 
         body {
-            font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Outfit', 'Inter', sans-serif;
             background-color: var(--bg);
             background-image: var(--bg-overlay), var(--bg-img), var(--bg-mesh);
             background-size: 100% 100%, 32px 32px, 100% 100%;
@@ -509,7 +509,7 @@
             font-size: 0.85rem;
             font-weight: 600;
         }
-        .acrobat-pdfa-banner {
+        .reader-pdfa-banner {
             display: flex;
             align-items: center;
             gap: 10px;
@@ -522,17 +522,17 @@
             background: #d8ecff;
             color: #0f172a;
         }
-        [data-theme=dark] .acrobat-pdfa-banner {
+        [data-theme=dark] .reader-pdfa-banner {
             background: rgba(30, 80, 130, 0.38);
             border-color: rgba(96, 165, 250, 0.45);
             color: #e2e8f0;
         }
-        .acrobat-pdfa-banner.is-off {
+        .reader-pdfa-banner.is-off {
             background: rgba(16, 185, 129, 0.1);
             border-color: rgba(16, 185, 129, 0.35);
             color: var(--text);
         }
-        .acrobat-pdfa-banner .material-symbols-outlined {
+        .reader-pdfa-banner .material-symbols-outlined {
             font-size: 20px;
             flex-shrink: 0;
         }
@@ -3505,7 +3505,7 @@
 </style>
     <style>
 /* inlined: css/v5-studio.css */
-/* V5 Studio Styles — Fast compositing, Flow Bar, Universal Composer, Acrobat V5Reader & Easy Guide */
+/* V5 Studio Styles — Fast compositing, Flow Bar, Universal Composer, PDF Reader & Easy Guide */
 
 /* Keep inactive tool sections cheap to paint */
 .tool-section:not(.active) {
@@ -3769,7 +3769,7 @@
 }
 .v5c-next-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
 
-/* ── Adobe Acrobat Reader-Grade Big Preview (#v5-reader-modal) ── */
+/* ── PDF Reader-Grade Big Preview (#v5-reader-modal) ── */
 .v5r-overlay {
     display: none;
     position: fixed;
@@ -4955,7 +4955,640 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
 }
 
 </style>
-<script>window.__V6_SINGLE_FILE__ = true;</script>
+    <style>
+/* inlined: css/v7-design.css */
+/* V7 Minimal Precision Design System — Neutral optical spacing, hairline surfaces, calm Action Blue accent */
+
+:root {
+    --v5-max-w: 1360px;
+    --v5-canvas: #f5f5f7;
+    --v5-surface: #ffffff;
+    --v5-surface-2: #f5f5f7;
+    --v5-surface-pearl: #fafafc;
+    --v5-ink: #1d1d1f;
+    --v5-ink-2: #515154;
+    --v5-ink-muted: #6e6e73;
+    --v5-border: rgba(29, 29, 31, 0.085);
+    --v5-border-strong: rgba(29, 29, 31, 0.14);
+    --v5-border-hover: rgba(0, 113, 227, 0.42);
+    --v5-accent: #0066cc;
+    --v5-accent-hover: #0071e3;
+    --v5-accent-soft: rgba(0, 113, 227, 0.09);
+    --v5-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --v5-shadow-hover: 0 10px 28px -12px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 113, 227, 0.22);
+    --v5-ring: rgba(0, 113, 227, 0.20);
+    --v7-radius-sm: 10px;
+    --v7-radius-md: 14px;
+    --v7-radius-lg: 18px;
+    --accent: #0066cc;
+    --accent2: #0071e3;
+    --text: #1d1d1f;
+    --muted: #6e6e73;
+    --card: #ffffff;
+    --bg: #f5f5f7;
+    --border: rgba(29, 29, 31, 0.085);
+}
+
+[data-theme=dark] {
+    --v5-canvas: #0b0c10;
+    --v5-surface: #141518;
+    --v5-surface-2: #1c1d22;
+    --v5-surface-pearl: #191a1f;
+    --v5-ink: #f5f5f7;
+    --v5-ink-2: #d1d1d6;
+    --v5-ink-muted: #98989d;
+    --v5-border: rgba(255, 255, 255, 0.09);
+    --v5-border-strong: rgba(255, 255, 255, 0.15);
+    --v5-border-hover: rgba(41, 151, 255, 0.50);
+    --v5-accent: #2997ff;
+    --v5-accent-hover: #4ba9ff;
+    --v5-accent-soft: rgba(41, 151, 255, 0.14);
+    --v5-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+    --v5-shadow-hover: 0 14px 34px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(41, 151, 255, 0.30);
+    --v5-ring: rgba(41, 151, 255, 0.24);
+    --accent: #2997ff;
+    --accent2: #4ba9ff;
+    --text: #f5f5f7;
+    --muted: #98989d;
+    --card: #141518;
+    --bg: #0b0c10;
+    --border: rgba(255, 255, 255, 0.09);
+}
+
+/* Remove busy background patterns — pure quiet gallery canvas */
+html, body {
+    background: var(--v5-canvas) !important;
+    background-image: none !important;
+    color: var(--v5-ink);
+    font-family: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.011em;
+}
+body::before, body::after { display: none !important; }
+
+/* Frosted Translucent Sticky Header */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    max-width: var(--v5-max-w);
+    margin: 0 auto;
+    padding: 14px 24px !important;
+    background: rgba(245, 245, 247, 0.80) !important;
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--v5-border);
+    box-shadow: none !important;
+}
+[data-theme=dark] header {
+    background: rgba(11, 12, 16, 0.82) !important;
+}
+
+main {
+    max-width: var(--v5-max-w);
+    margin: 0 auto;
+    padding: 20px 24px 64px !important;
+}
+
+/* Clean Brand Mark (restrained monochrome-blue precision square) */
+.logo-icon {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+    background: var(--v5-ink) !important;
+    color: var(--v5-surface) !important;
+    box-shadow: none !important;
+}
+[data-theme=dark] .logo-icon {
+    background: #f5f5f7 !important;
+    color: #0b0c10 !important;
+}
+.logo-title {
+    font-size: 1rem !important;
+    font-weight: 650 !important;
+    letter-spacing: -0.024em !important;
+    color: var(--v5-ink) !important;
+    background: none !important;
+    -webkit-text-fill-color: var(--v5-ink) !important;
+}
+.badge-pro {
+    font-size: 0.65rem !important;
+    font-weight: 600 !important;
+    padding: 2px 7px !important;
+    border-radius: 9999px !important;
+    background: var(--v5-surface) !important;
+    color: var(--v5-ink-muted) !important;
+    border: 1px solid var(--v5-border-strong) !important;
+    letter-spacing: 0.02em;
+    vertical-align: middle;
+}
+
+/* Quiet Pill Header Controls */
+.v5-hdr-btn, .v5-cmdk-trigger {
+    background: var(--v5-surface) !important;
+    border: 1px solid var(--v5-border) !important;
+    border-radius: 9999px !important;
+    color: var(--v5-ink-2) !important;
+    font-size: 0.78rem !important;
+    font-weight: 550 !important;
+    padding: 6px 13px !important;
+    box-shadow: none !important;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.v5-hdr-btn:hover, .v5-cmdk-trigger:hover {
+    background: var(--v5-surface-pearl) !important;
+    border-color: var(--v5-border-strong) !important;
+    color: var(--v5-ink) !important;
+    box-shadow: none !important;
+}
+.v5-cmdk-trigger { min-width: 172px !important; }
+.v5-kbd {
+    background: var(--v5-surface-2) !important;
+    border: 1px solid var(--v5-border) !important;
+    border-radius: 6px !important;
+    font-size: 0.64rem !important;
+    font-weight: 600 !important;
+    color: var(--v5-ink-muted) !important;
+}
+.privacy-pill {
+    background: transparent !important;
+    border: 1px solid var(--v5-border) !important;
+    color: var(--v5-ink-muted) !important;
+    font-size: 0.72rem !important;
+    font-weight: 550 !important;
+    padding: 5px 10px !important;
+    border-radius: 9999px !important;
+}
+.v6-install-btn {
+    background: var(--v5-accent) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+}
+.v6-proj-badge {
+    background: var(--v5-accent) !important;
+    color: #fff !important;
+}
+
+/* Never show noisy welcome tour banner automatically — Guide is 1 click away */
+#v5-tour-banner { display: none !important; }
+
+/* V7 Universal Flow Bar — Clean Airy Surface + Drop Target + History Trail */
+#v5-flow-bar {
+    position: relative;
+    top: 0;
+    margin: 0 auto 20px !important;
+    max-width: var(--v5-max-w);
+    border-radius: var(--v7-radius-lg) !important;
+    background: var(--v5-surface) !important;
+    border: 1px solid var(--v5-border) !important;
+    padding: 10px 14px !important;
+    box-shadow: var(--v5-shadow-sm) !important;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+#v5-flow-bar.v7-drop-over {
+    border-color: var(--v5-accent) !important;
+    box-shadow: 0 0 0 3px var(--v5-ring) !important;
+}
+.v5f-badge {
+    background: var(--v5-ink) !important;
+    color: var(--v5-surface) !important;
+    border-radius: 9999px !important;
+    font-size: 0.66rem !important;
+    font-weight: 650 !important;
+    padding: 4px 10px !important;
+    letter-spacing: 0.04em;
+}
+[data-theme=dark] .v5f-badge { background: #f5f5f7 !important; color: #0b0c10 !important; }
+.v5f-doc {
+    font-size: 0.82rem !important;
+    color: var(--v5-ink-2) !important;
+    font-weight: 500;
+}
+.v5f-btn {
+    border-radius: 9999px !important;
+    border: 1px solid var(--v5-border) !important;
+    background: var(--v5-surface-pearl) !important;
+    color: var(--v5-ink) !important;
+    font-weight: 550 !important;
+    font-size: 0.76rem !important;
+    padding: 6px 11px !important;
+    box-shadow: none !important;
+}
+.v5f-btn:hover:not(:disabled) {
+    background: var(--v5-surface-2) !important;
+    border-color: var(--v5-border-strong) !important;
+}
+.v5f-btn.accent {
+    background: var(--v5-accent) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+}
+.v5f-btn.accent:hover:not(:disabled) {
+    background: var(--v5-accent-hover) !important;
+}
+.v5f-select {
+    border-radius: 9999px !important;
+    border: 1px solid var(--v5-border) !important;
+    background: var(--v5-surface-pearl) !important;
+    color: var(--v5-ink) !important;
+    font-size: 0.76rem !important;
+    padding: 5px 10px !important;
+}
+.v7-flow-trail {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    width: 100%;
+    padding-top: 8px;
+    margin-top: 8px;
+    border-top: 1px solid var(--v5-border);
+    font-size: 0.72rem;
+    color: var(--v5-ink-muted);
+}
+.v7-trail-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    border-radius: 9999px;
+    background: var(--v5-surface-2);
+    border: 1px solid var(--v5-border);
+    color: var(--v5-ink-2);
+    font-size: 0.7rem;
+    font-weight: 550;
+    cursor: pointer;
+}
+.v7-trail-chip.current {
+    background: var(--v5-accent-soft);
+    border-color: rgba(0, 113, 227, 0.28);
+    color: var(--v5-accent);
+    cursor: default;
+}
+
+/* Quick-Start Pills & Airy Search Controls */
+.v5ux-goals {
+    gap: 8px !important;
+    margin-bottom: 16px !important;
+    padding: 2px 0 !important;
+}
+.v5ux-goals-lbl {
+    font-size: 0.68rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    color: var(--v5-ink-muted) !important;
+}
+.v5ux-goal-chip {
+    padding: 7px 14px !important;
+    font-size: 0.78rem !important;
+    font-weight: 550 !important;
+    border-radius: 9999px !important;
+    box-shadow: none !important;
+    background: var(--v5-surface) !important;
+    border: 1px solid var(--v5-border) !important;
+    color: var(--v5-ink) !important;
+}
+.v5ux-goal-chip:hover {
+    border-color: var(--v5-border-strong) !important;
+    background: var(--v5-surface-pearl) !important;
+    transform: translateY(-1px);
+    box-shadow: var(--v5-shadow-sm) !important;
+}
+.v5ux-goal-dot { width: 6px !important; height: 6px !important; }
+
+.controls-bar { gap: 14px !important; margin-bottom: 24px !important; }
+.controls-bar .search-input {
+    border-radius: var(--v7-radius-md) !important;
+    padding: 13px 44px 13px 46px !important;
+    background: var(--v5-surface) !important;
+    border: 1px solid var(--v5-border) !important;
+    box-shadow: var(--v5-shadow-sm) !important;
+    font-size: 0.94rem !important;
+    letter-spacing: -0.012em;
+}
+.controls-bar .search-input:focus {
+    border-color: var(--v5-accent) !important;
+    box-shadow: 0 0 0 3px var(--v5-ring) !important;
+}
+.v5ux-count-pill, .v5ux-seg {
+    border-radius: 9999px !important;
+    border: 1px solid var(--v5-border) !important;
+    background: var(--v5-surface) !important;
+    box-shadow: none !important;
+}
+.v5ux-seg button { border-radius: 9999px !important; padding: 5px 11px !important; font-weight: 550 !important; }
+.v5ux-seg button.active { background: var(--v5-ink) !important; color: var(--v5-surface) !important; }
+[data-theme=dark] .v5ux-seg button.active { background: #f5f5f7 !important; color: #0b0c10 !important; }
+
+.filter-pills { gap: 7px !important; }
+.filter-pill {
+    border-radius: 9999px !important;
+    padding: 7px 14px !important;
+    font-size: 0.78rem !important;
+    font-weight: 550 !important;
+    background: var(--v5-surface) !important;
+    border: 1px solid var(--v5-border) !important;
+    color: var(--v5-ink-2) !important;
+    box-shadow: none !important;
+}
+.filter-pill:hover { border-color: var(--v5-border-strong) !important; color: var(--v5-ink) !important; transform: none !important; }
+.filter-pill.active {
+    background: var(--v5-ink) !important;
+    color: var(--v5-surface) !important;
+    border-color: transparent !important;
+}
+[data-theme=dark] .filter-pill.active {
+    background: #f5f5f7 !important;
+    color: #0b0c10 !important;
+}
+
+/* Favorites & Recents Shelf */
+.v5ux-shelf {
+    padding: 12px 16px !important;
+    margin-bottom: 24px !important;
+    border-radius: var(--v7-radius-md) !important;
+    box-shadow: none !important;
+    background: var(--v5-surface) !important;
+    border: 1px solid var(--v5-border) !important;
+}
+.v5ux-mini-chip {
+    border-radius: 9999px !important;
+    padding: 5px 12px !important;
+    background: var(--v5-surface-2) !important;
+    border: 1px solid var(--v5-border) !important;
+    font-weight: 550 !important;
+}
+
+/* Airy Optical Category Sections & Precision Minimal Cards */
+.category-group { margin-bottom: 34px !important; }
+.category-header {
+    padding: 0 2px 10px !important;
+    margin-bottom: 14px !important;
+    border-bottom: 1px solid var(--v5-border) !important;
+}
+.category-header-title {
+    font-size: 1.02rem !important;
+    font-weight: 650 !important;
+    letter-spacing: -0.022em !important;
+    color: var(--v5-ink) !important;
+}
+.category-header-count {
+    font-size: 0.68rem !important;
+    font-weight: 600 !important;
+    color: var(--v5-ink-muted) !important;
+    border-radius: 9999px !important;
+    background: transparent !important;
+    border: 1px solid var(--v5-border) !important;
+    padding: 2px 9px !important;
+}
+.dashboard-grid {
+    grid-template-columns: repeat(auto-fill, minmax(292px, 1fr)) !important;
+    gap: 14px !important;
+}
+body.v5-density-compact .dashboard-grid {
+    grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)) !important;
+    gap: 10px !important;
+}
+
+.tool-card {
+    background: var(--v5-surface) !important;
+    border: 1px solid var(--v5-border) !important;
+    border-radius: var(--v7-radius-lg) !important;
+    padding: 16px 18px !important;
+    gap: 14px !important;
+    box-shadow: var(--v5-shadow-sm) !important;
+    transition: transform .18s cubic-bezier(.2,.7,.2,1), border-color .18s ease, box-shadow .18s ease !important;
+}
+.tool-card::before { display: none !important; }
+.tool-card:hover {
+    transform: translateY(-2px) !important;
+    border-color: var(--v5-border-hover) !important;
+    box-shadow: var(--v5-shadow-hover) !important;
+}
+
+/* Monochrome-first crisp icon tile (subtle accent on hover) */
+.tool-card .icon-wrapper {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    border-radius: 12px !important;
+    background: var(--v5-surface-2) !important;
+    color: var(--v5-ink) !important;
+    border: 1px solid var(--v5-border) !important;
+    box-shadow: none !important;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.tool-card:hover .icon-wrapper {
+    background: var(--v5-accent-soft) !important;
+    color: var(--v5-accent) !important;
+    border-color: rgba(0, 113, 227, 0.22) !important;
+}
+.tool-card .tool-name {
+    font-size: 0.92rem !important;
+    font-weight: 620 !important;
+    letter-spacing: -0.018em !important;
+    color: var(--v5-ink) !important;
+}
+.tool-card .tool-badge {
+    font-size: 0.62rem !important;
+    font-weight: 600 !important;
+    padding: 2px 7px !important;
+    border-radius: 9999px !important;
+    background: var(--v5-surface-2) !important;
+    color: var(--v5-ink-muted) !important;
+    border: 1px solid var(--v5-border) !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+.tool-card .tool-desc {
+    font-size: 0.79rem !important;
+    line-height: 1.44 !important;
+    color: var(--v5-ink-muted) !important;
+    -webkit-line-clamp: 2 !important;
+}
+.v5ux-arrow { color: var(--v5-accent) !important; font-size: 0.9rem !important; }
+
+/* Flagship Composer Hero Card — Restrained gallery elegance */
+.category-group[data-cat="workflow"] .tool-card {
+    background: var(--v5-surface) !important;
+    border: 1px solid var(--v5-border-strong) !important;
+    padding: 20px 24px !important;
+    border-radius: 20px !important;
+    box-shadow: var(--v5-shadow-sm) !important;
+}
+.category-group[data-cat="workflow"] .tool-card .icon-wrapper {
+    background: var(--v5-accent-soft) !important;
+    color: var(--v5-accent) !important;
+    border-color: rgba(0, 113, 227, 0.2) !important;
+}
+.category-group[data-cat="workflow"] .tool-card::after {
+    content: "Open Studio";
+    background: var(--v5-accent) !important;
+    color: #fff !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    padding: 9px 18px !important;
+    border-radius: 9999px !important;
+    box-shadow: none !important;
+    right: 48px !important;
+}
+.category-group[data-cat="workflow"] .tool-card:hover::after { background: var(--v5-accent-hover) !important; }
+
+/* Tool Section Cards — generous optical breathing room */
+.tool-section > .card {
+    background: var(--v5-surface) !important;
+    border: 1px solid var(--v5-border) !important;
+    border-radius: 20px !important;
+    padding: 24px !important;
+    box-shadow: var(--v5-shadow-sm) !important;
+}
+.btn {
+    background: var(--v5-accent) !important;
+    border-radius: 9999px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    letter-spacing: -0.01em;
+}
+.btn:hover:not(:disabled) { background: var(--v5-accent-hover) !important; transform: none !important; }
+.btn.bto {
+    background: var(--v5-surface-pearl) !important;
+    color: var(--v5-ink) !important;
+    border: 1px solid var(--v5-border-strong) !important;
+}
+
+/* Command Palette, Pipeline Builder & Vault — Airy Minimal Surfaces */
+.v5ck-box, .v6m-box {
+    border-radius: 20px !important;
+    border: 1px solid var(--v5-border-strong) !important;
+    background: var(--v5-surface) !important;
+    box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.35) !important;
+}
+.v5ck-item.active, .v5ck-item:hover {
+    background: var(--v5-accent-soft) !important;
+    border-color: rgba(0, 113, 227, 0.25) !important;
+}
+.v5ck-icon {
+    background: var(--v5-surface-2) !important;
+    color: var(--v5-ink) !important;
+    border: 1px solid var(--v5-border);
+}
+.v5ck-item.active .v5ck-icon { color: var(--v5-accent) !important; background: var(--v5-accent-soft) !important; }
+
+/* V7 Simpler 2-Column Pipeline Layout + Horizontal Flow Preview */
+.v7p-box { width: min(980px, 96vw) !important; }
+.v7p-top {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--v5-border);
+    background: var(--v5-surface-pearl);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.v7p-presets-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.v7p-preset-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    border: 1px solid var(--v5-border);
+    background: var(--v5-surface);
+    color: var(--v5-ink-2);
+    font-size: 0.74rem;
+    font-weight: 550;
+    cursor: pointer;
+}
+.v7p-preset-chip:hover { border-color: var(--v5-accent); color: var(--v5-accent); }
+.v7p-chain-preview {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 0;
+    scrollbar-width: none;
+    font-size: 0.72rem;
+    color: var(--v5-ink-muted);
+}
+.v7p-chain-preview::-webkit-scrollbar { display: none; }
+.v7p-chain-node {
+    padding: 3px 10px;
+    border-radius: 9999px;
+    background: var(--v5-surface);
+    border: 1px solid var(--v5-border);
+    color: var(--v5-ink);
+    white-space: nowrap;
+    font-weight: 550;
+}
+.v7p-grid {
+    display: grid;
+    grid-template-columns: 1.18fr 1fr;
+    gap: 20px;
+    padding: 18px 20px 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+.v7p-add-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.v7p-add-row select {
+    flex: 1;
+    min-width: 170px;
+    padding: 7px 11px;
+    border-radius: 9999px;
+    border: 1px solid var(--v5-border-strong);
+    background: var(--v5-surface);
+    color: var(--v5-ink);
+    font-size: 0.78rem;
+}
+.v7p-summary {
+    display: none;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: var(--v5-accent-soft);
+    color: var(--v5-accent);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+/* Remove auto-injected verbose step banners inside tools (Guide button opens help on demand) */
+.v5g-micro { display: none !important; }
+#v5c-dz .dz-icon svg { width: 32px; height: 32px; color: var(--v5-accent); }
+/* Offline SVG theme toggle knob (sun / moon, zero icon-font glyph dependency) */
+.theme-slider:before {
+    font-family: inherit !important;
+    content: "" !important;
+    background-color: #fff !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 14px 14px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d97706' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E") !important;
+}
+input:checked + .theme-slider:before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230066cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/%3E%3C/svg%3E") !important;
+}
+
+@media (max-width: 780px) {
+    header { padding: 12px 14px !important; }
+    main { padding: 14px 14px 48px !important; }
+    .v7p-grid { grid-template-columns: 1fr; gap: 14px; }
+    .dashboard-grid { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 680px) {
+    .v5-cmdk-trigger { min-width: auto !important; padding: 6px 10px !important; }
+    .v5-cmdk-trigger .v5-cmdk-lbl, .v5-cmdk-trigger .v5-kbd { display: none !important; }
+}
+
+</style>
+<script>window.__V6_SINGLE_FILE__ = true; window.__V7_SINGLE_FILE__ = true;</script>
 </head>
 
 <body data-theme="light">
@@ -4965,7 +5598,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                 <span class="material-symbols-outlined">picture_as_pdf</span>
             </div>
             <div class="logo-title">
-                PDF &amp; Image Studio <span class="badge-pro">PRO V6</span>
+                PDF &amp; Image Studio <span class="badge-pro">V7</span>
             </div>
         </a>
         <div class="header-actions">
@@ -4976,17 +5609,17 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
             <button type="button" class="v5-hdr-btn" id="v6-btn-projects" title="Saved Projects (Local IndexedDB Vault)">
                 <span class="v6-ic-slot" data-ic="projects"></span><span>Projects</span><span id="v6-proj-badge" class="v6-proj-badge"></span>
             </button>
-            <button type="button" class="v5-hdr-btn" id="v5-btn-reader" title="Open Acrobat-style Big Reader Preview (P)">
+            <button type="button" class="v5-hdr-btn" id="v5-btn-reader" title="Open PDF Reader Big Reader Preview (P)">
                 <span class="v6-ic-slot" data-ic="eye"></span><span>Big Preview</span>
             </button>
             <button type="button" class="v5-hdr-btn" id="v5-btn-guide" title="Easy Interactive Guide (?)">
-                <span class="v6-ic-slot" data-ic="guide"></span><span>Easy Guide</span>
+                <span class="v6-ic-slot" data-ic="guide"></span><span>Guide</span>
             </button>
             <button type="button" class="v5-hdr-btn v6-install-btn" id="v6-install-btn" style="display:none;" title="Install V6 as an offline app">
                 <span class="v6-ic-slot" data-ic="installApp"></span><span>Install</span>
             </button>
             <div class="privacy-pill">
-                <span class="v6-ic-slot" data-ic="shield"></span> 100% Local
+                <span class="v6-ic-slot" data-ic="shield"></span> Local
             </div>
             <label class="theme-switch" for="chk-t" title="Toggle Dark/Light Mode">
                 <input type="checkbox" id="chk-t">
@@ -4996,8 +5629,8 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
     </header>
 
     <main>
-        <div class="v5-banner" id="v5-tour-banner">
-            <span><strong>Welcome to V6!</strong> 100% offline SVG icons, Smart Auto-Optimize, Visual Batch Pipeline Builder, Local Project Vault &amp; PWA install.</span>
+        <div class="v5-banner" id="v5-tour-banner" style="display:none;">
+            <span><strong>Studio V7</strong></span>
             <div style="display:flex;gap:6px;">
                 <button type="button" class="v5f-btn accent" id="v5-tour-start">Quick Tour</button>
                 <button type="button" class="v5f-btn" id="v5-tour-dismiss">Dismiss</button>
@@ -5040,7 +5673,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
             <div class="controls-bar">
                 <div class="search-box-wrap">
                     <span class="material-symbols-outlined search-icon">search</span>
-                    <input type="text" class="search-input" id="tool-search" placeholder="Search tools (e.g. folder dpi, image compress, convert, resize, pdf, merge)...">
+                    <input type="text" class="search-input" id="tool-search" placeholder="Search 45 tools…">
                     <button class="search-clear-btn" id="search-clear"><span class="material-symbols-outlined" style="font-size:18px">close</span></button>
                 </div>
                 <div class="filter-pills" id="filter-pills">
@@ -5061,7 +5694,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
             <div class="category-group" data-cat="workflow">
                 <div class="category-header">
                     <div class="category-header-title">
-                        <span class="material-symbols-outlined" style="color:#6366f1">auto_awesome_motion</span> Workflow &amp; Universal Composer
+                        <span class="material-symbols-outlined" style="color:#6366f1">auto_awesome_motion</span> Universal Composer
                     </div>
                     <span class="category-header-count">Flagship</span>
                 </div>
@@ -5073,9 +5706,9 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                         <div class="tool-card-content">
                             <div class="tool-card-head">
                                 <span class="tool-name">Universal Any-File → PDF Composer</span>
-                                <span class="tool-badge" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff">V5 Star</span>
+                                <span class="tool-badge" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff">Featured</span>
                             </div>
-                            <div class="tool-desc">Drop Images, PDFs, Word, Excel, CSV, PPTX, HTML, TXT or folders. Rearrange, swap (#1↔#1), rotate or delete pages BEFORE &amp; AFTER combining, preview big, chain tools &amp; finish with Compress PDF.</div>
+                            <div class="tool-desc">Combine, fit to A4, reorder, swap, or delete pages.</div>
                         </div>
                     </div>
                 </div>
@@ -5097,9 +5730,9 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                         <div class="tool-card-content">
                             <div class="tool-card-head">
                                 <span class="tool-name">Folder Image DPI Compressor</span>
-                                <span class="tool-badge" style="background:rgba(14,165,233,0.16);color:#0ea5e9">V4 New</span>
+                                <span class="tool-badge" style="background:rgba(14,165,233,0.16);color:#0ea5e9">New</span>
                             </div>
-                            <div class="tool-desc">Pick any image folder &amp; DPI — writes compressed, DPI-tagged images into <code>folder_DPI</code> inside it (or ZIP fallback).</div>
+                            <div class="tool-desc">Compress folder images to DPI inside <code>folder_DPI</code>.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-img-batch-convert" data-keywords="batch image converter jpg jpeg png webp bmp tiff heic avif svg gif format optimizer png quantize colors folder" style="--card-accent:#10b981">
@@ -5109,9 +5742,9 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                         <div class="tool-card-content">
                             <div class="tool-card-head">
                                 <span class="tool-name">Batch Image Converter</span>
-                                <span class="tool-badge" style="background:rgba(16,185,129,0.16);color:#10b981">V4 New</span>
+                                <span class="tool-badge" style="background:rgba(16,185,129,0.16);color:#10b981">New</span>
                             </div>
-                            <div class="tool-desc">Convert entire folders across JPG, PNG (with color optimizer), WebP, BMP, TIFF, HEIC, AVIF, SVG &amp; GIF with exact DPI tags.</div>
+                            <div class="tool-desc">Convert JPG, PNG, WebP, BMP, TIFF, HEIC, or SVG.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-img-batch-resize" data-keywords="batch image resizer crop pad trim whitespace border rotate flip print size a4 letter cm inches dpi folder" style="--card-accent:#8b5cf6">
@@ -5121,9 +5754,9 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                         <div class="tool-card-content">
                             <div class="tool-card-head">
                                 <span class="tool-name">Batch Resizer, Crop &amp; Trim</span>
-                                <span class="tool-badge" style="background:rgba(139,92,246,0.16);color:#8b5cf6">V4 New</span>
+                                <span class="tool-badge" style="background:rgba(139,92,246,0.16);color:#8b5cf6">New</span>
                             </div>
-                            <div class="tool-desc">Resize folders by Print Size+DPI, exact W×H (Fit/Cover/Pad), Max Edge or %, plus rotate, flip &amp; auto-trim white borders.</div>
+                            <div class="tool-desc">Resize by print size, W×H, %, rotate, flip, or trim.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-img-watermark" data-keywords="batch image watermark logo text rename pattern sequence caption border contact sheet pdf png folder" style="--card-accent:#f59e0b">
@@ -5133,9 +5766,9 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                         <div class="tool-card-content">
                             <div class="tool-card-head">
                                 <span class="tool-name">Watermark, Rename &amp; Sheet</span>
-                                <span class="tool-badge" style="background:rgba(245,158,11,0.16);color:#f59e0b">V4 New</span>
+                                <span class="tool-badge" style="background:rgba(245,158,11,0.16);color:#f59e0b">New</span>
                             </div>
-                            <div class="tool-desc">Batch add text/logo watermarks, smart rename (<code>{name}_{dpi}dpi</code>), figure captions, and export Contact Sheet PDF/PNG.</div>
+                            <div class="tool-desc">Batch watermark, rename, caption, or contact sheets.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-img-dpi-fix" data-keywords="folder dpi auditor tagger lossless exif jfif phys bmp tiff duplicate image finder csv report" style="--card-accent:#ec4899">
@@ -5145,9 +5778,9 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                         <div class="tool-card-content">
                             <div class="tool-card-head">
                                 <span class="tool-name">Folder DPI Audit &amp; Lossless Tag</span>
-                                <span class="tool-badge" style="background:rgba(236,72,153,0.16);color:#ec4899">V4 New</span>
+                                <span class="tool-badge" style="background:rgba(236,72,153,0.16);color:#ec4899">New</span>
                             </div>
-                            <div class="tool-desc">Audit all folder images vs required DPI, spot duplicates, export CSV, or losslessly patch DPI headers without recompression.</div>
+                            <div class="tool-desc">Audit DPI, find duplicates, or retag losslessly.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-dpi-checker" data-keywords="image dpi checker ppi resolution inspect pdf jpg png exif phys print size" style="--card-accent:#0ea5e9">
@@ -5159,7 +5792,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">Image DPI Checker (PDF)</span>
                                 <span class="tool-badge" style="background:rgba(14,165,233,0.15);color:#0ea5e9">Inspect</span>
                             </div>
-                            <div class="tool-desc">Inspect actual effective DPI, pixel dimensions, color space &amp; embedded size of PDF images or photo files.</div>
+                            <div class="tool-desc">Inspect effective DPI, pixels, and embedded size.</div>
                         </div>
                     </div>
                 </div>
@@ -5183,7 +5816,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">Merge PDF</span>
                                 <span class="tool-badge">Popular</span>
                             </div>
-                            <div class="tool-desc">Combine multiple PDFs into a single unified document in any order.</div>
+                            <div class="tool-desc">Join multiple PDFs in any order.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-merge-split" data-mstab="split" data-keywords="split extract burst cut pages range" style="--card-accent:#ef4444">
@@ -5194,7 +5827,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <div class="tool-card-head">
                                 <span class="tool-name">Split PDF</span>
                             </div>
-                            <div class="tool-desc">Separate specific page ranges or extract all pages into a ZIP.</div>
+                            <div class="tool-desc">Extract ranges or split chapters to ZIP.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-rearrange" data-orgmode="reorder" data-keywords="organize reorder delete rotate duplicate pages visual rearrange remove" style="--card-accent:#ef4444">
@@ -5206,7 +5839,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">Visual Page Organizer</span>
                                 <span class="tool-badge" style="background:rgba(16,185,129,0.15);color:#10b981">Unified</span>
                             </div>
-                            <div class="tool-desc">Interactive page manager: drag to reorder, rotate, delete, or extract pages.</div>
+                            <div class="tool-desc">Reorder, rotate, duplicate, or delete pages.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-crop" data-keywords="crop margins trim whitespace resize" style="--card-accent:#ef4444">
@@ -5217,7 +5850,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <div class="tool-card-head">
                                 <span class="tool-name">Crop PDF</span>
                             </div>
-                            <div class="tool-desc">Trim margins and crop specific margins from all pages.</div>
+                            <div class="tool-desc">Trim page margins cleanly.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-rearrange" data-pagetab="replace" data-keywords="replace swap page substitute another pdf page" style="--card-accent:#ef4444">
@@ -5229,7 +5862,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">Replace Pages</span>
                                 <span class="tool-badge" style="background:rgba(239,68,68,0.15);color:#ef4444">New</span>
                             </div>
-                            <div class="tool-desc">Replace any page(s) in a PDF with a page from another PDF or swap pages within the same PDF.</div>
+                            <div class="tool-desc">Swap pages with paired selection.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-rearrange" data-pagetab="remove" data-keywords="remove delete pages drop cut pages range" style="--card-accent:#ef4444">
@@ -5240,7 +5873,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <div class="tool-card-head">
                                 <span class="tool-name">Remove Pages</span>
                             </div>
-                            <div class="tool-desc">Delete specific pages or ranges (e.g. 2, 4-6) or click thumbnails to remove pages from a PDF.</div>
+                            <div class="tool-desc">Select and delete unwanted pages.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-scan-warp" data-keywords="warp perspective 4 corner rectangle a4 align straight deskew scan crop flatten" style="--card-accent:#ef4444">
@@ -5252,7 +5885,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">Scan Perspective &amp; A4 Align</span>
                                 <span class="tool-badge" style="background:rgba(239,68,68,0.15);color:#ef4444">New</span>
                             </div>
-                            <div class="tool-desc">Select 4 corners on scanned PDF pages or photos to perspective-warp flat, align straight &amp; fit A4 size.</div>
+                            <div class="tool-desc">Straighten 4-corner scans onto A4.</div>
                         </div>
                     </div>
                 </div>
@@ -5276,7 +5909,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">Images to PDF</span>
                                 <span class="tool-badge">Batch</span>
                             </div>
-                            <div class="tool-desc">Convert JPG, PNG, and WebP images with custom orientation and page sizing.</div>
+                            <div class="tool-desc">Convert images into a fitted PDF.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-word2pdf" data-keywords="word docx doc document to pdf" style="--card-accent:#3b82f6">
@@ -5287,7 +5920,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <div class="tool-card-head">
                                 <span class="tool-name">Word to PDF</span>
                             </div>
-                            <div class="tool-desc">Convert Word .docx documents directly into formatted PDFs.</div>
+                            <div class="tool-desc">Convert DOCX documents to PDF.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-excel2pdf" data-keywords="excel xlsx sheet spreadsheet to pdf" style="--card-accent:#10b981">
@@ -5298,7 +5931,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <div class="tool-card-head">
                                 <span class="tool-name">Excel to PDF</span>
                             </div>
-                            <div class="tool-desc">Render Excel spreadsheets as clean landscape PDF tables.</div>
+                            <div class="tool-desc">Convert spreadsheets and CSV to PDF.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-html-merger" data-keywords="html htm mhtml web page to pdf" style="--card-accent:#10b981">
@@ -5309,7 +5942,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <div class="tool-card-head">
                                 <span class="tool-name">HTML / MHTML to PDF</span>
                             </div>
-                            <div class="tool-desc">Merge and convert HTML or MHTML archive files with inline images.</div>
+                            <div class="tool-desc">Render web pages into PDF.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-scan" data-keywords="scan camera capture photo snapshot to pdf" style="--card-accent:#ef4444">
@@ -5320,7 +5953,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <div class="tool-card-head">
                                 <span class="tool-name">Scan with Camera</span>
                             </div>
-                            <div class="tool-desc">Snap documents with your phone or laptop webcam and export to PDF.</div>
+                            <div class="tool-desc">Capture pages from camera.</div>
                         </div>
                     </div>
                 </div>
@@ -5344,7 +5977,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">PDF to JPG</span>
                                 <span class="tool-badge">ZIP</span>
                             </div>
-                            <div class="tool-desc">Extract all PDF pages as high-resolution JPG images packaged in a ZIP.</div>
+                            <div class="tool-desc">Export pages as high-res images.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-extractor" data-keywords="pdf to word docx tables images extractor" style="--card-accent:#3b82f6">
@@ -5355,7 +5988,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <div class="tool-card-head">
                                 <span class="tool-name">PDF to Word & Tables</span>
                             </div>
-                            <div class="tool-desc">Extract embedded images and tables directly into an editable Microsoft Word document.</div>
+                            <div class="tool-desc">Extract editable DOCX text and tables.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-pdf2excel" data-keywords="pdf to excel xlsx spreadsheet tables" style="--card-accent:#10b981">
@@ -5366,7 +5999,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <div class="tool-card-head">
                                 <span class="tool-name">PDF to Excel</span>
                             </div>
-                            <div class="tool-desc">Parse text coordinates and reconstruct tabular data into an Excel spreadsheet.</div>
+                            <div class="tool-desc">Export tables to spreadsheets.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-pdf2ppt" data-keywords="pdf to powerpoint ppt pptx slides presentation" style="--card-accent:#f97316">
@@ -5377,7 +6010,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <div class="tool-card-head">
                                 <span class="tool-name">PDF to PowerPoint</span>
                             </div>
-                            <div class="tool-desc">Generate PowerPoint presentations (.pptx) from PDF content.</div>
+                            <div class="tool-desc">Convert pages into PPTX slides.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-ocr" data-keywords="ocr text recognize scan tesseract baidu unlimited-ocr markdown" style="--card-accent:#84cc16">
@@ -5389,7 +6022,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">OCR Text Recognition</span>
                                 <span class="tool-badge" style="background:rgba(132,204,22,0.15);color:#84cc16">AI Dual</span>
                             </div>
-                            <div class="tool-desc">Extract searchable text & markdown using Unlimited-OCR AI or offline Tesseract.js.</div>
+                            <div class="tool-desc">Add searchable text to scans.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-pdf2pdfa" data-keywords="pdfa pdf/a archival iso 19005 compliance standard long term preserve read-only on off" style="--card-accent:#0ea5e9">
@@ -5401,7 +6034,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">PDF/A Standard (ON / OFF)</span>
                                 <span class="tool-badge" style="background:rgba(14,165,233,0.15);color:#0ea5e9">ISO 19005</span>
                             </div>
-                            <div class="tool-desc">Turn PDF/A read-only compliance ON or OFF on any PDF, with live compliance detection.</div>
+                            <div class="tool-desc">Toggle archival PDF/A conformance.</div>
                         </div>
                     </div>
                 </div>
@@ -5425,7 +6058,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">Full PDF Editor</span>
                                 <span class="tool-badge">Suite</span>
                             </div>
-                            <div class="tool-desc">Draw, add text boxes, highlights, blackout redactions, signatures, and sticky comments.</div>
+                            <div class="tool-desc">Annotate, highlight, redact, and draw.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-editor" data-edmode="signature" data-keywords="sign signature contract sign pdf fill sign" style="--card-accent:#6366f1">
@@ -5436,7 +6069,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <div class="tool-card-head">
                                 <span class="tool-name">Sign PDF</span>
                             </div>
-                            <div class="tool-desc">Draw, type with cursive calligraphy, or upload transparent PNG signatures.</div>
+                            <div class="tool-desc">Place drawn or typed signatures.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-page-numbers" data-keywords="page numbers header footer paginate numbering" style="--card-accent:#d946ef">
@@ -5447,7 +6080,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <div class="tool-card-head">
                                 <span class="tool-name">Page Numbers</span>
                             </div>
-                            <div class="tool-desc">Add customizable page numbering in top/bottom positions with custom prefixes.</div>
+                            <div class="tool-desc">Stamp clean page numbering.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-watermark" data-keywords="watermark confidential stamp draft logo" style="--card-accent:#d946ef">
@@ -5458,7 +6091,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <div class="tool-card-head">
                                 <span class="tool-name">Watermark</span>
                             </div>
-                            <div class="tool-desc">Stamp text watermarks (e.g. CONFIDENTIAL) with custom rotation and transparency.</div>
+                            <div class="tool-desc">Add text or image watermarks.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-replace-image" data-keywords="replace swap image photo picture logo embedded in-place" style="--card-accent:#d946ef">
@@ -5470,19 +6103,19 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">Replace Images</span>
                                 <span class="tool-badge" style="background:rgba(217,70,239,0.15);color:#d946ef">New</span>
                             </div>
-                            <div class="tool-desc">Detect embedded images inside any PDF and swap them in-place with a new image.</div>
+                            <div class="tool-desc">Swap embedded PDF images.</div>
                         </div>
                     </div>
-                    <div class="tool-card" data-action="tool-sentence-editor" data-keywords="remove delete add sentence text word letter typo rewrite acrobat pro edit font bold italic underline strikethrough replace phrase" style="--card-accent:#d946ef">
+                    <div class="tool-card" data-action="tool-sentence-editor" data-keywords="remove delete add sentence text word letter typo rewrite pdf editor edit font bold italic underline strikethrough replace phrase" style="--card-accent:#d946ef">
                         <div class="icon-wrapper" style="background:rgba(217, 70, 239, 0.12); color:#d946ef;">
                             <span class="material-symbols-outlined">text_fields</span>
                         </div>
                         <div class="tool-card-content">
                             <div class="tool-card-head">
                                 <span class="tool-name">Edit Sentences, Words &amp; Letters</span>
-                                <span class="tool-badge" style="background:rgba(217,70,239,0.15);color:#d946ef">Acrobat-Style</span>
+                                <span class="tool-badge" style="background:rgba(217,70,239,0.15);color:#d946ef">PDF Reader</span>
                             </div>
-                            <div class="tool-desc">Click any word, letter, sentence, or paragraph to edit, format, reflow, or erase cleanly inside the PDF like Adobe Acrobat Pro.</div>
+                            <div class="tool-desc">Edit words or paragraphs inline with reflow.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-bw" data-keywords="black white monochrome grayscale bw threshold print scan dark ink contrast" style="--card-accent:#d946ef">
@@ -5494,7 +6127,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">Black &amp; White PDF</span>
                                 <span class="tool-badge" style="background:rgba(217,70,239,0.15);color:#d946ef">New</span>
                             </div>
-                            <div class="tool-desc">Convert PDFs to crisp 2-color Black &amp; White, smooth Grayscale, or selectable-text monochrome.</div>
+                            <div class="tool-desc">Convert pages to crisp monochrome.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-darken-font" data-keywords="darken font black text color faded gray light scan ink contrast page crisp" style="--card-accent:#d946ef">
@@ -5506,7 +6139,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">Darken Font to Black</span>
                                 <span class="tool-badge" style="background:rgba(217,70,239,0.15);color:#d946ef">New</span>
                             </div>
-                            <div class="tool-desc">Turn light-black, gray, or faded scanned text on specific PDF pages into crisp pure #000000 black.</div>
+                            <div class="tool-desc">Deepen gray text; keep color ink.</div>
                         </div>
                     </div>
                 </div>
@@ -5530,7 +6163,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">Compress PDF</span>
                                 <span class="tool-badge">Advanced · ZIP</span>
                             </div>
-                            <div class="tool-desc">Smart JPEG downsampling, DPI overrides, rasterizer fallback, batch queue &amp; ZIP export.</div>
+                            <div class="tool-desc">Shrink via DPI, Auto-Optimize, or dedup.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-protect" data-keywords="protect password encrypt lock secure" style="--card-accent:#f59e0b">
@@ -5541,7 +6174,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <div class="tool-card-head">
                                 <span class="tool-name">Protect PDF</span>
                             </div>
-                            <div class="tool-desc">Encrypt your PDF with strong user & owner passwords.</div>
+                            <div class="tool-desc">Encrypt with open and edit passwords.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-protect" data-sectab="unlock" data-keywords="unlock decrypt remove password open" style="--card-accent:#f59e0b">
@@ -5552,7 +6185,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <div class="tool-card-head">
                                 <span class="tool-name">Unlock PDF</span>
                             </div>
-                            <div class="tool-desc">Remove password security so the document can be read freely.</div>
+                            <div class="tool-desc">Remove password restrictions.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-metadata" data-keywords="metadata properties author title subject keywords creator tags info" style="--card-accent:#6366f1">
@@ -5564,7 +6197,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">Edit Metadata</span>
                                 <span class="tool-badge" style="background:rgba(99,102,241,0.15);color:#6366f1">New</span>
                             </div>
-                            <div class="tool-desc">Inspect and edit Title, Author, Subject, Creator, and Keywords.</div>
+                            <div class="tool-desc">Edit or clear PDF metadata.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-flatten" data-keywords="flatten forms interactive annotations bake" style="--card-accent:#0ea5e9">
@@ -5576,7 +6209,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">Flatten PDF</span>
                                 <span class="tool-badge" style="background:rgba(14,165,233,0.15);color:#0ea5e9">New</span>
                             </div>
-                            <div class="tool-desc">Bake interactive form fields and markup directly into static page content.</div>
+                            <div class="tool-desc">Flatten form fields and annotations.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-compare" data-keywords="compare side by side diff differences" style="--card-accent:#84cc16">
@@ -5587,7 +6220,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <div class="tool-card-head">
                                 <span class="tool-name">Compare PDF</span>
                             </div>
-                            <div class="tool-desc">Inspect two PDF versions side-by-side with synchronized rendering.</div>
+                            <div class="tool-desc">Compare two PDFs visually.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-repair" data-keywords="repair fix corrupt broken recover" style="--card-accent:#10b981">
@@ -5598,7 +6231,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <div class="tool-card-head">
                                 <span class="tool-name">Repair PDF</span>
                             </div>
-                            <div class="tool-desc">Recover and rebuild damaged PDF structures and missing xref tables.</div>
+                            <div class="tool-desc">Rebuild damaged streams and cross-refs.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-repair" data-reptab="links" data-keywords="repair hyperlinks links url cross reference cross-ref destination bookmark fix broken" style="--card-accent:#10b981">
@@ -5610,7 +6243,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">Repair Links & Cross-Refs</span>
                                 <span class="tool-badge" style="background:rgba(16,185,129,0.15);color:#10b981">New</span>
                             </div>
-                            <div class="tool-desc">Scan, fix, and rebuild broken hyperlinks (URI), internal page cross-references, and named destinations.</div>
+                            <div class="tool-desc">Restore or strip broken hyperlinks.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-compress" data-comptab="turnitin" data-keywords="turnitin thesis classic compress shrink hyperlinks crossref text readable preserve color duplicate redundant fonts dedup byte breakdown" style="--card-accent:#10b981">
@@ -5622,7 +6255,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">Turnitin-Safe Compressor</span>
                                 <span class="tool-badge" style="background:rgba(16,185,129,0.15);color:#10b981">Classic</span>
                             </div>
-                            <div class="tool-desc">Classic image-only compressor: shrinks size while keeping 100% Turnitin-readable text, hyperlinks &amp; cross-refs.</div>
+                            <div class="tool-desc">Shrink images; keep text selectable.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-compress" data-comptab="selective" data-keywords="selective high dpi exception page compress resolution clarity quality duplicate redundant fonts dedup byte breakdown" style="--card-accent:#f59e0b">
@@ -5634,7 +6267,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">Selective High-DPI Page</span>
                                 <span class="tool-badge" style="background:rgba(245,158,11,0.15);color:#f59e0b">Special</span>
                             </div>
-                            <div class="tool-desc">Compress every page except chosen exception page(s) kept or boosted to ultra-high DPI.</div>
+                            <div class="tool-desc">Compress all except selected high-DPI pages.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-readability" data-keywords="pdf readability check turnitin readable word docx format checker selectable text scanned ocr fonts unicode" style="--card-accent:#10b981">
@@ -5646,7 +6279,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">Readability, Turnitin &amp; Word Check</span>
                                 <span class="tool-badge" style="background:rgba(16,185,129,0.15);color:#10b981">Check</span>
                             </div>
-                            <div class="tool-desc">Verify PDF text readability, Turnitin compatibility &amp; clean Word (.docx) format readiness with live preview.</div>
+                            <div class="tool-desc">Check selectable text, fonts, and DOCX export.</div>
                         </div>
                     </div>
                     <div class="tool-card" data-action="tool-png-to-jpg" data-keywords="png to jpeg jpg convert lossless flate images inside pdf alpha transparency smask shrink" style="--card-accent:#10b981">
@@ -5658,7 +6291,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                                 <span class="tool-name">PNG to JPEG Inside PDF</span>
                                 <span class="tool-badge" style="background:rgba(16,185,129,0.15);color:#10b981">New</span>
                             </div>
-                            <div class="tool-desc">Convert embedded PNG / Flate images inside any PDF into JPEG cleanly while keeping text, vectors &amp; JPEGs intact.</div>
+                            <div class="tool-desc">Convert embedded PNGs to JPEG.</div>
                         </div>
                     </div>
                 </div>
@@ -6199,7 +6832,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
 
                 <div id="cc-sa" style="display:none;margin-top:10px;">
                     <div id="cc-bytes-panel" class="cbox" style="display:none;margin-bottom:1rem;"></div>
-                    <div class="acrobat-pdfa-banner is-off" style="margin-bottom:1rem;">
+                    <div class="reader-pdfa-banner is-off" style="margin-bottom:1rem;">
                         <span class="material-symbols-outlined" style="color:#10b981;">verified</span>
                         <span><strong>Turnitin &amp; Link Safe:</strong> Compresses embedded images only. Vector text, fonts, hyperlinks (<code>/URI</code>), and cross-references (<code>/GoTo</code>) are never rasterized or stripped.</span>
                     </div>
@@ -7583,8 +8216,8 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                         <button class="frem" id="pdf2pdfa-clear" title="Remove"><span class="material-symbols-outlined">close</span></button>
                     </div>
 
-                    <!-- Acrobat-style PDF/A Status Banner -->
-                    <div id="pdfa-status-banner" class="acrobat-pdfa-banner">
+                    <!-- PDF Reader PDF/A Status Banner -->
+                    <div id="pdfa-status-banner" class="reader-pdfa-banner">
                         <span class="material-symbols-outlined" id="pdfa-banner-icon">info</span>
                         <span id="pdfa-banner-text" style="flex:1;">This file claims compliance with the PDF/A standard and has been opened read-only to prevent modification.</span>
                         <span id="pdfa-banner-pill" class="tool-badge" style="background:rgba(14,165,233,0.18);color:#0369a1;">PDF/A</span>
@@ -7653,7 +8286,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <span class="tool-badge" style="background:rgba(16,185,129,0.15);color:#10b981;">Editable</span>
                         </div>
                         <p style="font-size:0.84rem;color:var(--muted);margin-top:6px;line-height:1.45;">
-                            Strips the <code>pdfaid:part</code> / <code>pdfaid:conformance</code> XMP metadata claim and <code>GTS_PDFA1</code> OutputIntent so PDF viewers (such as Adobe Acrobat) open the file as a normal editable document without the read-only PDF/A banner.
+                            Strips the <code>pdfaid:part</code> / <code>pdfaid:conformance</code> XMP metadata claim and <code>GTS_PDFA1</code> OutputIntent so PDF viewers (such as PDF Reader) open the file as a normal editable document without the read-only PDF/A banner.
                         </p>
                     </div>
 
@@ -8035,7 +8668,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
             </div>
         </section>
 
-        <!-- ═══════════════ TOOL: ACROBAT-STYLE SENTENCE, WORD & LETTER PDF EDITOR ═══════════════ -->
+        <!-- ═══════════════ TOOL: PDF READER SENTENCE, WORD & LETTER PDF EDITOR ═══════════════ -->
         <section class="tool-section" id="tool-sentence-editor">
             <div class="card">
                 <div class="tool-nav-bar">
@@ -8048,13 +8681,13 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                 </div>
                 <div class="tool-guide">
                     <span class="material-symbols-outlined">lightbulb</span>
-                    <div><strong>Acrobat Pro Text Editor:</strong> Choose <strong>Word</strong>, <strong>Letters</strong>, <strong>Sentence / Line</strong>, or <strong>Paragraph</strong> below, then click directly on PDF text to edit, fix typos letter-by-letter, drag-reposition, wrap paragraphs, match paper/ink colors automatically, and cleanly erase replaced text from the PDF stream.</div>
+                    <div><strong>Pro Text Editor:</strong> Choose <strong>Word</strong>, <strong>Letters</strong>, <strong>Sentence / Line</strong>, or <strong>Paragraph</strong> below, then click directly on PDF text to edit, fix typos letter-by-letter, drag-reposition, wrap paragraphs, match paper/ink colors automatically, and cleanly erase replaced text from the PDF stream.</div>
                 </div>
 
                 <div class="dz" id="dz-se">
                     <span class="material-symbols-outlined dz-icon" style="color:#d946ef">text_fields</span>
                     <div class="dz-text">Drop PDF to edit words, letters, sentences &amp; paragraphs</div>
-                    <div class="dz-hint">Acrobat Pro inline editing · auto-match font, size &amp; paper BG · find &amp; replace words/letters · clean text-layer rewrite</div>
+                    <div class="dz-hint">Inline text editing · auto-match font, size &amp; paper BG · find &amp; replace words/letters · clean text-layer rewrite</div>
                     <input type="file" id="fi-se" accept="application/pdf">
                 </div>
 
@@ -8068,7 +8701,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                 </div>
 
                 <div id="se-workspace" style="display:none;margin-top:10px;">
-                    <!-- Acrobat Pro Selection Granularity Bar -->
+                    <!-- Selection Granularity Bar -->
                     <div class="se-mode-bar" id="se-mode-bar">
                         <span style="font-size:0.75rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-right:4px;">Edit Target:</span>
                         <button type="button" class="se-mode-pill" data-semode="line" title="Click any sentence or line">
@@ -8092,7 +8725,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                         </div>
                     </div>
 
-                    <!-- Acrobat Pro Formatting Toolbar -->
+                    <!-- Formatting Toolbar -->
                     <div class="word-toolbar">
                         <select id="se-font" class="pdfa-select" title="Font Family">
                             <option value="Helvetica" selected>Helvetica (Sans)</option>
@@ -8224,7 +8857,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                     </div>
 
                     <button type="button" class="btn" id="btn-se-save" style="max-width:360px;margin:1.2rem auto 0;" disabled>
-                        <span class="material-symbols-outlined">save</span> Apply Acrobat Edits &amp; Download PDF
+                        <span class="material-symbols-outlined">save</span> Apply Text Edits &amp; Download PDF
                     </button>
                 </div>
             </div>
@@ -9666,7 +10299,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                 <div class="dz" id="v5c-dz" style="padding:1.9rem 1rem;margin-bottom:12px;">
                     <span class="material-symbols-outlined dz-icon" style="color:#6366f1;font-size:2.8rem;">auto_awesome_motion</span>
                     <div class="dz-text">Drop ANY files or a mixed folder (Images, PDF, Word, Excel, PPTX, HTML, TXT, MD)</div>
-                    <div class="dz-hint">Auto-converts everything into PDF pages · Rearrange, swap &amp; delete BEFORE and AFTER combining · 100% local</div>
+                    <div class="dz-hint">Images, PDF, Word, Excel, PPTX, HTML, TXT · Fit to A4 &amp; reorder</div>
                     <input type="file" id="v5c-fi" multiple accept="application/pdf,image/*,.tif,.tiff,.heic,.heif,.avif,.jfif,.bmp,.svg,.ico,.docx,.xlsx,.xls,.csv,.pptx,.html,.htm,.mhtml,.txt,.md">
                     <input type="file" id="v5c-fi-dir" webkitdirectory directory multiple style="display:none;">
                 </div>
@@ -9680,26 +10313,42 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
 
                 <div class="v4-ctrl-grid" style="margin-bottom:10px;">
                     <div class="cbox" style="margin:0;">
-                        <label style="display:block;font-size:0.78rem;font-weight:700;margin-bottom:5px;">Image Page Size</label>
-                        <select id="v5c-size" class="pdfa-select" style="width:100%;">
-                            <option value="a4" selected>A4 (Recommended)</option>
-                            <option value="letter">US Letter</option>
-                            <option value="fit">Fit Exact Image Size</option>
-                        </select>
+                        <label style="display:block;font-size:0.74rem;font-weight:600;margin-bottom:5px;">Page Size &amp; Fit</label>
+                        <div style="display:flex;gap:6px;">
+                            <select id="v5c-size" class="pdfa-select" style="flex:1;">
+                                <option value="a4" selected>A4 (210×297 mm)</option>
+                                <option value="letter">Letter</option>
+                                <option value="legal">Legal</option>
+                                <option value="fit">Original Size</option>
+                            </select>
+                            <select id="v5c-fit" class="pdfa-select" style="flex:1;">
+                                <option value="contain" selected>Fit Inside</option>
+                                <option value="cover">Fill / Cover</option>
+                            </select>
+                        </div>
                     </div>
                     <div class="cbox" style="margin:0;">
-                        <label style="display:block;font-size:0.78rem;font-weight:700;margin-bottom:5px;">Orientation &amp; Margin (pt)</label>
-                        <div style="display:flex;gap:8px;">
+                        <label style="display:block;font-size:0.74rem;font-weight:600;margin-bottom:5px;">Orientation &amp; Margin (mm)</label>
+                        <div style="display:flex;gap:6px;">
                             <select id="v5c-ori" class="pdfa-select" style="flex:1;">
                                 <option value="auto" selected>Auto</option>
                                 <option value="portrait">Portrait</option>
                                 <option value="landscape">Landscape</option>
                             </select>
-                            <input type="number" id="v5c-margin" class="v4-num-input" value="18" min="0" max="144" style="width:74px;" title="Margin in points">
+                            <input type="number" id="v5c-margin-mm" class="v4-num-input" value="10" min="0" max="50" style="width:68px;" title="Margin in mm">
                         </div>
                     </div>
                     <div class="cbox" style="margin:0;">
-                        <label style="display:block;font-size:0.78rem;font-weight:700;margin-bottom:5px;">Combined Filename</label>
+                        <label style="display:block;font-size:0.74rem;font-weight:600;margin-bottom:5px;">Resize Image DPI (0 = keep)</label>
+                        <div style="display:flex;gap:6px;align-items:center;">
+                            <input type="number" id="v5c-img-dpi" class="v4-num-input" value="0" min="0" max="600" style="width:76px;" title="Max DPI when fitting images inside A4">
+                            <label style="font-size:0.72rem;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+                                <input type="checkbox" id="v5c-fit-pdf"> Fit PDF pages too
+                            </label>
+                        </div>
+                    </div>
+                    <div class="cbox" style="margin:0;">
+                        <label style="display:block;font-size:0.74rem;font-weight:600;margin-bottom:5px;">Output Filename</label>
                         <input type="text" id="v5c-out-name" class="v4-num-input" value="combined_document.pdf" style="width:100%;font-weight:500;">
                     </div>
                 </div>
@@ -9744,7 +10393,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <button type="button" class="v5f-btn" id="v5c-post-dl"><span class="material-symbols-outlined">download</span> Download</button>
                         </div>
                     </div>
-                    <div style="font-size:0.75rem;color:var(--muted);margin-top:8px;font-weight:700;">Continue in Flow (zero re-upload) — or edit pages above &amp; re-combine:</div>
+                    <div style="font-size:0.75rem;color:var(--muted);margin-top:8px;font-weight:700;">Next step:</div>
                     <div class="v5c-next-grid">
                         <button type="button" class="dchip" data-v5c-next="tool-rearrange">Rearrange / Delete Pages</button>
                         <button type="button" class="dchip" data-v5c-next="tool-replace-pages">Swap / Replace Pages</button>
@@ -10342,7 +10991,13 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
 
     function subscribe(fn) { listeners.add(fn); fn(getInfo()); return () => listeners.delete(fn); }
 
-    window.V5DocBus = { setActive, getActive, getActiveFile, getInfo, undo, redo, clear, subscribe, trackUrl, revokeAllUrls, isAutosaveOn: () => autosaveOn, setAutosave, loadSavedSession, clearSavedSession };
+    function getTrail() {
+        const list = history.map(h => ({ sourceTool: h.sourceTool || 'step', size: h.size || 0, name: h.name }));
+        if (active) list.push({ sourceTool: active.sourceTool || 'current', size: active.size || 0, name: active.name });
+        return list;
+    }
+
+    window.V5DocBus = { setActive, getActive, getActiveFile, getInfo, getTrail, undo, redo, clear, subscribe, trackUrl, revokeAllUrls, isAutosaveOn: () => autosaveOn, setAutosave, loadSavedSession, clearSavedSession };
 })();
 
 </script>
@@ -10352,7 +11007,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
 (function () {
     'use strict';
     const wrap = (body, cls = 'v5-svg') =>
-        `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+        `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 
     const PATHS = {
         // Brand & UI
@@ -10388,6 +11043,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
         play: '<path d="m6 4 14 8-14 8V4z" fill="currentColor" fill-opacity=".22"/>',
         save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" fill="currentColor" fill-opacity=".12"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
         installApp: '<rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4M12 7v6M9.5 10.5 12 13l2.5-2.5"/>',
+        fitA4: '<rect x="5" y="2.5" width="14" height="19" rx="2" fill="currentColor" fill-opacity=".1"/><rect x="8.5" y="6.5" width="7" height="11" rx="1" stroke-dasharray="2 1.6"/><path d="M8.5 6.5 6.5 4.5M15.5 6.5 17.5 4.5M8.5 17.5 6.5 19.5M15.5 17.5 17.5 19.5"/>',
 
         // Hub & Filter Icons
         all: '<rect x="3" y="3" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity=".18"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity=".18"/>',
@@ -10534,6 +11190,18 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
         if (bcRst) bcRst.outerHTML = svg('restart', 'v5-svg-sm');
         const srchClr = document.querySelector('#search-clear .material-symbols-outlined');
         if (srchClr) srchClr.outerHTML = svg('close', 'v5-svg-sm');
+        const cDzIc = document.querySelector('#v5c-dz .dz-icon');
+        if (cDzIc) cDzIc.innerHTML = svg('composer', 'v5-svg');
+        // Upgrade inner Universal Composer buttons & tool nav bars to 100% offline inline SVGs
+        const inlineMap = {
+            arrow_back: 'arrowBack', restart_alt: 'restart', add_circle: 'plus',
+            folder_open: 'projects', note_add: 'composer', title: 'darkenFont',
+            auto_awesome_motion: 'composer', visibility: 'eye', bolt: 'bolt', download: 'download'
+        };
+        document.querySelectorAll('#tool-v5-composer .material-symbols-outlined, .tool-nav-bar .material-symbols-outlined').forEach(sp => {
+            const key = inlineMap[(sp.textContent || '').trim()];
+            if (key) sp.outerHTML = svg(key, 'v5-svg-sm');
+        });
 
         // Filter pills
         const catIcon = { all: 'all', workflow: 'workflow', images: 'images', organize: 'organize', 'convert-to': 'convertTo', 'convert-from': 'convertFrom', 'edit-sign': 'editSign', security: 'security' };
@@ -10564,7 +11232,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
 </script>
     <script>
 /* inlined: js/core/v5-reader.js */
-/* V5Reader — Adobe Acrobat Reader-Grade Big Preview & Synced Before/After PDF Compare */
+/* PDFReader — PDF Reader-Grade Big Preview & Synced Before/After PDF Compare */
 (function () {
     'use strict';
 
@@ -11215,7 +11883,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
         if (document.fullscreenElement) document.exitFullscreen?.();
     }
 
-    window.V5Reader = { openPdf, openActive, close, goToPage, getState: () => ({ pageCount: state.pageCount, curPage: state.curPage, zoom: state.zoom, matches: state.searchMatches.length, open: modal?.style.display === 'flex' }) };
+    window.V5Reader = window.PDFReader = { openPdf, openActive, close, goToPage, getState: () => ({ pageCount: state.pageCount, curPage: state.curPage, zoom: state.zoom, matches: state.searchMatches.length, open: modal?.style.display === 'flex' }) };
 })();
 
 </script>
@@ -11238,7 +11906,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
         'tool-crop': { input: 'fi-crop', label: 'Crop Margins', icon: 'crop' },
         'tool-watermark': { input: 'fi-watermark', label: 'Watermark PDF', icon: 'branding_watermark' },
         'tool-page-numbers': { input: 'fi-pagenum', label: 'Page Numbers', icon: 'format_list_numbered' },
-        'tool-sentence-editor': { input: 'fi-se', label: 'Edit Text (Acrobat Style)', icon: 'text_fields' },
+        'tool-sentence-editor': { input: 'fi-se', label: 'Edit Text', icon: 'text_fields' },
         'tool-editor': { input: 'editor-fi', label: 'Draw / Sign / Redact', icon: 'draw' },
         'tool-ocr': { input: 'fi-ocr', label: 'OCR Searchable Text', icon: 'document_scanner' },
         'tool-png-to-jpg': { input: 'fi-p2j', label: 'PNG → JPEG Inside PDF', icon: 'transform' },
@@ -11349,13 +12017,15 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
         flowBar.innerHTML = `
             <div class="v5f-left">
                 <span class="v5f-badge">${ic('hub', 'v5-svg-xs')} FLOW</span>
-                <span class="v5f-doc" id="v5f-doc-info">No active PDF — open any tool or drop files into Universal Composer</span>
+                <span class="v5f-doc" id="v5f-doc-info">Drop a PDF here or pick any tool</span>
                 <span class="v5f-delta" id="v5f-delta" style="display:none;"></span>
             </div>
             <div class="v5f-actions">
-                <button type="button" class="v5f-btn" id="v5f-undo" title="Undo last PDF step" disabled>${ic('undo')}</button>
-                <button type="button" class="v5f-btn" id="v5f-redo" title="Redo PDF step" disabled>${ic('redo')}</button>
-                <button type="button" class="v5f-btn" id="v5f-preview" title="Open Big Reader Preview (P)" disabled>${ic('eye')} Big Preview</button>
+                <button type="button" class="v5f-btn" id="v5f-undo" title="Undo" disabled>${ic('undo')}</button>
+                <button type="button" class="v5f-btn" id="v5f-redo" title="Redo" disabled>${ic('redo')}</button>
+                <button type="button" class="v5f-btn" id="v5f-fit-a4" title="Fit & center active PDF onto A4" disabled>${ic('fitA4')} A4</button>
+                <button type="button" class="v5f-btn" id="v5f-pipe" title="Open in Batch Pipeline" disabled>${ic('pipeline')}</button>
+                <button type="button" class="v5f-btn" id="v5f-preview" title="Big Preview (P)" disabled>${ic('eye')} Preview</button>
                 <select id="v5f-send-sel" class="v5f-select" disabled title="Send active PDF straight into another tool">
                     <option value="">Send Next →</option>
                     <option value="tool-rearrange">Rearrange / Rotate / Delete</option>
@@ -11366,7 +12036,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                     <option value="tool-crop">Crop Margins</option>
                     <option value="tool-watermark">Watermark PDF</option>
                     <option value="tool-page-numbers">Page Numbers</option>
-                    <option value="tool-sentence-editor">Edit Text (Acrobat Style)</option>
+                    <option value="tool-sentence-editor">Edit Text</option>
                     <option value="tool-editor">Draw / Sign / Redact</option>
                     <option value="tool-ocr">OCR Searchable Text</option>
                     <option value="tool-png-to-jpg">PNG → JPEG Inside PDF</option>
@@ -11381,17 +12051,18 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                     <option value="tool-pdf2jpg">PDF → JPG</option>
                     <option value="tool-compress">Full Compress PDF Tool</option>
                 </select>
-                <button type="button" class="v5f-btn accent" id="v5f-compress" title="Always-available Final Step: Compress PDF" disabled>${ic('bolt')} Final Compress</button>
-                <button type="button" class="v5f-btn" id="v5f-save-proj" title="Save active PDF as named Workspace Project" disabled>${ic('save')}</button>
-                <button type="button" class="v5f-btn" id="v5f-dl" title="Download active PDF" disabled>${ic('download')}</button>
-                <label class="v5f-tog" title="When ON, tool outputs stay in Flow without downloading until you click Download or Final Compress">
+                <button type="button" class="v5f-btn accent" id="v5f-compress" title="Final Compress" disabled>${ic('bolt')} Compress</button>
+                <button type="button" class="v5f-btn" id="v5f-save-proj" title="Save to Projects" disabled>${ic('save')}</button>
+                <button type="button" class="v5f-btn" id="v5f-dl" title="Download" disabled>${ic('download')}</button>
+                <label class="v5f-tog" title="Keep outputs in Flow">
                     <input type="checkbox" id="v5f-chain-chk"><span>Chain</span>
                 </label>
-                <label class="v5f-tog" title="Optional local browser auto-resume across refreshes (OFF by default for max privacy)">
+                <label class="v5f-tog" title="Auto-resume session locally">
                     <input type="checkbox" id="v5f-autosave-chk"><span>Resume</span>
                 </label>
-                <button type="button" class="v5f-btn icon-only" id="v5f-clear" title="Clear active document" disabled>${ic('close')}</button>
+                <button type="button" class="v5f-btn icon-only" id="v5f-clear" title="Clear" disabled>${ic('close')}</button>
             </div>
+            <div class="v7-flow-trail" id="v7-flow-trail"></div>
             <div class="v5f-recipe-strip" id="v5f-recipe-strip" style="display:none;"></div>
         `;
         const $ = id => document.getElementById(id);
@@ -11403,7 +12074,32 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
             const r = window.V5DocBus.redo();
             if (r) window.toast?.(`Restored: ${r.name}`, 'info');
         });
-        $('v5f-preview').addEventListener('click', () => window.V5Reader?.openActive());
+        $('v5f-preview').addEventListener('click', () => (window.PDFReader || window.V5Reader)?.openActive());
+        $('v5f-fit-a4')?.addEventListener('click', async () => {
+            const a = window.V5DocBus.getActive();
+            if (!a || a.mime !== 'application/pdf') return;
+            try {
+                await window.V5Libs.ensureCoreAndInit();
+                const out = await window.V7Pipeline.fitBufferToPage(a.bytes, a.name, { size: 'a4', fit: 'contain', marginMm: 10, ori: 'auto', maxDpi: 0 });
+                window.V5DocBus.setActive({ bytes: out, name: a.name.replace(/\.pdf$/i, '') + '_A4.pdf', mime: 'application/pdf', sourceTool: 'fit-a4', pageCount: a.pageCount });
+                window.toast?.('Fitted active PDF onto A4 (10 mm margin).', 'success');
+            } catch (err) { window.toast?.('Fit A4 error: ' + err.message, 'error'); }
+        });
+        $('v5f-pipe')?.addEventListener('click', () => {
+            const a = window.V5DocBus.getActive();
+            if (!a || !window.V7Pipeline) return;
+            window.V7Pipeline.enqueueBuffer(a.name, a.bytes, 'pdf', 'application/pdf');
+            window.V7Pipeline.open();
+        });
+        ['dragenter', 'dragover'].forEach(ev => flowBar.addEventListener(ev, e => { e.preventDefault(); flowBar.classList.add('v7-drop-over'); }));
+        ['dragleave', 'drop'].forEach(ev => flowBar.addEventListener(ev, e => { e.preventDefault(); flowBar.classList.remove('v7-drop-over'); }));
+        flowBar.addEventListener('drop', async e => {
+            const f = Array.from(e.dataTransfer?.files || []).find(x => /\.pdf$/i.test(x.name) || x.type === 'application/pdf');
+            if (!f) { window.toast?.('Drop a PDF file onto Flow.', 'warning'); return; }
+            const u8 = new Uint8Array(await f.arrayBuffer());
+            window.V5DocBus.setActive({ bytes: u8, name: f.name, mime: 'application/pdf', sourceTool: 'dropped' });
+            window.toast?.(`Loaded "${f.name}"`, 'success');
+        });
         $('v5f-send-sel').addEventListener('change', e => {
             const tid = e.target.value; e.target.value = '';
             if (tid) sendDocToTool(tid);
@@ -11439,6 +12135,8 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
         const hasPdf = Boolean(a && a.mime === 'application/pdf');
         $('v5f-undo').disabled = !info.canUndo;
         $('v5f-redo').disabled = !info.canRedo;
+        if ($('v5f-fit-a4')) $('v5f-fit-a4').disabled = !hasPdf;
+        if ($('v5f-pipe')) $('v5f-pipe').disabled = !hasPdf;
         $('v5f-preview').disabled = !hasPdf;
         $('v5f-send-sel').disabled = !hasPdf;
         $('v5f-compress').disabled = !hasPdf;
@@ -11460,8 +12158,27 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                 delta.style.display = 'none';
             }
         } else {
-            $('v5f-doc-info').textContent = 'No active PDF — open any tool or drop files into Universal Composer';
+            $('v5f-doc-info').textContent = 'Drop a PDF here or pick any tool';
             $('v5f-delta').style.display = 'none';
+        }
+        const trail = $('v7-flow-trail');
+        if (trail) {
+            const steps = (window.V5DocBus.getTrail ? window.V5DocBus.getTrail() : []);
+            if (steps.length > 1) {
+                trail.style.display = 'flex';
+                trail.innerHTML = `<span style="font-weight:600;font-size:0.68rem;text-transform:uppercase;letter-spacing:.04em;">History:</span>` +
+                    steps.map((s, idx) => {
+                        const cur = idx === steps.length - 1;
+                        return `<button type="button" class="v7-trail-chip ${cur ? 'current' : ''}" data-tundo="${steps.length - 1 - idx}">${s.sourceTool} · ${fmt(s.size)}</button>`;
+                    }).join('<span>→</span>');
+                trail.querySelectorAll('[data-tundo]').forEach(btn => btn.addEventListener('click', () => {
+                    let n = parseInt(btn.dataset.tundo, 10);
+                    while (n-- > 0) window.V5DocBus.undo();
+                }));
+            } else {
+                trail.style.display = 'none';
+                trail.innerHTML = '';
+            }
         }
     }
 
@@ -11684,7 +12401,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
         });
         $('v5fc-compare').addEventListener('click', () => {
             if (!lastCompResult) return;
-            window.V5Reader?.openPdf({
+            window.PDFReader?.openPdf({
                 bytes: lastCompResult.outBytes,
                 name: lastCompResult.outName,
                 compareBytes: lastCompResult.beforeBytes,
@@ -12157,11 +12874,38 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
 
     async function previewSingleItem(it) {
         if (it.srcKind === 'pdf' && it.pdfBytes) {
-            await window.V5Reader?.openPdf({ bytes: it.pdfBytes, name: it.sourceName, page: (it.pdfPageIdx || 0) + 1 });
+            await window.PDFReader?.openPdf({ bytes: it.pdfBytes, name: it.sourceName, page: (it.pdfPageIdx || 0) + 1 });
         } else if (it.srcKind === 'img' && it.imgBytes) {
             const tmpPdf = await buildCombinedPdfBytes([it]);
-            await window.V5Reader?.openPdf({ bytes: tmpPdf, name: it.sourceName, page: 1 });
+            await window.PDFReader?.openPdf({ bytes: tmpPdf, name: it.sourceName, page: 1 });
         }
+    }
+
+    async function resizeImageBytesForPage(imgBytes, imgMime, targetWpt, targetHpt, maxDpi, fitMode) {
+        if (!maxDpi || maxDpi <= 0) return { bytes: imgBytes, mime: imgMime };
+        try {
+            const U = window.__imgDpiUtils;
+            if (!U || typeof U.decodeAnyImageToCanvas !== 'function') return { bytes: imgBytes, mime: imgMime };
+            const cnv = await U.decodeAnyImageToCanvas(imgBytes, 'img', imgMime);
+            const maxPxW = Math.max(64, Math.round((targetWpt / 72) * maxDpi));
+            const maxPxH = Math.max(64, Math.round((targetHpt / 72) * maxDpi));
+            const sc = Math.min(1, fitMode === 'cover' ? Math.max(maxPxW / cnv.width, maxPxH / cnv.height) : Math.min(maxPxW / cnv.width, maxPxH / cnv.height));
+            if (sc >= 0.99 && (imgMime === 'image/jpeg' || imgMime === 'image/png')) {
+                cnv.width = 0; cnv.height = 0;
+                return { bytes: imgBytes, mime: imgMime };
+            }
+            const outC = document.createElement('canvas');
+            outC.width = Math.max(1, Math.round(cnv.width * sc));
+            outC.height = Math.max(1, Math.round(cnv.height * sc));
+            const ctx = outC.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, outC.width, outC.height);
+            ctx.drawImage(cnv, 0, 0, outC.width, outC.height);
+            const mimeOut = imgMime === 'image/png' ? 'image/png' : 'image/jpeg';
+            const enc = await U.encodeCanvasRaw(outC, mimeOut, mimeOut === 'image/jpeg' ? 88 : 95, maxDpi, '#ffffff');
+            cnv.width = 0; cnv.height = 0; outC.width = 0; outC.height = 0;
+            return { bytes: enc.bytes, mime: mimeOut };
+        } catch (e) { return { bytes: imgBytes, mime: imgMime }; }
     }
 
     async function buildCombinedPdfBytes(listItems) {
@@ -12169,9 +12913,26 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
         const { PDFDocument, degrees, StandardFonts, rgb } = window.PDFLib;
         const out = await PDFDocument.create();
         const pSize = document.getElementById('v5c-size')?.value || 'a4';
+        const fitMode = document.getElementById('v5c-fit')?.value || 'contain';
         const pOri = document.getElementById('v5c-ori')?.value || 'auto';
-        const margin = Math.max(0, parseInt(document.getElementById('v5c-margin')?.value, 10) || 0);
+        const marginMmEl = document.getElementById('v5c-margin-mm');
+        const margin = marginMmEl
+            ? Math.max(0, parseFloat(marginMmEl.value) || 0) * 2.83464567
+            : Math.max(0, parseInt(document.getElementById('v5c-margin')?.value, 10) || 0);
+        const maxDpi = Math.max(0, parseInt(document.getElementById('v5c-img-dpi')?.value, 10) || 0);
+        const fitPdf = document.getElementById('v5c-fit-pdf')?.checked === true;
         const srcDocCache = new Map();
+
+        const targetDims = (natW, natH) => {
+            if (pSize === 'fit') return [natW + margin * 2, natH + margin * 2];
+            let pw = 595.28, ph = 841.89;
+            if (pSize === 'letter') { pw = 612; ph = 792; }
+            else if (pSize === 'legal') { pw = 612; ph = 1008; }
+            if (pOri === 'landscape' || (pOri === 'auto' && natW > natH)) {
+                if (pw < ph) [pw, ph] = [ph, pw];
+            } else if (pOri === 'portrait' && pw > ph) { [pw, ph] = [ph, pw]; }
+            return [pw, ph];
+        };
 
         for (const it of listItems) {
             if (it.srcKind === 'pdf' && it.pdfBytes) {
@@ -12182,24 +12943,38 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                         : await PDFDocument.load(it.pdfBytes, { ignoreEncryption: true, throwOnInvalidObject: false });
                     srcDocCache.set(it.pdfBytes, sDoc);
                 }
-                const [pg] = await out.copyPages(sDoc, [it.pdfPageIdx]);
-                if (it.rot) pg.setRotation(degrees(((pg.getRotation().angle || 0) + it.rot) % 360));
-                out.addPage(pg);
+                if (fitPdf && pSize !== 'fit') {
+                    const srcPg = sDoc.getPage(it.pdfPageIdx);
+                    const { width: sw, height: sh } = srcPg.getSize();
+                    const rot = ((srcPg.getRotation().angle || 0) + (it.rot || 0)) % 360;
+                    const effW = (rot === 90 || rot === 270) ? sh : sw;
+                    const effH = (rot === 90 || rot === 270) ? sw : sh;
+                    const [pw, ph] = targetDims(effW, effH);
+                    const avW = Math.max(10, pw - margin * 2), avH = Math.max(10, ph - margin * 2);
+                    const sc = fitMode === 'cover' ? Math.max(avW / effW, avH / effH) : Math.min(avW / effW, avH / effH);
+                    const embPg = await out.embedPage(srcPg);
+                    const dw = sw * sc, dh = sh * sc;
+                    const pg = out.addPage([pw, ph]);
+                    pg.drawPage(embPg, { x: (pw - dw) / 2, y: (ph - dh) / 2, width: dw, height: dh });
+                    if (rot) pg.setRotation(degrees(rot));
+                } else {
+                    const [pg] = await out.copyPages(sDoc, [it.pdfPageIdx]);
+                    if (it.rot) pg.setRotation(degrees(((pg.getRotation().angle || 0) + it.rot) % 360));
+                    out.addPage(pg);
+                }
             } else if (it.srcKind === 'img' && it.imgBytes) {
-                const emb = it.imgMime === 'image/png' ? await out.embedPng(it.imgBytes) : await out.embedJpg(it.imgBytes);
                 const rot = it.rot || 0;
                 const swap = rot === 90 || rot === 270;
+                const rawIw = swap ? (it.h || 600) : (it.w || 800);
+                const rawIh = swap ? (it.w || 800) : (it.h || 600);
+                const [pw, ph] = targetDims(rawIw, rawIh);
+                const avW = Math.max(10, pw - margin * 2), avH = Math.max(10, ph - margin * 2);
+                const resized = await resizeImageBytesForPage(it.imgBytes, it.imgMime, avW, avH, maxDpi, fitMode);
+                const emb = resized.mime === 'image/png' ? await out.embedPng(resized.bytes) : await out.embedJpg(resized.bytes);
                 const iw = swap ? emb.height : emb.width;
                 const ih = swap ? emb.width : emb.height;
-                let pw = iw + margin * 2, ph = ih + margin * 2;
-                if (pSize === 'a4') { pw = 595.28; ph = 841.89; }
-                else if (pSize === 'letter') { pw = 612; ph = 792; }
-                if (pOri === 'landscape' || (pOri === 'auto' && iw > ih && pSize !== 'fit')) {
-                    if (pw < ph) [pw, ph] = [ph, pw];
-                } else if (pOri === 'portrait' && pw > ph) { [pw, ph] = [ph, pw]; }
                 const pg = out.addPage([pw, ph]);
-                const avW = Math.max(10, pw - margin * 2), avH = Math.max(10, ph - margin * 2);
-                const sc = Math.min(avW / iw, avH / ih);
+                const sc = pSize === 'fit' ? 1 : (fitMode === 'cover' ? Math.max(avW / iw, avH / ih) : Math.min(avW / iw, avH / ih));
                 const dw = emb.width * sc, dh = emb.height * sc;
                 const cx = pw / 2, cy = ph / 2;
                 const rad = (rot * Math.PI) / 180;
@@ -12207,10 +12982,11 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                 const y = cy - (dw / 2) * Math.sin(rad) - (dh / 2) * Math.cos(rad);
                 pg.drawImage(emb, { x, y, width: dw, height: dh, rotate: degrees(rot) });
             } else {
-                const pg = out.addPage([595.28, 841.89]);
+                const [pw, ph] = pSize === 'letter' ? [612, 792] : (pSize === 'legal' ? [612, 1008] : [595.28, 841.89]);
+                const pg = out.addPage([pw, ph]);
                 if (it.title) {
                     const bf = await out.embedFont(StandardFonts.HelveticaBold);
-                    pg.drawText(it.title.replace(/[^\x20-\x7E]/g, ' '), { x: 64, y: 460, size: 26, font: bf, color: rgb(0.08, 0.14, 0.30) });
+                    pg.drawText(it.title.replace(/[^\x20-\x7E]/g, ' '), { x: 64, y: ph * 0.55, size: 26, font: bf, color: rgb(0.11, 0.11, 0.12) });
                 }
             }
         }
@@ -12287,7 +13063,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
         document.getElementById('v5c-combine-btn').addEventListener('click', combineNow);
 
         // Stage B Post-Combine Flow actions
-        document.getElementById('v5c-post-preview').addEventListener('click', () => window.V5Reader?.openActive());
+        document.getElementById('v5c-post-preview').addEventListener('click', () => window.PDFReader?.openActive());
         document.getElementById('v5c-post-compress').addEventListener('click', () => window.V5Flow?.openFinalCompress());
         document.getElementById('v5c-post-dl').addEventListener('click', () => {
             const a = window.V5DocBus.getActive();
@@ -12337,7 +13113,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
             <div class="v5g-panel" role="dialog" aria-label="Easy Interactive Guide">
                 <div class="v5g-hdr">
                     <div>
-                        <div class="v5g-title">${ic('guide', 'v5-svg')} V6 Easy Guide</div>
+                        <div class="v5g-title">${ic('guide', 'v5-svg')} Guide</div>
                         <div class="v5g-sub">Plain-English workflows, Auto-Optimize, Batch Pipelines &amp; Workspaces</div>
                     </div>
                     <button type="button" class="v5r-btn danger" id="v5g-close" title="Close (Esc)">${ic('close')}</button>
@@ -12384,8 +13160,8 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             </button>
                         </div>
                         <div class="v5g-callout">
-                            <strong>How V5 Flow works (Zero re-uploading!):</strong><br>
-                            1️⃣ Load any file once → 2️⃣ Chain tools via the top <strong>Active Document Flow Bar</strong> → 3️⃣ Inspect with <strong>👁 Big Preview</strong> (Acrobat-style zoom/search/compare) → 4️⃣ Finish with the always-ready <strong>⚡ Final Step: Compress PDF</strong> → 5️⃣ Download once!
+                            <strong>How Universal Flow works (Zero re-uploading!):</strong><br>
+                            1️⃣ Load any file once → 2️⃣ Chain tools via the top <strong>Active Document Flow Bar</strong> → 3️⃣ Inspect with <strong>👁 Big Preview</strong> (PDF Reader zoom/search/compare) → 4️⃣ Finish with the always-ready <strong>⚡ Final Step: Compress PDF</strong> → 5️⃣ Download once!
                         </div>
                         <button type="button" class="v5g-tour-btn" id="v5g-replay-tour">▶ Replay 4-Step Quick Tour</button>
                     </div>
@@ -12422,7 +13198,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                             <tbody>
                                 <tr><td><code>/</code></td><td>Focus Dashboard tool search</td></tr>
                                 <tr><td><code>?</code></td><td>Open / Close this Easy Guide</td></tr>
-                                <tr><td><code>P</code></td><td>Open Big Acrobat-style Reader Preview (active PDF)</td></tr>
+                                <tr><td><code>P</code></td><td>Open Big PDF Reader Reader Preview (active PDF)</td></tr>
                                 <tr><td><code>← / →</code> (in Reader)</td><td>Previous / Next Page</td></tr>
                                 <tr><td><code>Ctrl + F</code> (in Reader)</td><td>Find &amp; highlight text in PDF</td></tr>
                                 <tr><td><code>+ / - / 0 / 1</code></td><td>Zoom in / out / Fit Page / Fit Width</td></tr>
@@ -12434,7 +13210,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
                         <h4 style="margin-top:14px;">Quick FAQ</h4>
                         <ul class="v5g-list">
                             <li><strong>Are my files uploaded anywhere?</strong> No — 100% processed locally in your browser. Auto-resume cache (IndexedDB) is <strong>OFF by default</strong>.</li>
-                            <li><strong>Adobe Reader error / stream parsing error?</strong> V5 automatically repairs non-standard stream lengths on load and can recover via Page Rasterizer if needed.</li>
+                            <li><strong>PDF Reader error / stream parsing error?</strong> V5 automatically repairs non-standard stream lengths on load and can recover via Page Rasterizer if needed.</li>
                             <li><strong>TIFF / HEIC files?</strong> Uncompressed/PackBits TIFFs decode offline; LZW/CCITT TIFF and HEIC decoders load automatically when online.</li>
                         </ul>
                     </div>
@@ -12510,7 +13286,7 @@ body.v5-density-compact .tool-card .tool-desc { -webkit-line-clamp: 1; font-size
         const steps = [
             { title: '1/4 · Blazing Fast Lazy Engine', text: 'V5 opens instantly with zero blocking libraries. Heavy engines (OCR, Word, Excel, PPT) load only when you use them.' },
             { title: '2/4 · Combine ANY File & Rearrange First', text: 'Open Universal Composer to drop Images, PDFs, Word, Excel, HTML, TXT, TIFF or HEIC together. Swap, rotate, or delete pages BEFORE and AFTER combining!' },
-            { title: '3/4 · Big Acrobat-Style Reader & Tool Flow', text: 'Every PDF moves through the top Flow Bar automatically (no re-uploading!). Click 👁 Big Preview anytime for zoom, search & Before/After compare.' },
+            { title: '3/4 · Big PDF Reader Reader & Tool Flow', text: 'Every PDF moves through the top Flow Bar automatically (no re-uploading!). Click 👁 Big Preview anytime for zoom, search & Before/After compare.' },
             { title: '4/4 · Always-Ready Final Compress Step', text: 'Finish any workflow with ⚡ Final Compress (DPI, quality, lossless duplicate font/image removal) or hit ? anytime for this Easy Guide!' }
         ];
         let idx = 0;
@@ -12759,7 +13535,7 @@ window.resetActiveTool = function() {
 </script>
     <script>
 /* inlined: js/core/v6-auto-opt.js */
-/* V6 Smart Auto-Optimize — Byte-Breakdown-driven optimal compression strategy picker */
+/* Smart Auto-Optimize — Byte-Breakdown-driven optimal compression strategy picker */
 (function () {
     'use strict';
 
@@ -12984,8 +13760,8 @@ window.resetActiveTool = function() {
         bar.style.margin = '8px 0';
         bar.innerHTML = `
             <div class="v6-autoopt-info">
-                <strong>${ic('autoOpt')} V6 Smart Auto-Optimize</strong>
-                <span id="comp-autoopt-msg">Loads Byte Breakdown &amp; picks optimal font dedup, image dedup, overhead cleanup &amp; DPI.</span>
+                <strong>${ic('autoOpt')} Smart Auto-Optimize</strong>
+                <span id="comp-autoopt-msg">Pick best dedup & DPI settings from Byte Breakdown.</span>
             </div>
             <div style="display:flex;gap:6px;flex-shrink:0;">
                 <button type="button" class="v5f-btn" id="comp-autoopt-btn">Analyze &amp; Apply Best</button>
@@ -13018,27 +13794,68 @@ window.resetActiveTool = function() {
 </script>
     <script>
 /* inlined: js/core/v6-pipeline.js */
-/* V6 Visual Batch Pipeline Builder — Chain, reorder, save & batch-run headless transforms across multiple PDFs */
+/* V7 Batch Pipeline Builder — Simple 2-column UI, Mixed PDF+Image Queue, Fit/Resize to A4, Fast Chained Execution */
 (function () {
     'use strict';
 
-    const STORE_KEY = 'v6_custom_pipelines';
+    const STORE_KEY = 'v7_custom_pipelines';
     const ic = (n, cls = 'v5-svg-sm') => window.V5Icons ? window.V5Icons.svg(n, cls) : '';
 
     const STEP_CATALOG = [
-        { id: 'auto-optimize', label: 'Smart Auto-Optimize', desc: 'Reads Byte Breakdown & picks best dedup + DPI automatically', color: '#6366f1', params: [] },
-        { id: 'dedup-fonts', label: 'Dedup Redundant Fonts', desc: 'Losslessly collapses duplicate embedded FontFile streams', color: '#0ea5e9', params: [] },
-        { id: 'dedup-images', label: 'Remove Duplicate Images', desc: 'Collapses identical embedded image objects', color: '#10b981', params: [] },
-        { id: 'compress-dpi', label: 'Compress DPI & Quality', desc: 'Downsamples embedded images & re-encodes JPEG', color: '#059669', params: [{ key: 'dpi', label: 'DPI', type: 'number', def: 150, min: 0, max: 600 }, { key: 'quality', label: 'Quality %', type: 'number', def: 74, min: 20, max: 100 }] },
-        { id: 'grayscale', label: 'Grayscale Images', desc: 'Converts embedded images to grayscale', color: '#64748b', params: [{ key: 'dpi', label: 'DPI', type: 'number', def: 150, min: 0, max: 600 }] },
-        { id: 'strip-metadata', label: 'Strip Metadata & Overhead', desc: 'Clears Info metadata, XMP, ICC & orphan objects', color: '#f59e0b', params: [] },
-        { id: 'strip-annots', label: 'Remove Links & Annots', desc: 'Strips hyperlinks, bookmarks & annotations', color: '#ef4444', params: [] },
-        { id: 'flatten', label: 'Flatten Form Fields', desc: 'Flattens interactive AcroForm fields onto pages', color: '#8b5cf6', params: [] },
-        { id: 'page-numbers', label: 'Stamp Page Numbers', desc: 'Adds clean footer page numbers to every page', color: '#ec4899', params: [{ key: 'start', label: 'Start #', type: 'number', def: 1, min: 1, max: 9999 }, { key: 'pos', label: 'Align', type: 'select', def: 'center', opts: ['left', 'center', 'right'] }] },
-        { id: 'watermark', label: 'Stamp Text Watermark', desc: 'Adds diagonal translucent watermark across pages', color: '#f97316', params: [{ key: 'text', label: 'Text', type: 'text', def: 'CONFIDENTIAL' }, { key: 'opacity', label: 'Opacity', type: 'number', def: 0.16, min: 0.05, max: 0.8 }] }
+        {
+            id: 'fit-a4', label: 'Fit & Resize to A4 / Page',
+            color: '#0066cc',
+            params: [
+                { key: 'size', label: 'Page', type: 'select', def: 'a4', opts: ['a4', 'letter', 'legal'] },
+                { key: 'fit', label: 'Fit', type: 'select', def: 'contain', opts: ['contain', 'cover'] },
+                { key: 'ori', label: 'Orient', type: 'select', def: 'auto', opts: ['auto', 'portrait', 'landscape'] },
+                { key: 'marginMm', label: 'Margin mm', type: 'number', def: 10, min: 0, max: 50 },
+                { key: 'maxDpi', label: 'Max DPI', type: 'number', def: 0, min: 0, max: 600 }
+            ]
+        },
+        { id: 'auto-optimize', label: 'Smart Auto-Optimize', color: '#0ea5e9', params: [] },
+        { id: 'dedup-fonts', label: 'Dedup Redundant Fonts', color: '#0284c7', params: [] },
+        { id: 'dedup-images', label: 'Remove Duplicate Images', color: '#10b981', params: [] },
+        {
+            id: 'compress-dpi', label: 'Compress DPI & Quality', color: '#059669',
+            params: [
+                { key: 'dpi', label: 'DPI', type: 'number', def: 150, min: 0, max: 600 },
+                { key: 'quality', label: 'Quality %', type: 'number', def: 74, min: 20, max: 100 }
+            ]
+        },
+        {
+            id: 'grayscale', label: 'Grayscale Images', color: '#64748b',
+            params: [{ key: 'dpi', label: 'DPI', type: 'number', def: 150, min: 0, max: 600 }]
+        },
+        { id: 'strip-metadata', label: 'Strip Metadata & Overhead', color: '#d97706', params: [] },
+        { id: 'strip-annots', label: 'Remove Links & Annots', color: '#dc2626', params: [] },
+        { id: 'flatten', label: 'Flatten Forms', color: '#7c3aed', params: [] },
+        {
+            id: 'page-numbers', label: 'Page Numbers', color: '#ec4899',
+            params: [
+                { key: 'start', label: 'Start #', type: 'number', def: 1, min: 1, max: 9999 },
+                { key: 'pos', label: 'Align', type: 'select', def: 'center', opts: ['left', 'center', 'right'] }
+            ]
+        },
+        {
+            id: 'watermark', label: 'Text Watermark', color: '#ea580c',
+            params: [
+                { key: 'text', label: 'Text', type: 'text', def: 'CONFIDENTIAL' },
+                { key: 'opacity', label: 'Opacity', type: 'number', def: 0.16, min: 0.05, max: 0.8 }
+            ]
+        }
     ];
 
     const PRESETS = [
+        {
+            id: 'preset-a4-slim',
+            name: 'Fit A4 + Compress',
+            steps: [
+                { id: 'fit-a4', cfg: { size: 'a4', fit: 'contain', ori: 'auto', marginMm: 10, maxDpi: 200 } },
+                { id: 'dedup-fonts', cfg: {} },
+                { id: 'compress-dpi', cfg: { dpi: 150, quality: 74 } }
+            ]
+        },
         {
             id: 'preset-thesis',
             name: 'Thesis Cleanup',
@@ -13051,7 +13868,7 @@ window.resetActiveTool = function() {
         },
         {
             id: 'preset-lossless',
-            name: 'Lossless Dedup Batch',
+            name: 'Lossless Dedup',
             steps: [
                 { id: 'dedup-fonts', cfg: {} },
                 { id: 'dedup-images', cfg: {} },
@@ -13060,10 +13877,10 @@ window.resetActiveTool = function() {
         },
         {
             id: 'preset-email',
-            name: 'Email Small + Watermark',
+            name: 'Email Small + Numbered',
             steps: [
-                { id: 'watermark', cfg: { text: 'REVIEW COPY', opacity: 0.15 } },
                 { id: 'strip-metadata', cfg: {} },
+                { id: 'page-numbers', cfg: { start: 1, pos: 'right' } },
                 { id: 'compress-dpi', cfg: { dpi: 96, quality: 62 } }
             ]
         }
@@ -13071,12 +13888,25 @@ window.resetActiveTool = function() {
 
     let modal = null;
     let activeSteps = JSON.parse(JSON.stringify(PRESETS[0].steps));
-    let queueFiles = []; // { name, bytes: Uint8Array, status, outBytes, outName, msg }
+    let queueFiles = []; // { name, bytes: Uint8Array, kind: 'pdf'|'img', mime, status, outBytes, outName, msg }
     let running = false;
 
+    const isImgFile = (f) => (f.type && f.type.startsWith('image/')) || /\.(jpe?g|jfif|png|webp|gif|bmp|avif|svg|tiff?|heic|heif)$/i.test(f.name);
     function loadSaved() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch (e) { return []; } }
     function saveSaved(arr) { try { localStorage.setItem(STORE_KEY, JSON.stringify(arr)); } catch (e) {} }
     function stepMeta(id) { return STEP_CATALOG.find(s => s.id === id) || STEP_CATALOG[0]; }
+
+    function pageDimsPt(size, ori, natW, natH) {
+        let pw = 595.28, ph = 841.89;
+        if (size === 'letter') { pw = 612; ph = 792; }
+        else if (size === 'legal') { pw = 612; ph = 1008; }
+        if (ori === 'landscape' || (ori === 'auto' && natW > natH)) {
+            if (pw < ph) [pw, ph] = [ph, pw];
+        } else if (ori === 'portrait' && pw > ph) {
+            [pw, ph] = [ph, pw];
+        }
+        return [pw, ph];
+    }
 
     async function loadPdfDoc(bytes) {
         const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
@@ -13087,8 +13917,90 @@ window.resetActiveTool = function() {
         return window.PDFLib.PDFDocument.load(u8, { ignoreEncryption: true, throwOnInvalidObject: false });
     }
 
+    async function imageToFittedPdf(bytes, name, mime, cfg = {}) {
+        await window.V5Libs.ensureCoreAndInit();
+        const { PDFDocument } = window.PDFLib;
+        const size = cfg.size || 'a4';
+        const fit = cfg.fit || 'contain';
+        const ori = cfg.ori || 'auto';
+        const margin = Math.max(0, parseFloat(cfg.marginMm ?? 10) || 0) * 2.83464567;
+        const maxDpi = Math.max(0, parseInt(cfg.maxDpi ?? 0, 10) || 0);
+        const U = window.__imgDpiUtils;
+        let embBytes = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+        let embMime = mime || 'image/jpeg';
+        let iw = 800, ih = 600;
+
+        if (U && typeof U.decodeAnyImageToCanvas === 'function') {
+            const cnv = await U.decodeAnyImageToCanvas(embBytes, name || 'img', embMime);
+            iw = cnv.width; ih = cnv.height;
+            const [pw0, ph0] = pageDimsPt(size, ori, iw, ih);
+            const avW = Math.max(10, pw0 - margin * 2), avH = Math.max(10, ph0 - margin * 2);
+            const needsEnc = (embMime !== 'image/jpeg' && embMime !== 'image/png');
+            let sc = 1;
+            if (maxDpi > 0) {
+                const maxPxW = Math.max(64, Math.round((avW / 72) * maxDpi));
+                const maxPxH = Math.max(64, Math.round((avH / 72) * maxDpi));
+                sc = Math.min(1, fit === 'cover' ? Math.max(maxPxW / iw, maxPxH / ih) : Math.min(maxPxW / iw, maxPxH / ih));
+            }
+            if (needsEnc || sc < 0.99) {
+                const outC = document.createElement('canvas');
+                outC.width = Math.max(1, Math.round(iw * sc));
+                outC.height = Math.max(1, Math.round(ih * sc));
+                const ctx = outC.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, outC.width, outC.height);
+                ctx.drawImage(cnv, 0, 0, outC.width, outC.height);
+                const targetMime = embMime === 'image/png' && !needsEnc ? 'image/png' : 'image/jpeg';
+                const enc = await U.encodeCanvasRaw(outC, targetMime, 88, maxDpi || 150, '#ffffff');
+                embBytes = enc.bytes; embMime = targetMime;
+                iw = outC.width; ih = outC.height;
+                outC.width = 0; outC.height = 0;
+            }
+            cnv.width = 0; cnv.height = 0;
+        }
+
+        const out = await PDFDocument.create();
+        const emb = embMime === 'image/png' ? await out.embedPng(embBytes) : await out.embedJpg(embBytes);
+        const [pw, ph] = pageDimsPt(size, ori, emb.width, emb.height);
+        const avW = Math.max(10, pw - margin * 2), avH = Math.max(10, ph - margin * 2);
+        const sc = fit === 'cover' ? Math.max(avW / emb.width, avH / emb.height) : Math.min(avW / emb.width, avH / emb.height);
+        const dw = emb.width * sc, dh = emb.height * sc;
+        const pg = out.addPage([pw, ph]);
+        pg.drawImage(emb, { x: (pw - dw) / 2, y: (ph - dh) / 2, width: dw, height: dh });
+        return await out.save({ useObjectStreams: true });
+    }
+
+    async function fitBufferToPage(bytes, name, cfg = {}) {
+        await window.V5Libs.ensureCoreAndInit();
+        const { PDFDocument, degrees } = window.PDFLib;
+        const size = cfg.size || 'a4';
+        const fit = cfg.fit || 'contain';
+        const ori = cfg.ori || 'auto';
+        const margin = Math.max(0, parseFloat(cfg.marginMm ?? 10) || 0) * 2.83464567;
+        const srcDoc = await loadPdfDoc(bytes);
+        const out = await PDFDocument.create();
+        const pages = srcDoc.getPages();
+        for (let i = 0; i < pages.length; i++) {
+            const sp = pages[i];
+            const { width: sw, height: sh } = sp.getSize();
+            const rot = sp.getRotation().angle || 0;
+            const effW = (rot === 90 || rot === 270) ? sh : sw;
+            const effH = (rot === 90 || rot === 270) ? sw : sh;
+            const [pw, ph] = pageDimsPt(size, ori, effW, effH);
+            const avW = Math.max(10, pw - margin * 2), avH = Math.max(10, ph - margin * 2);
+            const sc = fit === 'cover' ? Math.max(avW / effW, avH / effH) : Math.min(avW / effW, avH / effH);
+            const emb = await out.embedPage(sp);
+            const dw = sw * sc, dh = sh * sc;
+            const np = out.addPage([pw, ph]);
+            np.drawPage(emb, { x: (pw - dw) / 2, y: (ph - dh) / 2, width: dw, height: dh });
+            if (rot) np.setRotation(degrees(rot));
+        }
+        return await out.save({ useObjectStreams: true });
+    }
+
     async function runStep(step, bytes, name) {
         const cfg = step.cfg || {};
+        if (step.id === 'fit-a4') return fitBufferToPage(bytes, name, cfg);
         if (step.id === 'auto-optimize' && window.V6AutoOpt) {
             const r = await window.V6AutoOpt.applyAndRun(bytes, name);
             return r.outBytes;
@@ -13098,27 +14010,12 @@ window.resetActiveTool = function() {
                 const dpi = step.id === 'dedup-images' ? 0 : (parseInt(cfg.dpi, 10) || 150);
                 const q = step.id === 'dedup-images' ? 92 : (parseInt(cfg.quality, 10) || 74);
                 const res = await window.__compressSingleBuffer(bytes, name, {
-                    optGray: step.id === 'grayscale',
-                    optMeta: false,
-                    userQ: q,
-                    userDPI: dpi,
-                    selectedEngine: 'stream',
-                    overrides: [],
-                    applyPdfa: false,
-                    pdfaStd: '2b',
-                    deepReembed: false,
-                    stripAllImages: false,
-                    dedupOnly: step.id === 'dedup-images',
-                    dedupFontsOnly: false,
-                    dedupFontsSkipImgs: false,
-                    stripLinks: false,
-                    stripLinksScope: 'sections',
-                    stripLinksPages: '',
-                    stripLinksUncolor: false,
-                    stripAnnots: false,
-                    stripOverhead: false,
-                    stripFonts: false,
-                    stripFontsMode: 'force-text'
+                    optGray: step.id === 'grayscale', optMeta: false, userQ: q, userDPI: dpi,
+                    selectedEngine: 'stream', overrides: [], applyPdfa: false, pdfaStd: '2b',
+                    deepReembed: false, stripAllImages: false, dedupOnly: step.id === 'dedup-images',
+                    dedupFontsOnly: false, dedupFontsSkipImgs: false, stripLinks: false,
+                    stripLinksScope: 'sections', stripLinksPages: '', stripLinksUncolor: false,
+                    stripAnnots: false, stripOverhead: false, stripFonts: false, stripFontsMode: 'force-text'
                 }, () => {});
                 return res.outBytes;
             }
@@ -13152,8 +14049,7 @@ window.resetActiveTool = function() {
             const font = await doc.embedFont(window.PDFLib.StandardFonts.Helvetica);
             const start = Math.max(1, parseInt(cfg.start, 10) || 1);
             const pos = cfg.pos || 'center';
-            const pages = doc.getPages();
-            pages.forEach((pg, i) => {
+            doc.getPages().forEach((pg, i) => {
                 const { width } = pg.getSize();
                 const txt = String(start + i);
                 const tw = font.widthOfTextAtSize(txt, 10);
@@ -13172,13 +14068,9 @@ window.resetActiveTool = function() {
                 const sz = Math.max(18, Math.min(width, height) * 0.085);
                 const tw = font.widthOfTextAtSize(text, sz);
                 pg.drawText(text, {
-                    x: (width - tw * 0.72) / 2,
-                    y: height * 0.42,
-                    size: sz,
-                    font,
+                    x: (width - tw * 0.72) / 2, y: height * 0.42, size: sz, font,
                     color: window.PDFLib.rgb(0.45, 0.45, 0.52),
-                    rotate: window.PDFLib.degrees(35),
-                    opacity
+                    rotate: window.PDFLib.degrees(35), opacity
                 });
             }
             return doc.save({ useObjectStreams: true });
@@ -13192,39 +14084,52 @@ window.resetActiveTool = function() {
         await window.V5Libs.ensureCoreAndInit();
         const runBtn = modal.querySelector('#v6p-run');
         const dlZipBtn = modal.querySelector('#v6p-dl-zip');
-        runBtn.disabled = true;
-        dlZipBtn.disabled = true;
+        const sumEl = modal.querySelector('#v7p-summary');
+        runBtn.disabled = true; dlZipBtn.disabled = true;
         const fmt = window.fmtB || (b => b + ' B');
+        let totIn = 0, totOut = 0, okCount = 0;
 
         for (let fi = 0; fi < queueFiles.length; fi++) {
             const q = queueFiles[fi];
-            q.status = 'running';
-            q.msg = 'Starting…';
+            q.status = 'running'; q.msg = 'Preparing…';
             renderQueue();
             try {
-                let cur = q.bytes.slice(0);
+                let cur;
+                const fitStep = activeSteps.find(s => s.id === 'fit-a4');
+                const skipFitStep = (q.kind === 'img' && !!fitStep);
+                if (q.kind === 'img') {
+                    q.msg = 'Converting image → fitted page…'; renderQueue();
+                    cur = await imageToFittedPdf(q.bytes, q.name, q.mime, fitStep?.cfg || { size: 'a4', fit: 'contain', ori: 'auto', marginMm: 10, maxDpi: 0 });
+                } else {
+                    cur = q.bytes.slice(0);
+                }
                 for (let si = 0; si < activeSteps.length; si++) {
                     const st = activeSteps[si];
+                    if (skipFitStep && st.id === 'fit-a4') continue;
                     q.msg = `Step ${si + 1}/${activeSteps.length}: ${stepMeta(st.id).label}`;
                     renderQueue();
                     cur = await runStep(st, cur, q.name);
                 }
                 q.outBytes = cur instanceof Uint8Array ? cur : new Uint8Array(cur);
-                q.outName = q.name.replace(/\.pdf$/i, '') + '_pipeline.pdf';
+                q.outName = q.name.replace(/\.(pdf|jpe?g|jfif|png|webp|gif|bmp|avif|svg|tiff?|heic|heif)$/i, '') + '_pipeline.pdf';
                 const pct = q.outBytes.length < q.bytes.length ? Math.round((1 - q.outBytes.length / q.bytes.length) * 100) : 0;
                 q.status = 'done';
                 q.msg = `${fmt(q.bytes.length)} → ${fmt(q.outBytes.length)}${pct > 0 ? ` (-${pct}%)` : ''}`;
+                totIn += q.bytes.length; totOut += q.outBytes.length; okCount++;
             } catch (err) {
-                q.status = 'error';
-                q.msg = err.message || String(err);
+                q.status = 'error'; q.msg = err.message || String(err);
             }
             renderQueue();
         }
         running = false;
         runBtn.disabled = false;
-        const okCount = queueFiles.filter(x => x.status === 'done').length;
         dlZipBtn.disabled = okCount === 0;
-        window.toast?.(`Pipeline finished: ${okCount}/${queueFiles.length} PDF(s) ready!`, okCount ? 'success' : 'error');
+        if (sumEl && okCount > 0) {
+            const pct = totOut < totIn ? Math.round((1 - totOut / totIn) * 100) : 0;
+            sumEl.style.display = 'block';
+            sumEl.textContent = `Done: ${okCount}/${queueFiles.length} · ${fmt(totIn)} → ${fmt(totOut)}${pct > 0 ? ` (${pct}% saved)` : ''}`;
+        }
+        window.toast?.(`Pipeline finished: ${okCount}/${queueFiles.length} ready`, okCount ? 'success' : 'error');
     }
 
     function buildModal() {
@@ -13233,44 +14138,41 @@ window.resetActiveTool = function() {
         modal.id = 'v6-pipeline-modal';
         modal.className = 'v6m-overlay';
         modal.innerHTML = `
-            <div class="v6m-box v6p-box" role="dialog" aria-label="Visual Batch Pipeline Builder">
+            <div class="v6m-box v7p-box" role="dialog" aria-label="Batch Pipeline">
                 <div class="v6m-hdr">
-                    <div>
-                        <div class="v6m-title">${ic('pipeline', 'v5-svg')} Visual Batch Pipeline Builder</div>
-                        <div class="v6m-sub">Chain multiple steps, reorder, save presets &amp; batch-run across any number of PDFs locally</div>
-                    </div>
-                    <button type="button" class="v5r-btn danger" id="v6p-close" title="Close (Esc)">${ic('close')}</button>
+                    <div class="v6m-title">${ic('pipeline', 'v5-svg')} Batch Pipeline</div>
+                    <button type="button" class="v5r-btn danger" id="v6p-close" title="Close">${ic('close')}</button>
                 </div>
-                <div class="v6p-body">
+                <div class="v7p-top">
+                    <div class="v7p-presets-row" id="v6p-presets"></div>
+                    <div class="v7p-chain-preview" id="v7p-chain-preview"></div>
+                </div>
+                <div class="v7p-grid">
                     <div class="v6p-col">
-                        <div class="v6p-sec-lbl">1. Add Steps</div>
-                        <div class="v6p-catalog" id="v6p-catalog"></div>
-                        <div class="v6p-sec-lbl" style="margin-top:10px;">Presets &amp; Saved</div>
-                        <div class="v6p-presets" id="v6p-presets"></div>
-                    </div>
-                    <div class="v6p-col v6p-col-mid">
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                            <div class="v6p-sec-lbl">2. Pipeline Steps (Order Runs Top → Bottom)</div>
-                            <div style="display:flex;gap:5px;">
-                                <input type="text" id="v6p-name" class="v6m-in" placeholder="Pipeline name…" style="width:140px;padding:4px 8px;font-size:0.75rem;">
-                                <button type="button" class="v5f-btn" id="v6p-save">${ic('save', 'v5-svg-xs')} Save</button>
-                                <button type="button" class="v5f-btn" id="v6p-clear-steps">Clear</button>
-                            </div>
+                        <div class="v7p-add-row">
+                            <select id="v7p-step-sel">${STEP_CATALOG.map(s => `<option value="${s.id}">${s.label}</option>`).join('')}</select>
+                            <button type="button" class="v5f-btn accent" id="v7p-add-btn">+ Add</button>
+                            <button type="button" class="v5f-btn" id="v6p-clear-steps">Clear</button>
                         </div>
-                        <div class="v6p-steps" id="v6p-steps"></div>
+                        <div class="v6p-steps" id="v6p-steps" style="margin-top:4px;"></div>
+                        <div style="display:flex;gap:6px;margin-top:auto;padding-top:6px;">
+                            <input type="text" id="v6p-name" class="v6m-in" placeholder="Preset name…" style="flex:1;padding:6px 10px;font-size:0.76rem;">
+                            <button type="button" class="v5f-btn" id="v6p-save">${ic('save', 'v5-svg-xs')} Save</button>
+                        </div>
                     </div>
                     <div class="v6p-col">
                         <div style="display:flex;justify-content:space-between;align-items:center;">
-                            <div class="v6p-sec-lbl">3. PDF Queue</div>
+                            <span class="v6p-sec-lbl">Queue (PDFs or Images)</span>
                             <button type="button" class="v5f-btn" id="v6p-use-active">+ Active PDF</button>
                         </div>
                         <label class="v6p-drop" id="v6p-drop">
-                            <input type="file" id="v6p-files" accept=".pdf,application/pdf" multiple style="display:none;">
-                            <span>Drop PDFs here or click to select multiple</span>
+                            <input type="file" id="v6p-files" accept=".pdf,application/pdf,image/*" multiple style="display:none;">
+                            <span>Drop PDFs or images here</span>
                         </label>
+                        <div class="v7p-summary" id="v7p-summary"></div>
                         <div class="v6p-queue" id="v6p-queue"></div>
-                        <div style="display:flex;gap:7px;margin-top:auto;padding-top:8px;">
-                            <button type="button" class="v5f-btn accent" id="v6p-run" style="flex:2;justify-content:center;">${ic('play', 'v5-svg-xs')} Run Pipeline</button>
+                        <div style="display:flex;gap:8px;margin-top:auto;padding-top:8px;">
+                            <button type="button" class="v5f-btn accent" id="v6p-run" style="flex:2;justify-content:center;">${ic('play', 'v5-svg-xs')} Run</button>
                             <button type="button" class="v5f-btn" id="v6p-dl-zip" disabled style="flex:1;justify-content:center;">${ic('download', 'v5-svg-xs')} ZIP</button>
                         </div>
                     </div>
@@ -13281,20 +14183,28 @@ window.resetActiveTool = function() {
         modal.addEventListener('click', e => { if (e.target === modal) close(); });
         modal.querySelector('#v6p-close').addEventListener('click', close);
         modal.querySelector('#v6p-clear-steps').addEventListener('click', () => { activeSteps = []; renderSteps(); });
+        modal.querySelector('#v7p-add-btn').addEventListener('click', () => {
+            const id = modal.querySelector('#v7p-step-sel').value;
+            const s = stepMeta(id);
+            const cfg = {};
+            s.params.forEach(p => { cfg[p.key] = p.def; });
+            activeSteps.push({ id: s.id, cfg });
+            renderSteps();
+        });
         modal.querySelector('#v6p-save').addEventListener('click', () => {
             const name = modal.querySelector('#v6p-name').value.trim();
-            if (!name || !activeSteps.length) { window.toast?.('Enter a name and add at least 1 step.', 'warning'); return; }
+            if (!name || !activeSteps.length) { window.toast?.('Name + at least 1 step required.', 'warning'); return; }
             const arr = loadSaved();
             arr.push({ id: 'cust_' + Date.now(), name, steps: JSON.parse(JSON.stringify(activeSteps)) });
             saveSaved(arr);
             modal.querySelector('#v6p-name').value = '';
             renderPresets();
-            window.toast?.(`Saved pipeline "${name}"`, 'success');
+            window.toast?.(`Saved "${name}"`, 'success');
         });
         modal.querySelector('#v6p-use-active').addEventListener('click', () => {
             const a = window.V5DocBus?.getActive();
-            if (!a || a.mime !== 'application/pdf') { window.toast?.('No active PDF in Flow yet.', 'warning'); return; }
-            queueFiles.push({ name: a.name, bytes: a.bytes.slice(0), status: 'queued', msg: 'Ready' });
+            if (!a || a.mime !== 'application/pdf') { window.toast?.('No active PDF in Flow.', 'warning'); return; }
+            queueFiles.push({ name: a.name, bytes: a.bytes.slice(0), kind: 'pdf', mime: 'application/pdf', status: 'queued', msg: 'Ready' });
             renderQueue();
         });
         const fIn = modal.querySelector('#v6p-files');
@@ -13307,18 +14217,14 @@ window.resetActiveTool = function() {
         modal.querySelector('#v6p-dl-zip').addEventListener('click', async () => {
             const done = queueFiles.filter(x => x.status === 'done' && x.outBytes);
             if (!done.length) return;
-            if (done.length === 1) {
-                (window.__rawDl || window.dl)(done[0].outBytes, done[0].outName, 'application/pdf');
-                return;
-            }
+            if (done.length === 1) { (window.__rawDl || window.dl)(done[0].outBytes, done[0].outName, 'application/pdf'); return; }
             await window.V5Libs.ensure('jszip');
             const zip = new window.JSZip();
             done.forEach(d => zip.file(d.outName, d.outBytes));
             const blob = await zip.generateAsync({ type: 'blob' });
-            (window.__rawDl || window.dl)(blob, 'v6_pipeline_outputs.zip', 'application/zip');
-            window.toast?.(`Downloaded ZIP with ${done.length} PDF(s)`, 'success');
+            (window.__rawDl || window.dl)(blob, 'v7_pipeline_outputs.zip', 'application/zip');
+            window.toast?.(`Downloaded ZIP (${done.length})`, 'success');
         });
-        renderCatalog();
         renderPresets();
         renderSteps();
         renderQueue();
@@ -13327,29 +14233,13 @@ window.resetActiveTool = function() {
 
     async function addFiles(fileList) {
         for (const f of Array.from(fileList || [])) {
-            if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') continue;
+            const pdf = /\.pdf$/i.test(f.name) || f.type === 'application/pdf';
+            const img = isImgFile(f);
+            if (!pdf && !img) continue;
             const u8 = new Uint8Array(await f.arrayBuffer());
-            queueFiles.push({ name: f.name, bytes: u8, status: 'queued', msg: 'Ready' });
+            queueFiles.push({ name: f.name, bytes: u8, kind: pdf ? 'pdf' : 'img', mime: f.type || (pdf ? 'application/pdf' : 'image/jpeg'), status: 'queued', msg: 'Ready' });
         }
         renderQueue();
-    }
-
-    function renderCatalog() {
-        const el = modal.querySelector('#v6p-catalog');
-        el.innerHTML = '';
-        STEP_CATALOG.forEach(s => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'v6p-cat-btn';
-            b.innerHTML = `<span class="v6p-dot" style="background:${s.color};"></span><span><strong>${s.label}</strong><small>${s.desc}</small></span><span class="v6p-plus">+</span>`;
-            b.addEventListener('click', () => {
-                const cfg = {};
-                s.params.forEach(p => { cfg[p.key] = p.def; });
-                activeSteps.push({ id: s.id, cfg });
-                renderSteps();
-            });
-            el.appendChild(b);
-        });
     }
 
     function renderPresets() {
@@ -13357,31 +14247,33 @@ window.resetActiveTool = function() {
         el.innerHTML = '';
         const all = [...PRESETS.map(p => ({ ...p, builtin: true })), ...loadSaved().map(p => ({ ...p, builtin: false }))];
         all.forEach(p => {
-            const row = document.createElement('div');
-            row.className = 'v6p-preset-row';
-            row.innerHTML = `<button type="button" class="v6p-preset-btn">${p.name} <small>(${p.steps.length})</small></button>` +
-                (p.builtin ? '' : `<button type="button" class="frem" title="Delete preset">${ic('trash', 'v5-svg-xs')}</button>`);
-            row.querySelector('.v6p-preset-btn').addEventListener('click', () => {
-                activeSteps = JSON.parse(JSON.stringify(p.steps));
-                renderSteps();
-            });
+            const wrap = document.createElement('span');
+            wrap.style.cssText = 'display:inline-flex;align-items:center;gap:2px;';
+            const b = document.createElement('button');
+            b.type = 'button'; b.className = 'v7p-preset-chip';
+            b.textContent = p.name;
+            b.addEventListener('click', () => { activeSteps = JSON.parse(JSON.stringify(p.steps)); renderSteps(); });
+            wrap.appendChild(b);
             if (!p.builtin) {
-                row.querySelector('.frem').addEventListener('click', () => {
-                    saveSaved(loadSaved().filter(x => x.id !== p.id));
-                    renderPresets();
-                });
+                const del = document.createElement('button');
+                del.type = 'button'; del.className = 'frem'; del.innerHTML = ic('close', 'v5-svg-xs');
+                del.addEventListener('click', () => { saveSaved(loadSaved().filter(x => x.id !== p.id)); renderPresets(); });
+                wrap.appendChild(del);
             }
-            el.appendChild(row);
+            el.appendChild(wrap);
         });
     }
 
     function renderSteps() {
+        const chain = modal.querySelector('#v7p-chain-preview');
+        if (chain) {
+            chain.innerHTML = activeSteps.length
+                ? activeSteps.map((s, i) => `<span class="v7p-chain-node">${i + 1}. ${stepMeta(s.id).label}</span>`).join('<span>→</span>')
+                : '<span>No steps selected</span>';
+        }
         const el = modal.querySelector('#v6p-steps');
         el.innerHTML = '';
-        if (!activeSteps.length) {
-            el.innerHTML = '<div class="v6m-empty">Click steps on the left to build your pipeline.</div>';
-            return;
-        }
+        if (!activeSteps.length) { el.innerHTML = '<div class="v6m-empty">Pick a preset or add a step above.</div>'; return; }
         activeSteps.forEach((st, idx) => {
             const meta = stepMeta(st.id);
             const card = document.createElement('div');
@@ -13389,9 +14281,9 @@ window.resetActiveTool = function() {
             const paramsHtml = meta.params.map(p => {
                 const v = st.cfg?.[p.key] ?? p.def;
                 if (p.type === 'select') {
-                    return `<label class="v6p-param">${p.label}: <select data-pk="${p.key}">${p.opts.map(o => `<option value="${o}" ${v === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label>`;
+                    return `<label class="v6p-param">${p.label} <select data-pk="${p.key}">${p.opts.map(o => `<option value="${o}" ${v === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label>`;
                 }
-                return `<label class="v6p-param">${p.label}: <input type="${p.type}" data-pk="${p.key}" value="${v}" ${p.min != null ? `min="${p.min}"` : ''} ${p.max != null ? `max="${p.max}"` : ''} ${p.key === 'opacity' ? 'step="0.05"' : ''}></label>`;
+                return `<label class="v6p-param">${p.label} <input type="${p.type}" data-pk="${p.key}" value="${v}" ${p.min != null ? `min="${p.min}"` : ''} ${p.max != null ? `max="${p.max}"` : ''} ${p.key === 'opacity' ? 'step="0.05"' : ''}></label>`;
             }).join('');
             card.innerHTML = `
                 <div class="v6p-step-top">
@@ -13417,24 +14309,21 @@ window.resetActiveTool = function() {
         const el = modal.querySelector('#v6p-queue');
         el.innerHTML = '';
         const fmt = window.fmtB || (b => b + ' B');
-        if (!queueFiles.length) {
-            el.innerHTML = '<div class="v6m-empty">No PDFs queued yet.</div>';
-            return;
-        }
+        if (!queueFiles.length) { el.innerHTML = '<div class="v6m-empty">Queue empty.</div>'; return; }
         queueFiles.forEach((q, idx) => {
             const row = document.createElement('div');
             row.className = 'v6p-qrow';
             const badge = q.status === 'done' ? '<span class="v4-pill ok">Done</span>'
                 : q.status === 'error' ? '<span class="v4-pill err">Error</span>'
-                : q.status === 'running' ? '<span class="v4-pill working">Running</span>'
-                : '<span class="v4-pill">Queued</span>';
+                : q.status === 'running' ? '<span class="v4-pill working">Run</span>'
+                : `<span class="v4-pill">${q.kind === 'img' ? 'IMG' : 'PDF'}</span>`;
             row.innerHTML = `
                 <div style="min-width:0;flex:1;">
                     <div style="display:flex;align-items:center;gap:6px;">${badge}<strong style="font-size:0.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${q.name}</strong></div>
                     <div style="font-size:0.7rem;color:var(--muted);">${fmt(q.bytes.length)} · ${q.msg || ''}</div>
                 </div>
                 <div style="display:flex;gap:3px;">
-                    ${q.outBytes ? `<button type="button" class="dchip" data-prev="${idx}" title="Load in Flow / Preview">Open</button><button type="button" class="dchip" data-dl="${idx}" title="Download">↓</button>` : ''}
+                    ${q.outBytes ? `<button type="button" class="dchip" data-prev="${idx}">Open</button><button type="button" class="dchip" data-dl="${idx}">↓</button>` : ''}
                     <button type="button" class="frem" data-qdel="${idx}">${ic('close', 'v5-svg-xs')}</button>
                 </div>
             `;
@@ -13452,16 +14341,22 @@ window.resetActiveTool = function() {
     function open() { buildModal(); modal.style.display = 'flex'; }
     function close() { if (modal) modal.style.display = 'none'; }
 
-    window.V6Pipeline = {
-        open, close,
+    const api = {
+        open, close, fitBufferToPage, imageToFittedPdf,
         isOpen: () => modal?.style.display === 'flex',
         getCatalog: () => STEP_CATALOG,
         getSteps: () => activeSteps,
         setSteps: (steps) => { buildModal(); activeSteps = JSON.parse(JSON.stringify(steps)); renderSteps(); },
-        enqueueBuffer: (name, bytes) => { buildModal(); queueFiles.push({ name, bytes: bytes instanceof Uint8Array ? bytes.slice(0) : new Uint8Array(bytes), status: 'queued', msg: 'Ready' }); renderQueue(); },
+        enqueueBuffer: (name, bytes, kind = 'pdf', mime = 'application/pdf') => {
+            buildModal();
+            queueFiles.push({ name, bytes: bytes instanceof Uint8Array ? bytes.slice(0) : new Uint8Array(bytes), kind, mime, status: 'queued', msg: 'Ready' });
+            renderQueue();
+        },
         runQueue: runPipelineOnQueue,
         getQueue: () => queueFiles
     };
+    window.V6Pipeline = api;
+    window.V7Pipeline = api;
 })();
 
 </script>
@@ -13471,7 +14366,7 @@ window.resetActiveTool = function() {
 (function () {
     'use strict';
 
-    const DB_NAME = 'v6_pdf_studio_workspaces';
+    const DB_NAME = 'v7_pdf_studio_workspaces';
     const STORE = 'projects';
     const ic = (n, cls = 'v5-svg-sm') => window.V5Icons ? window.V5Icons.svg(n, cls) : '';
     let modal = null;
@@ -13579,8 +14474,8 @@ window.resetActiveTool = function() {
             <div class="v6m-box v6w-box" role="dialog" aria-label="Workspace Session Manager">
                 <div class="v6m-hdr">
                     <div>
-                        <div class="v6m-title">${ic('projects', 'v5-svg')} Saved Projects (Local Vault)</div>
-                        <div class="v6m-sub">Store multiple named PDF sessions privately inside your browser's IndexedDB — zero cloud upload</div>
+                        <div class="v6m-title">${ic('projects', 'v5-svg')} Saved Projects</div>
+                        <div class="v6m-sub">Local browser sessions</div>
                     </div>
                     <button type="button" class="v5r-btn danger" id="v6w-close" title="Close (Esc)">${ic('close')}</button>
                 </div>
@@ -20481,7 +21376,7 @@ window.__initV4Tools = function __initV4Tools() {
                         }
                     }
 
-                    // Stage 3: Fallback — Rebuild restriction-free PDF via verified PDF.js decryption (handles Acrobat R=6 / exotic crypt filters)
+                    // Stage 3: Fallback — Rebuild restriction-free PDF via verified PDF.js decryption (handles AES-256 R=6 / exotic crypt filters)
                     if (!pdfjsVerifiedDoc) {
                         throw new Error('Could not decrypt PDF. Check the password or file integrity.');
                     }
@@ -21375,7 +22270,7 @@ window.__initV4Tools = function __initV4Tools() {
                 $('pdfa-title-input').value = f.name.replace(/\.pdf$/i, '');
                 $('dz-pdf2pdfa').style.display = 'none'; $('pdf2pdfa-info').style.display = 'block';
 
-                // Inspect current PDF/A status and show Acrobat-style banner
+                // Inspect current PDF/A status and show PDF Reader banner
                 const banner = $('pdfa-status-banner');
                 const bIcon = $('pdfa-banner-icon');
                 const bText = $('pdfa-banner-text');
@@ -22759,7 +23654,7 @@ window.__initV4Tools = function __initV4Tools() {
         })();
 
         // ══════════════════════════════════════════════════════════════════════════
-        // TOOL 27: ACROBAT-STYLE SENTENCE, WORD, LETTER & PARAGRAPH PDF EDITOR
+        // TOOL 27: PDF READER SENTENCE, WORD, LETTER & PARAGRAPH PDF EDITOR
         // ══════════════════════════════════════════════════════════════════════════
         (() => {
             let seFile = null, seBuf = null, sePdfjsDoc = null, seTotalPages = 1, seCurPage = 1;
@@ -23344,7 +24239,7 @@ window.__initV4Tools = function __initV4Tools() {
 
                 const resizeX = document.createElement('div');
                 resizeX.className = 'se-inline-resize-x';
-                resizeX.title = 'Drag to resize box wrap width (Acrobat reflow)';
+                resizeX.title = 'Drag to resize box wrap width (Text reflow)';
                 resizeX.addEventListener('pointerdown', ev => {
                     ev.preventDefault(); ev.stopPropagation();
                     const startX = ev.clientX;
@@ -23691,7 +24586,7 @@ window.__initV4Tools = function __initV4Tools() {
                             makeHitbox(
                                 bx, by, bw, bh,
                                 'se-line-hitbox se-para-hitbox' + (isEdited ? ' is-edited' : ''),
-                                'Click paragraph block to rewrite & auto-wrap like Acrobat Pro',
+                                'Click paragraph block to rewrite & auto-wrap like Pro PDF Editor',
                                 () => {
                                     const exAdd = seEdits.find(ed => ed.lineId === pa.id && ed.type === 'add');
                                     if (exAdd) {
@@ -24117,7 +25012,7 @@ window.__initV4Tools = function __initV4Tools() {
 
             $('btn-se-save').addEventListener('click', async () => {
                 if (!seBuf || !seFile || seEdits.length === 0) return;
-                toast('Applying Acrobat edits & saving PDF…', 'info');
+                toast('Applying text edits & saving PDF…', 'info');
                 try {
                     const { PDFDocument, StandardFonts, PDFName, PDFRef, rgb } = window.PDFLib;
                     const doc = await loadPdfDocTolerant(window.PDFLib, seBuf);
@@ -32249,7 +33144,7 @@ window.__initV4Tools = function __initV4Tools() {
             btn.id = 'v5-btn-cmdk';
             btn.className = 'v5-cmdk-trigger';
             btn.title = 'Quick Find Any Tool or Recipe (Ctrl+K)';
-            btn.innerHTML = `<span class="v5-cmdk-trigger-l">${window.V5Icons.svg('search', 'v5-svg-sm')}<span class="v5-cmdk-lbl">Find tool or recipe…</span></span><span class="v5-kbd">Ctrl K</span>`;
+            btn.innerHTML = `<span class="v5-cmdk-trigger-l">${window.V5Icons.svg('search', 'v5-svg-sm')}<span class="v5-cmdk-lbl">Search…</span></span><span class="v5-kbd">Ctrl K</span>`;
             btn.addEventListener('click', openCmdK);
             hdrAct.insertBefore(btn, hdrAct.firstChild);
         }
@@ -32297,8 +33192,8 @@ window.__initV4Tools = function __initV4Tools() {
         goals.className = 'v5ux-goals';
         const intents = [
             { label: 'Combine & Rearrange Any File', color: '#6366f1', action: () => window.openTool('tool-v5-composer') },
-            { label: 'Batch Pipeline Builder', color: '#7c3aed', action: () => window.V6Pipeline?.open() },
-            { label: 'Saved Projects Vault', color: '#0284c7', action: () => window.V6Workspaces?.open(false) },
+            { label: 'Batch Pipeline', color: '#7c3aed', action: () => window.V6Pipeline?.open() },
+            { label: 'Saved Projects', color: '#0284c7', action: () => window.V6Workspaces?.open(false) },
             { label: 'Shrink PDF Size', color: '#10b981', action: () => window.openTool('tool-compress', { comptab: 'smart' }) },
             { label: 'Compress Folder to DPI', color: '#0ea5e9', action: () => window.openTool('tool-img-folder-dpi') },
             { label: 'Swap / Replace Pages', color: '#f43f5e', action: () => window.openTool('tool-rearrange', { pagetab: 'replace' }) },
@@ -32398,7 +33293,7 @@ window.__initV4Tools = function __initV4Tools() {
             <div class="v5ck-box" role="dialog" aria-label="Quick Tool Finder">
                 <div class="v5ck-input-row">
                     ${window.V5Icons.svg('search', 'v5-svg')}
-                    <input type="text" id="v5ck-input" class="v5ck-input" placeholder="Search 45 tools, formats, DPI, recipes… (e.g. font dup, swap, folder, word)">
+                    <input type="text" id="v5ck-input" class="v5ck-input" placeholder="Search tools, workflows, or presets…">
                     <span class="v5-kbd">Esc</span>
                 </div>
                 <div class="v5ck-list" id="v5ck-list"></div>
@@ -32441,9 +33336,9 @@ window.__initV4Tools = function __initV4Tools() {
     function renderCmdKList(q) {
         const list = cmdkModal.querySelector('#v5ck-list');
         const v6Actions = [
-            { kind: 'v6action', title: 'Visual Batch Pipeline Builder', desc: 'Chain, reorder, save & batch-run multiple PDF transforms with ZIP export', cat: 'V6 Power Tool', accent: '#7c3aed', iconKey: 'pipeline', run: () => window.V6Pipeline?.open(), kw: 'pipeline batch chain workflow zip automation multi pdf' },
-            { kind: 'v6action', title: 'Saved Projects (Local Workspace Vault)', desc: 'Save, search, rename, reopen & export named PDF sessions in IndexedDB', cat: 'V6 Power Tool', accent: '#0284c7', iconKey: 'projects', run: () => window.V6Workspaces?.open(false), kw: 'workspace projects vault save session resume indexeddb history' },
-            { kind: 'v6action', title: 'Smart Auto-Optimize Active PDF', desc: 'Analyze Byte Breakdown & automatically pick dedup fonts, images & DPI', cat: 'V6 Power Tool', accent: '#10b981', iconKey: 'autoOpt', run: () => window.V5Flow?.openFinalCompress?.(), kw: 'auto optimize smart best compress breakdown duplicate fonts images dpi' }
+            { kind: 'v6action', title: 'Batch Pipeline', desc: 'Chain, reorder, save & batch-run multiple PDF transforms with ZIP export', cat: 'Workflow Tool', accent: '#7c3aed', iconKey: 'pipeline', run: () => window.V6Pipeline?.open(), kw: 'pipeline batch chain workflow zip automation multi pdf' },
+            { kind: 'v6action', title: 'Saved Projects', desc: 'Save, search, rename, reopen & export named PDF sessions in IndexedDB', cat: 'Workflow Tool', accent: '#0284c7', iconKey: 'projects', run: () => window.V6Workspaces?.open(false), kw: 'workspace projects vault save session resume indexeddb history' },
+            { kind: 'v6action', title: 'Smart Auto-Optimize Active PDF', desc: 'Analyze Byte Breakdown & automatically pick dedup fonts, images & DPI', cat: 'Workflow Tool', accent: '#10b981', iconKey: 'autoOpt', run: () => window.V5Flow?.openFinalCompress?.(), kw: 'auto optimize smart best compress breakdown duplicate fonts images dpi' }
         ];
         const allCandidates = [
             ...v6Actions.map(v => ({ ...v, score: tokenScore(v.title, v.kw, v.desc, v.cat, q) })),
